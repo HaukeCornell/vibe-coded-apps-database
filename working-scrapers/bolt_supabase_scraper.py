@@ -154,7 +154,7 @@ class BoltSupabaseScraper:
             'description': project.get('description', ''),
             'start_date': project.get('start_date'),  # Using actual field name
             'author': project.get('author', ''),
-            'author_email': project.get('author_email', ''),
+            # author_email deliberately not stored (personal data; removed from repo history 2026-12-09)
             'author_social': project.get('author_social', ''),
             'slug': project.get('slug', ''),
             'published': project.get('published', False),
