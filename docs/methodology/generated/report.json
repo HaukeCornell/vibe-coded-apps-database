@@ -1,0 +1,1162 @@
+{
+  "generated_at": "2026-12-09T19:04:31+00:00",
+  "config_hash_current": "add4d039290f",
+  "git_commit": "e7e435c",
+  "git_dirty": true,
+  "capture_config": {
+    "protocol_version": "pilot-0.1",
+    "browsertrix_image": "webrecorder/browsertrix-crawler:1.15.5@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843",
+    "max_pages_per_app": 6,
+    "size_limit_bytes": 30000000,
+    "time_limit_s": 180,
+    "page_load_timeout_s": 60,
+    "post_load_wait_s": 4,
+    "second_snapshot_delay_s": 15,
+    "viewports": {
+      "desktop": [
+        1440,
+        900
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "block_media_regex": "\\.(mp4|webm|mov|m4v|avi|mkv|ogv|mp3|wav|ogg|m4a|flac|aac|m3u8|mpd|m4s)(\\?|/|$)|youtube\\.com/embed|player\\.vimeo\\.com",
+    "lighthouse_version": "13.7.0",
+    "axe_version": "4.14.1",
+    "chromium": "playwright-1.58 chromium 145"
+  },
+  "sources": [
+    {
+      "source": "gallery:meku_community",
+      "channel": "gallery",
+      "sightings": 20197,
+      "unique_apps": 20196,
+      "excluded_sightings": 0,
+      "eligible_apps": 20196,
+      "first_found": "2026-12-09T11:02:38+00:00",
+      "last_found": "2026-12-09T11:02:40+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "meku": 20196
+      }
+    },
+    {
+      "source": "gallery:devpost_bolt_wlh",
+      "channel": "gallery",
+      "sightings": 9564,
+      "unique_apps": 9526,
+      "excluded_sightings": 3196,
+      "eligible_apps": 5949,
+      "first_found": "2026-12-09T10:28:21+00:00",
+      "last_found": "2026-12-09T13:09:28+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "bolt": 6314,
+        "unknown": 3196,
+        "lovable": 9,
+        "replit": 4,
+        "v0": 1,
+        "base44": 1,
+        "anything": 1
+      }
+    },
+    {
+      "source": "gallery:v0_templates",
+      "channel": "gallery",
+      "sightings": 2233,
+      "unique_apps": 2233,
+      "excluded_sightings": 2045,
+      "eligible_apps": 188,
+      "first_found": "2026-12-09T10:13:22+00:00",
+      "last_found": "2026-12-09T10:54:09+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "v0": 2233
+      }
+    },
+    {
+      "source": "legacy:repo_2025",
+      "channel": "legacy",
+      "sightings": 2231,
+      "unique_apps": 2231,
+      "excluded_sightings": 825,
+      "eligible_apps": 1406,
+      "first_found": "2026-12-09T10:12:59+00:00",
+      "last_found": "2026-12-09T10:12:59+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "bolt": 1165,
+        "meku": 392,
+        "lovable": 349,
+        "base44": 266,
+        "replit": 59
+      }
+    },
+    {
+      "source": "sitemap:websim_projects",
+      "channel": "sitemap",
+      "sightings": 2000,
+      "unique_apps": 2000,
+      "excluded_sightings": 0,
+      "eligible_apps": 2000,
+      "first_found": "2026-12-09T11:18:49+00:00",
+      "last_found": "2026-12-09T11:52:25+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "websim": 2000
+      }
+    },
+    {
+      "source": "gallery:base44_templates",
+      "channel": "gallery",
+      "sightings": 1243,
+      "unique_apps": 1243,
+      "excluded_sightings": 0,
+      "eligible_apps": 1243,
+      "first_found": "2026-12-09T13:10:24+00:00",
+      "last_found": "2026-12-09T13:39:35+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "base44": 1243
+      }
+    },
+    {
+      "source": "sitemap:v0_chats",
+      "channel": "sitemap",
+      "sightings": 1000,
+      "unique_apps": 1000,
+      "excluded_sightings": 991,
+      "eligible_apps": 9,
+      "first_found": "2026-12-09T11:57:52+00:00",
+      "last_found": "2026-12-09T12:37:28+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "v0": 1000
+      }
+    },
+    {
+      "source": "gallery:devpost_v0",
+      "channel": "gallery",
+      "sightings": 857,
+      "unique_apps": 854,
+      "excluded_sightings": 174,
+      "eligible_apps": 680,
+      "first_found": "2026-12-09T13:52:27+00:00",
+      "last_found": "2026-12-09T14:06:52+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "v0": 652,
+        "unknown": 199,
+        "replit": 1,
+        "figma_make": 1,
+        "bolt": 1
+      }
+    },
+    {
+      "source": "gallery:devpost_base44",
+      "channel": "gallery",
+      "sightings": 641,
+      "unique_apps": 633,
+      "excluded_sightings": 88,
+      "eligible_apps": 545,
+      "first_found": "2026-12-09T13:39:36+00:00",
+      "last_found": "2026-12-09T13:50:22+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "base44": 542,
+        "unknown": 88,
+        "lovable": 2,
+        "replit": 1
+      }
+    },
+    {
+      "source": "gallery:macaly_community",
+      "channel": "gallery",
+      "sightings": 629,
+      "unique_apps": 629,
+      "excluded_sightings": 441,
+      "eligible_apps": 188,
+      "first_found": "2026-12-09T11:08:15+00:00",
+      "last_found": "2026-12-09T11:18:45+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "macaly": 629
+      }
+    },
+    {
+      "source": "gallery:madewithlovable",
+      "channel": "gallery",
+      "sightings": 609,
+      "unique_apps": 607,
+      "excluded_sightings": 35,
+      "eligible_apps": 571,
+      "first_found": "2026-12-09T10:13:12+00:00",
+      "last_found": "2026-12-09T10:25:52+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "lovable": 572,
+        "unknown": 35
+      }
+    },
+    {
+      "source": "github:readme_markers",
+      "channel": "github",
+      "sightings": 500,
+      "unique_apps": 498,
+      "excluded_sightings": 0,
+      "eligible_apps": 498,
+      "first_found": "2026-12-09T10:18:10+00:00",
+      "last_found": "2026-12-09T10:59:26+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "ai_studio": 72,
+        "v0": 71,
+        "rocket": 71,
+        "lovable": 71,
+        "figma_make": 71,
+        "dyad": 71,
+        "base44": 71
+      }
+    },
+    {
+      "source": "gallery:readdy_templates",
+      "channel": "gallery",
+      "sightings": 411,
+      "unique_apps": 410,
+      "excluded_sightings": 2,
+      "eligible_apps": 409,
+      "first_found": "2026-12-09T11:02:41+00:00",
+      "last_found": "2026-12-09T11:02:41+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "readdy": 410
+      }
+    },
+    {
+      "source": "gallery:figma_make_community",
+      "channel": "gallery",
+      "sightings": 308,
+      "unique_apps": 308,
+      "excluded_sightings": 274,
+      "eligible_apps": 34,
+      "first_found": "2026-12-09T10:55:18+00:00",
+      "last_found": "2026-12-09T10:55:18+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "figma_make": 308
+      }
+    },
+    {
+      "source": "template:rocket_templates",
+      "channel": "template",
+      "sightings": 300,
+      "unique_apps": 300,
+      "excluded_sightings": 0,
+      "eligible_apps": 300,
+      "first_found": "2026-12-09T11:52:28+00:00",
+      "last_found": "2026-12-09T11:57:28+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "rocket": 300
+      }
+    },
+    {
+      "source": "gallery:lovable_templates",
+      "channel": "gallery",
+      "sightings": 227,
+      "unique_apps": 227,
+      "excluded_sightings": 0,
+      "eligible_apps": 227,
+      "first_found": "2026-12-09T10:12:59+00:00",
+      "last_found": "2026-12-09T10:12:59+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "lovable": 227
+      }
+    },
+    {
+      "source": "control:github_prechatgpt",
+      "channel": "control",
+      "sightings": 200,
+      "unique_apps": 196,
+      "excluded_sightings": 0,
+      "eligible_apps": 196,
+      "first_found": "2026-12-09T10:13:06+00:00",
+      "last_found": "2026-12-09T10:17:19+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "unknown": 196
+      }
+    },
+    {
+      "source": "template:readdy_ai_builder",
+      "channel": "template",
+      "sightings": 170,
+      "unique_apps": 156,
+      "excluded_sightings": 15,
+      "eligible_apps": 155,
+      "first_found": "2026-12-09T11:02:43+00:00",
+      "last_found": "2026-12-09T11:08:13+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "readdy": 156
+      }
+    },
+    {
+      "source": "gallery:devpost_lovable",
+      "channel": "gallery",
+      "sightings": 145,
+      "unique_apps": 145,
+      "excluded_sightings": 50,
+      "eligible_apps": 95,
+      "first_found": "2026-12-09T10:25:54+00:00",
+      "last_found": "2026-12-09T10:28:20+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "lovable": 89,
+        "unknown": 56
+      }
+    },
+    {
+      "source": "gallery:floot_showcase",
+      "channel": "gallery",
+      "sightings": 70,
+      "unique_apps": 70,
+      "excluded_sightings": 2,
+      "eligible_apps": 68,
+      "first_found": "2026-12-09T13:51:15+00:00",
+      "last_found": "2026-12-09T13:52:26+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "floot": 68,
+        "unknown": 2
+      }
+    },
+    {
+      "source": "gallery:devpost_replit",
+      "channel": "gallery",
+      "sightings": 51,
+      "unique_apps": 51,
+      "excluded_sightings": 18,
+      "eligible_apps": 33,
+      "first_found": "2026-12-09T13:50:24+00:00",
+      "last_found": "2026-12-09T13:51:14+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "unknown": 34,
+        "replit": 16,
+        "lovable": 1
+      }
+    },
+    {
+      "source": "gallery:anything_showcase",
+      "channel": "gallery",
+      "sightings": 41,
+      "unique_apps": 41,
+      "excluded_sightings": 4,
+      "eligible_apps": 37,
+      "first_found": "2026-12-09T10:37:49+00:00",
+      "last_found": "2026-12-09T10:41:06+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "anything": 37,
+        "unknown": 4
+      }
+    },
+    {
+      "source": "gallery:devpost_figma_make",
+      "channel": "gallery",
+      "sightings": 40,
+      "unique_apps": 40,
+      "excluded_sightings": 19,
+      "eligible_apps": 21,
+      "first_found": "2026-12-09T14:06:53+00:00",
+      "last_found": "2026-12-09T14:07:33+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "figma_make": 21,
+        "unknown": 19
+      }
+    },
+    {
+      "source": "gallery:madewithbolt",
+      "channel": "gallery",
+      "sightings": 29,
+      "unique_apps": 29,
+      "excluded_sightings": 2,
+      "eligible_apps": 26,
+      "first_found": "2026-12-09T13:09:32+00:00",
+      "last_found": "2026-12-09T13:10:17+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "bolt": 27,
+        "unknown": 2
+      }
+    },
+    {
+      "source": "gallery:rocket_showcases",
+      "channel": "gallery",
+      "sightings": 29,
+      "unique_apps": 29,
+      "excluded_sightings": 0,
+      "eligible_apps": 29,
+      "first_found": "2026-12-09T10:55:21+00:00",
+      "last_found": "2026-12-09T10:55:48+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "rocket": 29
+      }
+    }
+  ],
+  "discover_runs": [
+    {
+      "source": "control:github_prechatgpt",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:12:59+00:00",
+      "last": "2026-12-09T10:17:19+00:00"
+    },
+    {
+      "source": "gallery:anything_showcase",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:37:34+00:00",
+      "last": "2026-12-09T10:41:06+00:00"
+    },
+    {
+      "source": "gallery:base44_templates",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T13:10:17+00:00",
+      "last": "2026-12-09T13:39:35+00:00"
+    },
+    {
+      "source": "gallery:devpost_base44",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T13:39:35+00:00",
+      "last": "2026-12-09T13:50:22+00:00"
+    },
+    {
+      "source": "gallery:devpost_bolt_wlh",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:28:20+00:00",
+      "last": "2026-12-09T13:09:28+00:00"
+    },
+    {
+      "source": "gallery:devpost_figma_make",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T14:06:52+00:00",
+      "last": "2026-12-09T14:07:33+00:00"
+    },
+    {
+      "source": "gallery:devpost_lovable",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:25:53+00:00",
+      "last": "2026-12-09T10:28:20+00:00"
+    },
+    {
+      "source": "gallery:devpost_replit",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T13:50:22+00:00",
+      "last": "2026-12-09T13:51:14+00:00"
+    },
+    {
+      "source": "gallery:devpost_v0",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T13:52:26+00:00",
+      "last": "2026-12-09T14:06:52+00:00"
+    },
+    {
+      "source": "gallery:figma_make_community",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:54:10+00:00",
+      "last": "2026-12-09T10:55:18+00:00"
+    },
+    {
+      "source": "gallery:floot_showcase",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T13:51:14+00:00",
+      "last": "2026-12-09T13:52:26+00:00"
+    },
+    {
+      "source": "gallery:lovable_templates",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:12:59+00:00",
+      "last": "2026-12-09T10:12:59+00:00"
+    },
+    {
+      "source": "gallery:macaly_community",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T11:08:13+00:00",
+      "last": "2026-12-09T11:18:45+00:00"
+    },
+    {
+      "source": "gallery:madewithbolt",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T13:09:28+00:00",
+      "last": "2026-12-09T13:10:17+00:00"
+    },
+    {
+      "source": "gallery:madewithlovable",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:13:07+00:00",
+      "last": "2026-12-09T10:25:52+00:00"
+    },
+    {
+      "source": "gallery:meku_community",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:55:48+00:00",
+      "last": "2026-12-09T11:02:40+00:00"
+    },
+    {
+      "source": "gallery:readdy_templates",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T11:02:40+00:00",
+      "last": "2026-12-09T11:02:41+00:00"
+    },
+    {
+      "source": "gallery:rocket_showcases",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:55:18+00:00",
+      "last": "2026-12-09T10:55:48+00:00"
+    },
+    {
+      "source": "gallery:v0_templates",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:12:59+00:00",
+      "last": "2026-12-09T10:54:09+00:00"
+    },
+    {
+      "source": "github:readme_markers",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:17:19+00:00",
+      "last": "2026-12-09T10:59:26+00:00"
+    },
+    {
+      "source": "legacy:repo_2025",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T10:12:59+00:00",
+      "last": "2026-12-09T10:12:59+00:00"
+    },
+    {
+      "source": "sitemap:v0_chats",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T11:57:28+00:00",
+      "last": "2026-12-09T12:37:28+00:00"
+    },
+    {
+      "source": "sitemap:websim_projects",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T11:18:45+00:00",
+      "last": "2026-12-09T11:52:25+00:00"
+    },
+    {
+      "source": "template:readdy_ai_builder",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T11:02:41+00:00",
+      "last": "2026-12-09T11:08:13+00:00"
+    },
+    {
+      "source": "template:rocket_templates",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T11:52:25+00:00",
+      "last": "2026-12-09T11:57:28+00:00"
+    }
+  ],
+  "frame": {
+    "unique_apps": 42587,
+    "eligible": 34422,
+    "controls": 196,
+    "eligible_vibe": 34226,
+    "multi_source": 1065,
+    "n_platforms": 15,
+    "by_platform": {
+      "meku": 20208,
+      "bolt": 6034,
+      "base44": 2092,
+      "websim": 2000,
+      "lovable": 1319,
+      "v0": 919,
+      "readdy": 564,
+      "rocket": 400,
+      "unknown": 241,
+      "macaly": 188,
+      "figma_make": 127,
+      "replit": 81,
+      "ai_studio": 72,
+      "dyad": 71,
+      "floot": 68,
+      "anything": 38
+    },
+    "by_evidence": {
+      "host_suffix": 26143,
+      "source": 12615,
+      "none": 3829
+    }
+  },
+  "sightings_total": 43725,
+  "exclusions": {
+    "sighting": {
+      "no_web_app_link": 3545,
+      "listing_dead": 1734,
+      "no_deploy_url": 1593,
+      "bolt_not_approved_in_gallery": 825,
+      "deploy_url_behind_disallowed_redirect": 441,
+      "no_app_url_on_listing": 43
+    },
+    "app": {
+      "no_web_app_link": 3545,
+      "listing_dead": 1734,
+      "no_deploy_url": 1577,
+      "bolt_not_approved_in_gallery": 825,
+      "deploy_url_behind_disallowed_redirect": 441,
+      "no_app_url_on_listing": 43
+    },
+    "run": {
+      "sample:-:frame:no_web_app_link": 3545,
+      "discover:gallery:devpost_bolt_wlh:no_web_app_link": 3196,
+      "discover:legacy:repo_2025:url_kind:platform_project_page": 2992,
+      "discover:gallery:v0_templates:listing_dead": 1734,
+      "sample:-:frame:listing_dead": 1734,
+      "discover:legacy:repo_2025:url_kind:github_repo": 1597,
+      "sample:-:frame:no_deploy_url": 1577,
+      "discover:github:readme_markers:no_deploy_url": 1269,
+      "discover:legacy:repo_2025:url_kind:github_pr": 1000,
+      "discover:sitemap:v0_chats:no_deploy_url": 991,
+      "discover:control:github_prechatgpt:no_homepage_on_allowed_host": 852,
+      "discover:legacy:repo_2025:bolt_not_approved_in_gallery": 825,
+      "sample:-:frame:bolt_not_approved_in_gallery": 825,
+      "discover:gallery:macaly_community:deploy_url_behind_disallowed_redirect": 441,
+      "sample:-:frame:deploy_url_behind_disallowed_redirect": 441,
+      "sample:-:effort_ground_truth:no_ground_truth": 436,
+      "discover:gallery:v0_templates:no_deploy_url": 311,
+      "discover:gallery:figma_make_community:no_deploy_url": 274,
+      "discover:control:github_prechatgpt:template_or_library_like": 269,
+      "discover:gallery:devpost_v0:no_web_app_link": 174,
+      "discover:gallery:devpost_base44:no_web_app_link": 88,
+      "discover:github:readme_markers:duplicate_repo_in_run": 51,
+      "discover:gallery:devpost_lovable:no_web_app_link": 50,
+      "sample:-:frame:no_app_url_on_listing": 43,
+      "discover:control:github_prechatgpt:fork_or_template": 39,
+      "discover:gallery:madewithlovable:no_app_url_on_listing": 35,
+      "discover:legacy:repo_2025:url_kind:platform_other_page": 27,
+      "discover:control:github_prechatgpt:repo_too_large": 20,
+      "discover:gallery:devpost_figma_make:no_web_app_link": 19,
+      "discover:gallery:devpost_replit:no_web_app_link": 18,
+      "discover:template:readdy_ai_builder:no_deploy_url": 15,
+      "discover:legacy:repo_2025:duplicate_in_csv": 11,
+      "lighthouse:-:lighthouse_failed": 9,
+      "discover:legacy:repo_2025:url_kind:social_or_junk": 7,
+      "discover:github:readme_markers:template_repo": 6,
+      "discover:legacy:repo_2025:url_kind:github_other": 4,
+      "discover:control:github_prechatgpt:duplicate_repo_in_run": 4,
+      "discover:gallery:anything_showcase:no_app_url_on_listing": 4,
+      "discover:legacy:repo_2025:url_kind:ephemeral_preview": 2,
+      "discover:control:github_prechatgpt:pushed_after_cutoff": 2,
+      "discover:gallery:readdy_templates:no_deploy_url": 2,
+      "discover:gallery:madewithbolt:no_app_url_on_listing": 2,
+      "discover:gallery:floot_showcase:no_app_url_on_listing": 2,
+      "discover:github:readme_markers:homepage_not_deploy": 1
+    }
+  },
+  "samples": {
+    "pilot-500": {
+      "n": 610,
+      "n_counted": 500,
+      "strata": [
+        {
+          "stratum": "controls/control:github_prechatgpt",
+          "n_h": 50,
+          "weight": 3.92,
+          "N_h": 196
+        },
+        {
+          "stratum": "effort_ground_truth/dyad",
+          "n_h": 24,
+          "weight": 1.4166666666666667,
+          "N_h": 34
+        },
+        {
+          "stratum": "effort_ground_truth/lovable",
+          "n_h": 2,
+          "weight": 1.0,
+          "N_h": 2
+        },
+        {
+          "stratum": "effort_ground_truth/v0",
+          "n_h": 24,
+          "weight": 1.0833333333333333,
+          "N_h": 26
+        },
+        {
+          "stratum": "platforms/anything",
+          "n_h": 36,
+          "weight": 1.0555555555555556,
+          "N_h": 38
+        },
+        {
+          "stratum": "platforms/base44",
+          "n_h": 35,
+          "weight": 57.74285714285714,
+          "N_h": 2021
+        },
+        {
+          "stratum": "platforms/bolt",
+          "n_h": 35,
+          "weight": 172.4,
+          "N_h": 6034
+        },
+        {
+          "stratum": "platforms/figma_make",
+          "n_h": 35,
+          "weight": 1.6,
+          "N_h": 56
+        },
+        {
+          "stratum": "platforms/floot",
+          "n_h": 35,
+          "weight": 1.9428571428571428,
+          "N_h": 68
+        },
+        {
+          "stratum": "platforms/lovable",
+          "n_h": 35,
+          "weight": 29.17142857142857,
+          "N_h": 1021
+        },
+        {
+          "stratum": "platforms/macaly",
+          "n_h": 35,
+          "weight": 5.371428571428571,
+          "N_h": 188
+        },
+        {
+          "stratum": "platforms/meku",
+          "n_h": 35,
+          "weight": 577.3714285714286,
+          "N_h": 20208
+        },
+        {
+          "stratum": "platforms/replit",
+          "n_h": 35,
+          "weight": 2.3142857142857145,
+          "N_h": 81
+        },
+        {
+          "stratum": "platforms/rocket",
+          "n_h": 29,
+          "weight": 1.0,
+          "N_h": 29
+        },
+        {
+          "stratum": "platforms/unknown",
+          "n_h": 35,
+          "weight": 1.2857142857142858,
+          "N_h": 45
+        },
+        {
+          "stratum": "platforms/v0",
+          "n_h": 35,
+          "weight": 24.228571428571428,
+          "N_h": 848
+        },
+        {
+          "stratum": "platforms/websim",
+          "n_h": 35,
+          "weight": 57.142857142857146,
+          "N_h": 2000
+        },
+        {
+          "stratum": "templates/lovable",
+          "n_h": 20,
+          "weight": 11.35,
+          "N_h": 227
+        },
+        {
+          "stratum": "templates/readdy",
+          "n_h": 20,
+          "weight": 28.2,
+          "N_h": 564
+        },
+        {
+          "stratum": "templates/rocket",
+          "n_h": 20,
+          "weight": 15.0,
+          "N_h": 300
+        }
+      ],
+      "capture_outcome": {
+        "ok": 448,
+        "dead": 92,
+        "login_wall": 42,
+        "blocked": 24,
+        "error": 4
+      },
+      "capture_outcome_by_stratum": {
+        "effort_ground_truth/v0": {
+          "ok": 20,
+          "dead": 2,
+          "login_wall": 2
+        },
+        "platforms/v0": {
+          "dead": 5,
+          "ok": 26,
+          "login_wall": 4
+        },
+        "platforms/anything": {
+          "ok": 34,
+          "dead": 2
+        },
+        "platforms/figma_make": {
+          "ok": 34,
+          "login_wall": 1
+        },
+        "platforms/meku": {
+          "ok": 34,
+          "login_wall": 1
+        },
+        "platforms/floot": {
+          "ok": 28,
+          "error": 2,
+          "dead": 3,
+          "login_wall": 2
+        },
+        "platforms/base44": {
+          "login_wall": 18,
+          "ok": 16,
+          "blocked": 1
+        },
+        "platforms/lovable": {
+          "ok": 28,
+          "login_wall": 3,
+          "dead": 4
+        },
+        "platforms/bolt": {
+          "ok": 24,
+          "dead": 10,
+          "blocked": 1
+        },
+        "platforms/rocket": {
+          "dead": 29
+        },
+        "effort_ground_truth/dyad": {
+          "ok": 17,
+          "login_wall": 3,
+          "dead": 4
+        },
+        "platforms/unknown": {
+          "ok": 29,
+          "dead": 4,
+          "error": 1,
+          "login_wall": 1
+        },
+        "platforms/replit": {
+          "login_wall": 1,
+          "ok": 18,
+          "dead": 16
+        },
+        "controls/control:github_prechatgpt": {
+          "ok": 35,
+          "login_wall": 3,
+          "dead": 11,
+          "error": 1
+        },
+        "templates/lovable": {
+          "ok": 18,
+          "login_wall": 2
+        },
+        "platforms/websim": {
+          "ok": 35
+        },
+        "templates/readdy": {
+          "blocked": 17,
+          "ok": 3
+        },
+        "platforms/macaly": {
+          "ok": 34,
+          "dead": 1
+        },
+        "templates/rocket": {
+          "ok": 14,
+          "dead": 1,
+          "blocked": 5
+        },
+        "effort_ground_truth/lovable": {
+          "ok": 1,
+          "login_wall": 1
+        }
+      },
+      "analysed": 448,
+      "seed": 20261209,
+      "design_sha256": "f9d82d188302371e95c1f0161fb41e5043c6ac19acb1a9351a0f418a0e436261",
+      "sample_run_id": "01M9DJ43EW69Y5N6C99S3ARWED",
+      "drawn_at": "2026-12-09T14:08:08+00:00",
+      "capture_first": "2026-12-09T14:08:08+00:00",
+      "capture_last": "2026-12-09T15:44:05+00:00"
+    }
+  },
+  "captures": {
+    "by_status": {
+      "ok": 448,
+      "dead": 92,
+      "login_wall": 42,
+      "blocked": 24,
+      "error": 8
+    },
+    "apps_captured": 610,
+    "first": "2026-12-09T14:08:08+00:00",
+    "last": "2026-12-09T15:44:05+00:00",
+    "protocol_versions": {
+      "pilot-0.1": 614
+    },
+    "config_hashes": {
+      "add4d039290f": 614
+    },
+    "status_detail_top": [
+      [
+        "dead",
+        "netlify_site_not_found",
+        34
+      ],
+      [
+        "login_wall",
+        "redirect_to_login_path",
+        29
+      ],
+      [
+        "blocked",
+        "robots_txt_disallow",
+        18
+      ],
+      [
+        "dead",
+        "vercel_deployment_not_found",
+        18
+      ],
+      [
+        "dead",
+        "net:err_name_not_resolved",
+        16
+      ],
+      [
+        "dead",
+        "replit_not_live",
+        10
+      ],
+      [
+        "login_wall",
+        "login_form_only",
+        9
+      ],
+      [
+        "blocked",
+        "vercel_security_checkpoint",
+        5
+      ],
+      [
+        "dead",
+        "http_404",
+        4
+      ],
+      [
+        "error",
+        "net:err_ssl_version_or_cipher_mismatch",
+        4
+      ],
+      [
+        "login_wall",
+        "redirect_to_auth_host",
+        4
+      ],
+      [
+        "dead",
+        "github_pages_not_found",
+        2
+      ],
+      [
+        "dead",
+        "net:err_cert_common_name_invalid",
+        2
+      ],
+      [
+        "error",
+        "exception:TargetClosedError",
+        2
+      ],
+      [
+        "error",
+        "timeout",
+        2
+      ],
+      [
+        "blocked",
+        "access_denied",
+        1
+      ],
+      [
+        "dead",
+        "http_500_retryable",
+        1
+      ],
+      [
+        "dead",
+        "http_522_retryable",
+        1
+      ],
+      [
+        "dead",
+        "http_525_retryable",
+        1
+      ],
+      [
+        "dead",
+        "vercel_deployment_disabled",
+        1
+      ],
+      [
+        "dead",
+        "vercel_deployment_paused",
+        1
+      ],
+      [
+        "dead",
+        "vercel_not_found",
+        1
+      ]
+    ]
+  },
+  "tool_versions": {
+    "browsertrix={'image': 'webrecorder/browsertrix-crawler:1.15.5@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'repo_digests': ['webrecorder/browsertrix-crawler@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843'], 'image_id': 'sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'crawler_version': '1.15.5'}": 614,
+    "playwright=1.58.0": 614,
+    "axe_core=4.14.1": 614,
+    "lighthouse_pinned=13.7.0": 614,
+    "python=3.12.16": 614,
+    "httpx=0.29.0": 614,
+    "tldextract=5.4.0": 614,
+    "pillow=13.0.0": 614,
+    "vibecap_git=e7e435c": 614,
+    "vibecap_git_dirty=True": 614,
+    "chromium=145.0.7632.6": 596,
+    "chromium=None": 18
+  },
+  "effort": {
+    "captures_with_features": 448
+  },
+  "runs": [
+    {
+      "kind": "capture",
+      "status": "ok",
+      "n": 2,
+      "first": "2026-12-09T14:08:08+00:00",
+      "last": "2026-12-09T15:44:06+00:00"
+    },
+    {
+      "kind": "discover",
+      "status": "ok",
+      "n": 25,
+      "first": "2026-12-09T10:12:59+00:00",
+      "last": "2026-12-09T14:07:33+00:00"
+    },
+    {
+      "kind": "effort",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T15:44:06+00:00",
+      "last": "2026-12-09T15:46:25+00:00"
+    },
+    {
+      "kind": "export",
+      "status": "ok",
+      "n": 2,
+      "first": "2026-12-09T15:46:26+00:00",
+      "last": "2026-12-09T19:04:31+00:00"
+    },
+    {
+      "kind": "lighthouse",
+      "status": "failed",
+      "n": 1,
+      "first": "2026-12-09T15:46:41+00:00",
+      "last": "2026-12-09T15:51:16+00:00"
+    },
+    {
+      "kind": "lighthouse",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T15:51:16+00:00",
+      "last": "2026-12-09T19:04:28+00:00"
+    },
+    {
+      "kind": "probe",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T08:34:47+00:00",
+      "last": "2026-12-09T08:34:47+00:00"
+    },
+    {
+      "kind": "sample",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-09T14:08:08+00:00",
+      "last": "2026-12-09T14:08:08+00:00"
+    }
+  ],
+  "config_hashes": {
+    "add4d039290f": 33,
+    "68a5acc9118b": 1
+  },
+  "git_commits": {
+    "e7e435c+dirty": 25,
+    "e2ecb69+dirty": 9
+  },
+  "discovery_first": "2026-12-09T10:12:59+00:00",
+  "discovery_last": "2026-12-09T14:07:33+00:00"
+}

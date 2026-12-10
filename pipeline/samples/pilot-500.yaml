@@ -1,0 +1,72 @@
+# Sampling design for the Phase-1 pilot. Read by `vibecap sample pilot`.
+# Changing this file changes the sample: its sha256 is stored in the run record.
+#
+# Families are listed in ASSIGNMENT PRIORITY order: an app found by several
+# channels belongs to the first family whose `match` it satisfies (so every app
+# is in exactly one stratum and inclusion probabilities are well defined).
+# An app that matches a family but fails that family's `require` is NOT passed
+# on to later families; it is recorded as excluded for this sample.
+#
+# match:      all given keys must hold; within a list any element may match.
+#   channels: [..]   any of the app's discovery channels
+#   sources:  [..]   fnmatch globs over the app's discovery sources
+#   platforms: [..]  apps.platform ('unknown' for NULL)
+#   is_control: bool
+# require:
+#   exclude_hosts: [..]   e.g. a v0 chat page is not a deployed app
+#   has_ground_truth: bool  (effort ground truth in discoveries.meta_json)
+# substrata: none | platform | source | ground_truth
+# allocation (across substrata): equal | proportional | priority
+#   equal        round-robin (sorted names) => as equal as possible, capped
+#   proportional D'Hondt on the substratum frame size N_h, capped
+#   priority     fill substrata in `priority_order` before the next one
+# cap_per_substratum: max apps per substratum (null = no cap)
+# Quotas: counted families get round(share * target) (largest remainder);
+# unfilled quota is reallocated to families with spare capacity in proportion
+# to their share (D'Hondt, ties broken by list order) until nothing can move.
+# Uncounted families (templates, controls) are drawn in addition to `target`.
+
+name: pilot-500
+seed: 20261209
+target: 500
+
+families:
+  # Platform-made / official templates (reference builds for template similarity).
+  # Not take_all: Rocket alone lists ~19.7k generated templates (integration, 2026-12-09).
+  - name: templates
+    counted: false
+    n: 60
+    match: {sources: ["template:*", "gallery:lovable_templates", "gallery:readdy_templates"]}
+    substrata: platform
+    allocation: equal
+
+  - name: controls
+    counted: false
+    n: 50
+    match: {is_control: true}
+    substrata: source
+    allocation: equal
+
+  # PI 2026-12-09 (D-031): balance platforms, keep GitHub small.
+  # GitHub-found apps enter ONLY through this family and only with effort ground truth
+  # (prompt counts / platform-bot edit history); they serve build-effort calibration.
+  # GitHub apps without ground truth match here, fail `require`, and are excluded.
+  # (v0 chats have no deploy URL, so the former v0_chats family was always empty; dropped.)
+  - name: effort_ground_truth
+    counted: true
+    share: 0.10
+    match: {channels: [github]}
+    require: {has_ground_truth: true}
+    substrata: platform
+    allocation: equal
+
+  # Everything else, one pool stratified by platform with equal allocation, so that each
+  # platform contributes about the same number of apps (small platforms are taken whole and
+  # their unused quota goes to the others). Old 2025 repo data competes within its platform.
+  - name: platforms
+    counted: true
+    share: 0.90
+    match: {channels: [gallery, sitemap, social, legacy]}
+    substrata: platform
+    allocation: equal
+    cap_per_substratum: 60
