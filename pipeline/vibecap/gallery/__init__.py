@@ -236,14 +236,61 @@ def build(out_dir: Path | None = None, *, sample: str | None = None, export_firs
     for f in ("index.html", "replay.html"):
         shutil.copy2(STATIC / f, gdir / f)
     replay_ok = _install_replay(gdir)
-    return {**meta, "gallery": str(gdir / "index.html"), "thumbnails": n_thumbs, "replay": replay_ok}
+    data_zip = _data_download(gdir)
+    return {**meta, "gallery": str(gdir / "index.html"), "thumbnails": n_thumbs, "replay": replay_ok,
+            "data_download": data_zip}
+
+
+DATA_README = """Vibe-coded apps dataset: catalog export
+=======================================
+Hive-partitioned Parquet tables (apps, discoveries, samples, captures, capture_summary,
+effort_features, runs) plus views_relative.sql. Open with DuckDB from the folder that contains
+this README:
+
+    duckdb -init views_relative.sql
+    select * from app_wide limit 10;
+
+Screenshots, HTML and WACZ archives are not in this zip; open them per app in the gallery.
+Data-use terms: research use by the named account holder only; do not redistribute; author
+handles are salted hashes; report concerns to the PI. Methods: docs/methodology/ in the repo.
+"""
+
+
+def _data_download(gdir: Path) -> str | None:
+    """Zip the Parquet catalog for signed-in collaborators (gallery/downloads/)."""
+    import zipfile
+    cat = config.CATALOG_DIR
+    if not (cat / "views.sql").exists():
+        return None
+    ddir = gdir / "downloads"
+    ddir.mkdir(parents=True, exist_ok=True)
+    out = ddir / "vibe-dataset-catalog.zip"
+    tmp = out.with_suffix(".tmp")
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED) as z:   # parquet is already compressed
+        z.writestr("vibe-dataset-catalog/README.txt", DATA_README)
+        z.writestr("vibe-dataset-catalog/views_relative.sql",
+                   (cat / "views.sql").read_text().replace(str(cat), "catalog"))
+        for f in sorted(cat.rglob("*")):
+            if f.is_file() and not f.name.startswith(".") and ".tmp_" not in str(f):
+                z.write(f, "vibe-dataset-catalog/catalog/" + f.relative_to(cat).as_posix())
+    tmp.replace(out)
+    return str(out)
 
 
 # --------------------------------------------------------------------------------- server
-def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None) -> None:
+def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None, auth: bool = True) -> None:
+    """Serve the gallery. With auth (default) every path except /robots.txt and /login needs a
+    signed-in named account (gallery/access.py); only /gallery/ and /captures/ are served."""
     import http.server
     import socketserver
+    from urllib.parse import parse_qs, quote, urlsplit
+
     import zstandard
+
+    from . import access
+    if auth and not access.load_users():
+        raise SystemExit("auth is on but there are no accounts: run `vibecap gallery user add <name>` "
+                         "(or --no-auth for localhost-only use)")
 
     root = Path(root or config.ARCHIVE_ROOT).resolve()
     if not (root / "gallery" / "index.html").exists():
@@ -266,7 +313,120 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None) -
             p = self.path.split("?", 1)[0]
             return p.startswith("/captures/") and (p.endswith(".html") or p.endswith(".html.zst"))
 
+        # ---- access control
+        def _ip(self) -> str:
+            fwd = self.headers.get("X-Forwarded-For")
+            if fwd and self.client_address[0] in ("127.0.0.1", "::1"):
+                return fwd.split(",")[0].strip()      # behind tailscale serve/funnel
+            return self.client_address[0]
+
+        def _https(self) -> bool:
+            return self.headers.get("X-Forwarded-Proto", "").lower() == "https"
+
+        def _send(self, code: int, body: str, ctype: str = "text/html; charset=utf-8", headers: dict | None = None):
+            b = body.encode()
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(b)))
+            for k, v in (headers or {}).items():
+                self.send_header(k, v)
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(b)
+
+        def _redirect(self, loc: str, headers: dict | None = None):
+            self.send_response(303)
+            self.send_header("Location", loc)
+            self.send_header("Content-Length", "0")
+            for k, v in (headers or {}).items():
+                self.send_header(k, v)
+            self.end_headers()
+
+        def _gate(self) -> bool:
+            """True if the request may proceed; otherwise a response has been sent."""
+            from urllib.parse import unquote
+            import posixpath
+            raw = unquote(urlsplit(self.path).path)
+            if ".." in raw.split("/") or "\\" in raw or "\x00" in raw:
+                self._send(404, "not found", "text/plain")
+                return False
+            # check access on the normalised path the file server will actually open
+            path = posixpath.normpath(raw) + ("/" if raw.endswith("/") and raw != "/" else "")
+            self.user = access.session_user(self.headers.get("Cookie")) if auth else "local"
+            if path == "/robots.txt":
+                self._send(200, access.ROBOTS, "text/plain")
+                return False
+            if not auth and (self.headers.get("X-Forwarded-For") or self.headers.get("Tailscale-Funnel-Request")):
+                # --no-auth is for this machine only: refuse anything arriving through a proxy/funnel
+                self._send(403, "this gallery server runs without accounts; local access only", "text/plain")
+                return False
+            if path == "/whoami":
+                self._send(200, json.dumps({"user": self.user if auth else None, "auth": auth}), "application/json")
+                return False
+            if path == "/login" and self.command in ("GET", "HEAD"):
+                nxt = parse_qs(urlsplit(self.path).query).get("next", ["/gallery/"])[0]
+                self._send(200, access.LOGIN_PAGE.format(next=quote(nxt, safe="/#?=&"), error=""))
+                return False
+            if path == "/logout":
+                access.log("logout", self.user, self._ip())
+                self._redirect("/login", {"Set-Cookie": f"{access.COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax"})
+                return False
+            if not self.user:
+                if self.command == "GET" and (path in ("/", "") or path.endswith("/") or path.endswith(".html")):
+                    self._redirect("/login?next=" + quote(self.path, safe=""))
+                else:
+                    self._send(401, "sign in required", "text/plain")
+                return False
+            if path in ("/", ""):
+                self._redirect("/gallery/")
+                return False
+            if not (path.startswith("/gallery/") or path.startswith("/captures/")):
+                self._send(404, "not found", "text/plain")
+                return False
+            if auth:
+                if path.endswith(".wacz") and "Range" not in self.headers:
+                    access.log("download_wacz", self.user, self._ip(), path=path)
+                elif path.startswith("/gallery/downloads/"):
+                    access.log("download_data", self.user, self._ip(), path=path)
+                elif path == "/gallery/replay.html":
+                    access.log("replay", self.user, self._ip(), query=urlsplit(self.path).query[:300])
+            return True
+
+        def do_POST(self):
+            if urlsplit(self.path).path != "/login":
+                return self._send(405, "method not allowed", "text/plain")
+            ip = self._ip()
+            n = int(self.headers.get("Content-Length") or 0)
+            form = parse_qs(self.rfile.read(min(n, 4096)).decode("utf-8", "replace"))
+            user, pw = form.get("user", [""])[0], form.get("password", [""])[0]
+            nxt = form.get("next", ["/gallery/"])[0]
+            if not nxt.startswith("/") or nxt.startswith("//"):
+                nxt = "/gallery/"
+            if access.throttled(ip):
+                access.log("login_throttled", user[:40], ip)
+                return self._send(429, access.LOGIN_PAGE.format(next=quote(nxt, safe="/#?=&"),
+                                  error='<p class="err">Too many attempts. Try again in 15 minutes.</p>'))
+            if not access.check_password(user, pw):
+                access.record_fail(ip)
+                access.log("login_failed", user[:40], ip)
+                return self._send(401, access.LOGIN_PAGE.format(next=quote(nxt, safe="/#?=&"),
+                                  error='<p class="err">Wrong user name or password.</p>'))
+            access.log("login", user.strip().lower(), ip)
+            cookie = (f"{access.COOKIE}={access.make_session(user)}; Path=/; Max-Age={access.SESSION_S}; "
+                      f"HttpOnly; SameSite=Lax" + ("; Secure" if self._https() else ""))
+            self._redirect(nxt, {"Set-Cookie": cookie})
+
+        def do_HEAD(self):
+            if self._gate():
+                return super().do_HEAD()
+
+        def list_directory(self, path):  # never list directories
+            self.send_error(404)
+            return None
+
         def end_headers(self):
+            self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
+            self.send_header("Referrer-Policy", "no-referrer")
             if self._inert():
                 # archived markup is evidence, not code: no scripts, opaque origin, no network
                 self.send_header("Content-Security-Policy",
@@ -275,12 +435,9 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None) -
             super().end_headers()
 
         def do_GET(self):
-            path = self.path.split("?", 1)[0]
-            if path in ("/", ""):
-                self.send_response(302)
-                self.send_header("Location", "/gallery/")
-                self.end_headers()
+            if not self._gate():
                 return
+            path = self.path.split("?", 1)[0]
             if path.startswith("/captures/") and path.endswith(".html.zst"):
                 return self._zst_html(path)
             if "Range" in self.headers:
@@ -347,7 +504,10 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None) -
 
     with Server((host, port), Handler) as httpd:
         print(f"gallery: http://{'localhost' if host in ('127.0.0.1', '::1') else host}:{port}/gallery/  "
-              f"(serving {root}; Ctrl-C to stop)", flush=True)
+              f"(serving {root}; auth={'on, ' + str(len(access.load_users())) + ' accounts' if auth else 'OFF'}; "
+              f"Ctrl-C to stop)", flush=True)
+        if not auth and host not in ("127.0.0.1", "localhost", "::1"):
+            raise SystemExit("refusing to serve without auth beyond localhost")
         if host not in ("127.0.0.1", "localhost", "::1"):
             print("WARNING: listening beyond localhost - the archive is not cleared for sharing", flush=True)
         try:

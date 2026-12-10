@@ -52,6 +52,11 @@ Rocket's ~19.7k) are kept only as a separate, uncounted reference stratum (D-017
 involving minors are quarantined and excluded (D-021). Adult content is flagged and
 excluded from the main analyses.
 
+## Comparison groups (not vibe-coded by IC1, collected for contrast)
+
+- **Human-built controls:** GitHub repositories created before November 2022, with deployments (D-018).
+- **Coding-agent builds:** apps built with coding agents in an IDE, such as Cursor, Claude Code, Codex or Kiro (D-035). They come from Vibe Jam, "vibe coding" Devpost events and AI-IDE hackathons, and form sample `ide-agents-1`. They must meet IC2–IC5, and only hosted apps are captured.
+
 ## Recorded, not excluded
 
 - **Artifact type:** website/landing page, web app/tool, game, personal page, other. Games
@@ -86,7 +91,7 @@ silently dropped.
 | Hugging Face DeepSite, AnyCoder | strong (tag written by the builder) | HTML sites; AnyCoder apps that show only a stock Gradio/Streamlit interface are excluded (`stock_framework_ui`); adult clusters excluded (IC5) | include |
 | vibeapps.dev, vibcod.dev directories | weak (directory claim) | websites and web apps | include, platform basis "claim" |
 | Devpost builder-required hackathons (incl. Berrry "Single Shot", Plotly Vibe-a-Thon) | medium (rules) | web apps | include |
-| Vibe Jam, "vibe coding" Devpost events, AI-IDE hackathons (Cursor, Claude Code, Kiro, Trae) | coding agents in an IDE, not a hosted builder | mostly web apps and games | **held**: scope question for the PI (would need an IC1 amendment) |
+| Vibe Jam, "vibe coding" Devpost events, AI-IDE hackathons (Cursor, Claude Code, Kiro, Trae) | coding agents in an IDE, not a hosted builder | mostly web apps and games | comparison group (D-035) |
 | itch.io "AI-assisted code" games | IDE-level AI help | games | not built (Cloudflare challenge, and same scope question) |
 | Blink | strong | public pages lead only to owner-only previews (fails IC3) | excluded |
 | Claude and ChatGPT shares | fails IC1 | | excluded (D-021) |

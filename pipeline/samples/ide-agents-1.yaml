@@ -1,0 +1,17 @@
+# Comparison group: apps built with coding agents in an IDE (Cursor, Claude Code, Codex, Kiro,
+# Trae, ...), not with a hosted app builder (D-035; INCLUSION.md "comparison groups").
+# Only apps with a live web deployment are captured (discovery excludes entries without one).
+# A separate sample with its own weights; not pooled with pilot-500 / supp-1.
+
+name: ide-agents-1
+seed: 20261210
+target: 300
+
+families:
+  - name: ide_agents
+    counted: true
+    share: 1.0
+    match: {sources: ["gallery:vibejam", "gallery:devpost_vibe_coding", "gallery:devpost_ai_ide"]}
+    substrata: source
+    allocation: equal
+    cap_per_substratum: 120

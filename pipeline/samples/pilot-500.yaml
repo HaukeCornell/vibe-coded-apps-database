@@ -47,6 +47,15 @@ families:
     substrata: source
     allocation: equal
 
+  # D-035 (2026-12-10): apps built with coding agents in an IDE are a separate comparison
+  # group (samples/ide-agents-1.yaml). This uncounted family with n: 0 claims them first, so they
+  # never enter the platforms pool on a redraw. It changes nothing in the drawn pilot-500 sample.
+  - name: ide_agents_excluded
+    counted: false
+    n: 0
+    match: {sources: ["gallery:vibejam", "gallery:devpost_vibe_coding", "gallery:devpost_ai_ide"]}
+    substrata: none
+
   # PI 2026-12-09 (D-031): balance platforms, keep GitHub small.
   # GitHub-found apps enter ONLY through this family and only with effort ground truth
   # (prompt counts / platform-bot edit history); they serve build-effort calibration.

@@ -100,6 +100,7 @@
     <span id="built"></span>
     <span id="mode"></span>
     <span>Click a card · <kbd>←</kbd>/<kbd>→</kbd> next/previous · <kbd>Esc</kbd> close</span>
+    <span id="account" style="margin-left:auto"></span>
   </div>
 </header>
 <main>
@@ -167,6 +168,11 @@ if (APPS.some((a) => a.capture_status === "ok")) $("f-status").value = "ok";
 const m = G.meta || {};
 $("built").textContent = `built ${m.built_at || "?"} · config ${m.config_hash || "?"} · git ${m.git_commit || "?"}` + (m.sample ? ` · sample ${m.sample}` : "");
 $("mode").innerHTML = SERVED ? "replay on" : "static mode: run <code>vibecap gallery serve</code> for replay and HTML views";
+if (SERVED) fetch("/whoami", { credentials: "same-origin" }).then((r) => r.ok ? r.json() : null).then((w) => {
+  const links = ['<a href="downloads/vibe-dataset-catalog.zip" download>Download data (Parquet catalog)</a>'];
+  if (w && w.auth && w.user) links.push(`signed in as <b>${esc(w.user)}</b> · <a href="/logout">sign out</a>`);
+  $("account").innerHTML = links.join(" · ");
+}).catch(() => {});
 
 const num = (v) => (typeof v === "number" ? v : -Infinity);
 const SORTS = {
@@ -213,6 +219,7 @@ function card(a, i) {
   if (typeof a.lh_desktop_accessibility === "number") chips.push(`<span class="chip ${scoreCls(a.lh_desktop_accessibility).replace("s-good", "ok").replace("s-mid", "warn").replace("s-low", "bad")}">a11y ${Math.round(a.lh_desktop_accessibility * 100)}</span>`);
   if (typeof a.n_internal_routes === "number") chips.push(`<span class="chip">${a.n_internal_routes} routes</span>`);
   if (a.is_control) chips.push(`<span class="chip warn">control</span>`);
+  if (a._samples.some((x) => x.startsWith("ide-agents"))) chips.push(`<span class="chip warn">IDE agent</span>`);
   return `<button class="card" data-i="${i}"><div class="thumb">${thumb}</div><div class="cbody">
     <div class="ctitle" title="${esc(a._title)}">${esc(a._title)}</div>
     <div class="chost">${esc(a.host || a.url)}</div><div class="chips">${chips.join("")}</div></div></button>`;

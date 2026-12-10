@@ -430,10 +430,29 @@ def gallery_build(sample: Optional[str] = typer.Option(None, "--sample", help="o
 
 @gallery_app.command("serve")
 def gallery_serve(port: int = typer.Option(8765, help="port"),
-                  host: str = typer.Option("127.0.0.1", help="bind address (keep localhost; use ssh -L to view remotely)")):
-    """Serve the archive on localhost: gallery, WACZ replay, inert DOM/raw HTML views."""
+                  host: str = typer.Option("127.0.0.1", help="bind address (keep localhost; share via tailscale serve/funnel)"),
+                  auth: bool = typer.Option(True, "--auth/--no-auth", help="require a named account (no-auth: this machine only)")):
+    """Serve the gallery, WACZ replay and inert HTML views; sign-in required unless --no-auth."""
     from .gallery import serve
-    serve(host=host, port=port)
+    serve(host=host, port=port, auth=auth)
+
+
+@gallery_app.command("user")
+def gallery_user(action: str = typer.Argument(..., help="add | remove | list"),
+                 name: Optional[str] = typer.Argument(None, help="account name, e.g. jdoe"),
+                 note: str = typer.Option("", help="who this is / affiliation (stored with the account)")):
+    """Manage gallery accounts (one per person). `add` prints a new random password once."""
+    from .gallery import access
+    if action == "list":
+        for n, u in access.load_users().items():
+            console.print(f"{n}\t{u.get('created', '')}\t{u.get('note', '')}")
+    elif action == "add" and name:
+        pw = access.add_user(name, note)
+        console.print(f"account [bold]{name.lower()}[/bold] password: [bold]{pw}[/bold]  (shown once; adding again resets it)")
+    elif action == "remove" and name:
+        console.print("removed" if access.remove_user(name) else "no such account")
+    else:
+        raise typer.BadParameter("use: add <name> | remove <name> | list")
 
 
 @app.command()

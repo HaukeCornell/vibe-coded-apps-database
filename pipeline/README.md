@@ -136,9 +136,27 @@ The detail view shows:
   `raw.html`, all served with `Content-Security-Policy: sandbox`. Archived markup is shown inert:
   no scripts run and nothing is fetched from the live app.
 
-To view from another machine, tunnel instead of binding wider:
-`ssh -L 8765:localhost:8765 <mac-mini>`, then open http://localhost:8765/gallery/. Screenshots
-and HTML are in the data-use-agreement tier (D-025), so the gallery is not to be published.
+### Sharing (D-036)
+
+`gallery serve` requires sign-in by default. Accounts are per person:
+
+```bash
+.venv/bin/vibecap gallery user add jdoe --note "Collaborator, Univ X"   # prints a password once
+.venv/bin/vibecap gallery user list
+.venv/bin/vibecap gallery user remove jdoe                             # revokes at once
+tailscale funnel --bg 8765          # public HTTPS at the Mac mini's ts.net name (sign-in still required)
+tailscale funnel --https=443 off    # stop sharing
+```
+
+- Only `/gallery/` and `/captures/` are served.
+- robots.txt disallows all, and every response sends `noindex`.
+- Failed logins are throttled.
+- Logins, downloads and replay opens are logged to `<WORK_ROOT>/logs/gallery_access.jsonl`.
+- Signed-in users can download WACZ files per app and the Parquet catalog (`gallery/downloads/`).
+- `--no-auth` is for this machine only: it refuses requests that arrive through a proxy or Funnel.
+
+The server must be running, with the archive volume mounted. After a reboot, mount the volume and
+start `vibecap gallery serve` again.
 
 ## Layout
 

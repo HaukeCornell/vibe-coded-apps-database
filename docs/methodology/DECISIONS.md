@@ -303,3 +303,15 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - **Held:** IDE-agent builds (Vibe Jam, "vibe coding" Devpost events, AI-IDE hackathons) pending a PI decision on whether IC1 extends from hosted builders to coding agents.
 - **Devpost ToS:** section 4 (2025-12-05) bans automated scraping while robots.txt allows everything. This is treated the same as D-033.
 
+### D-035 · 2026-12-10 · adopted (PI). Coding-agent builds are a separate comparison group
+- **Decision:** Apps built with coding agents in an IDE (Cursor, Claude Code, Codex, Kiro, Trae, ...) do not meet IC1, which requires a hosted builder. They are collected as a labelled comparison group, sample `ide-agents-1` (Vibe Jam, "vibe coding" Devpost events, AI-IDE hackathons; equal per source, up to 300).
+- **Capture:** Only apps with a live web deployment are captured. They are shown in the gallery with an "IDE agent" tag.
+- **Kept out of the main samples:** `pilot-500.yaml` has an uncounted `ide_agents_excluded` family with n 0, so a redraw cannot pull them into the platforms pool.
+
+### D-036 · 2026-12-10 · adopted (PI). Sharing the gallery with named collaborators (amends D-030)
+- **Access:** The gallery is reachable on the internet through Tailscale Funnel (HTTPS) at the Mac mini's ts.net name. Every path except the sign-in page and robots.txt requires a named account. Accounts are created with `vibecap gallery user add <name>`, one per person, and are only given to people covered by the IRB protocol and data-use terms.
+- **Keeping agents out:** There is no anonymous access. robots.txt disallows everything, every response is marked `X-Robots-Tag: noindex`, and failed logins are throttled per IP. The server only serves `/gallery/` and `/captures/`, never the state DB, raw source dumps or logs. Archived HTML is sandboxed.
+- **Downloads for people:** signed-in users can download per-app WACZ archives and files, and a zip of the Parquet catalog.
+- **Accountability:** logins, downloads and replay opens are logged per account (`<WORK_ROOT>/logs/gallery_access.jsonl`). `vibecap gallery user remove` revokes access at once.
+- **Not public:** this is still the data-use tier (D-025); a public release waits for the IRB determination and a takedown channel. Funnel is switched off with `tailscale funnel --https=443 off`.
+
