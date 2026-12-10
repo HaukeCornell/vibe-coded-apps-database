@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay · vibe dataset</title>
+<script src="replay/ui.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, -apple-system, sans-serif; background: #f4f4f2; }
+  header { display: flex; gap: 12px; align-items: center; padding: 8px 14px; border-bottom: 1px solid #ddd; background: #fff; }
+  header a { color: #1b5fc1; text-decoration: none; }
+  header code { color: #555; font-size: 12px; }
+  main { position: absolute; inset: 41px 0 0 0; }
+  replay-web-page { display: block; width: 100%; height: 100%; }
+  .err { padding: 24px; color: #a00; }
+</style>
+</head>
+<body>
+<header>
+  <a href="./" id="back">← gallery</a>
+  <strong id="t">Archived capture</strong>
+  <code id="src"></code>
+</header>
+<main id="main"></main>
+<script>
+  const p = new URLSearchParams(location.search);
+  const dir = p.get("dir");           // captures/platform=.../<capture_id>
+  const url = p.get("url") || "";
+  const main = document.getElementById("main");
+  if (location.protocol === "file:") {
+    main.innerHTML = '<p class="err">Replay needs the local server: run <code>vibecap gallery serve</code> and open http://localhost:8765/gallery/</p>';
+  } else if (!dir || !/^captures\/[^?#]+$/.test(dir) || dir.includes("..")) {
+    main.innerHTML = '<p class="err">No capture given.</p>';
+  } else {
+    if (p.get("app")) document.getElementById("back").href = "./#app=" + encodeURIComponent(p.get("app"));
+    const src = new URL("../" + dir + "/capture.wacz", location.href).href;
+    document.getElementById("src").textContent = dir.split("/").slice(-2).join(" / ");
+    document.getElementById("t").textContent = url || "Archived capture";
+    const rwp = document.createElement("replay-web-page");
+    rwp.setAttribute("source", src);
+    if (url) rwp.setAttribute("url", url);
+    rwp.setAttribute("replayBase", "./replay/");
+    rwp.setAttribute("embed", "default");   // keeps the URL bar + page list for clicking through pages
+    main.appendChild(rwp);
+  }
+</script>
+</body>
+</html>

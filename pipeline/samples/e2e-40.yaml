@@ -1,0 +1,81 @@
+# SCALED-DOWN copy of pilot-500.yaml used only for the integration end-to-end test.
+# Sampling design for the Phase-1 pilot. Read by `vibecap sample pilot`.
+# Changing this file changes the sample: its sha256 is stored in the run record.
+#
+# Families are listed in ASSIGNMENT PRIORITY order: an app found by several
+# channels belongs to the first family whose `match` it satisfies (so every app
+# is in exactly one stratum and inclusion probabilities are well defined).
+# An app that matches a family but fails that family's `require` is NOT passed
+# on to later families; it is recorded as excluded for this sample.
+#
+# match:      all given keys must hold; within a list any element may match.
+#   channels: [..]   any of the app's discovery channels
+#   sources:  [..]   fnmatch globs over the app's discovery sources
+#   platforms: [..]  apps.platform ('unknown' for NULL)
+#   is_control: bool
+# require:
+#   exclude_hosts: [..]   e.g. a v0 chat page is not a deployed app
+#   has_ground_truth: bool  (effort ground truth in discoveries.meta_json)
+# substrata: none | platform | source | ground_truth
+# allocation (across substrata): equal | proportional | priority
+#   equal        round-robin (sorted names) => as equal as possible, capped
+#   proportional D'Hondt on the substratum frame size N_h, capped
+#   priority     fill substrata in `priority_order` before the next one
+# cap_per_substratum: max apps per substratum (null = no cap)
+# Quotas: counted families get round(share * target) (largest remainder);
+# unfilled quota is reallocated to families with spare capacity in proportion
+# to their share (D'Hondt, ties broken by list order) until nothing can move.
+# Uncounted families (templates, controls) are drawn in addition to `target`.
+
+name: e2e-40
+seed: 20261209
+target: 40
+
+families:
+  # Platform-made / official templates (reference builds for template similarity).
+  # Not take_all: Rocket alone lists ~19.7k generated templates (integration, 2026-12-09).
+  - name: templates
+    counted: false
+    n: 4
+    match: {sources: ["template:*", "gallery:lovable_templates", "gallery:readdy_templates"]}
+    substrata: platform
+    allocation: equal
+
+  - name: controls
+    counted: false
+    n: 4
+    match: {is_control: true}
+    substrata: source
+    allocation: equal
+
+  - name: v0_chats
+    counted: true
+    share: 0.10
+    # only the chat sitemap: "*v0*" also matched gallery:v0_templates, which pulled every
+    # v0 community template into this family instead of galleries (review 2026-12-09, D-028)
+    match: {platforms: [v0], sources: ["sitemap:v0_chats"]}
+    require: {exclude_hosts: [v0.app, v0.dev]}   # only chats with a deploy URL
+    substrata: none
+
+  - name: github_readme
+    counted: true
+    share: 0.15
+    match: {channels: [github]}
+    substrata: ground_truth
+    allocation: priority
+    priority_order: [with_ground_truth, no_ground_truth]
+
+  - name: legacy
+    counted: true
+    share: 0.15
+    match: {channels: [legacy]}
+    substrata: platform
+    allocation: proportional
+
+  - name: galleries
+    counted: true
+    share: 0.60
+    match: {channels: [gallery, sitemap, social]}
+    substrata: platform
+    allocation: equal
+    cap_per_substratum: 3

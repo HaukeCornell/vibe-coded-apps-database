@@ -1,0 +1,352 @@
+{
+  "generated_at": "2026-12-09T19:04:31+00:00",
+  "nodes": [
+    {
+      "id": "frame",
+      "label": "Unique apps (deduplicated)",
+      "n": 42587
+    },
+    {
+      "id": "src_gallery_meku_community",
+      "label": "gallery:meku_community sightings",
+      "n": 20197
+    },
+    {
+      "id": "src_gallery_devpost_bolt_wlh",
+      "label": "gallery:devpost_bolt_wlh sightings",
+      "n": 9564
+    },
+    {
+      "id": "src_gallery_v0_templates",
+      "label": "gallery:v0_templates sightings",
+      "n": 2233
+    },
+    {
+      "id": "src_legacy_repo_2025",
+      "label": "legacy:repo_2025 sightings",
+      "n": 2231
+    },
+    {
+      "id": "src_sitemap_websim_projects",
+      "label": "sitemap:websim_projects sightings",
+      "n": 2000
+    },
+    {
+      "id": "src_gallery_base44_templates",
+      "label": "gallery:base44_templates sightings",
+      "n": 1243
+    },
+    {
+      "id": "src_sitemap_v0_chats",
+      "label": "sitemap:v0_chats sightings",
+      "n": 1000
+    },
+    {
+      "id": "src_gallery_devpost_v0",
+      "label": "gallery:devpost_v0 sightings",
+      "n": 857
+    },
+    {
+      "id": "src_gallery_devpost_base44",
+      "label": "gallery:devpost_base44 sightings",
+      "n": 641
+    },
+    {
+      "id": "src_gallery_macaly_community",
+      "label": "gallery:macaly_community sightings",
+      "n": 629
+    },
+    {
+      "id": "src_gallery_madewithlovable",
+      "label": "gallery:madewithlovable sightings",
+      "n": 609
+    },
+    {
+      "id": "src_github_readme_markers",
+      "label": "github:readme_markers sightings",
+      "n": 500
+    },
+    {
+      "id": "src_gallery_readdy_templates",
+      "label": "gallery:readdy_templates sightings",
+      "n": 411
+    },
+    {
+      "id": "src_gallery_figma_make_community",
+      "label": "gallery:figma_make_community sightings",
+      "n": 308
+    },
+    {
+      "id": "src_template_rocket_templates",
+      "label": "template:rocket_templates sightings",
+      "n": 300
+    },
+    {
+      "id": "src_gallery_lovable_templates",
+      "label": "gallery:lovable_templates sightings",
+      "n": 227
+    },
+    {
+      "id": "src_control_github_prechatgpt",
+      "label": "control:github_prechatgpt sightings",
+      "n": 200
+    },
+    {
+      "id": "src_template_readdy_ai_builder",
+      "label": "template:readdy_ai_builder sightings",
+      "n": 170
+    },
+    {
+      "id": "src_gallery_devpost_lovable",
+      "label": "gallery:devpost_lovable sightings",
+      "n": 145
+    },
+    {
+      "id": "src_gallery_floot_showcase",
+      "label": "gallery:floot_showcase sightings",
+      "n": 70
+    },
+    {
+      "id": "src_gallery_devpost_replit",
+      "label": "gallery:devpost_replit sightings",
+      "n": 51
+    },
+    {
+      "id": "src_gallery_anything_showcase",
+      "label": "gallery:anything_showcase sightings",
+      "n": 41
+    },
+    {
+      "id": "src_gallery_devpost_figma_make",
+      "label": "gallery:devpost_figma_make sightings",
+      "n": 40
+    },
+    {
+      "id": "src_gallery_madewithbolt",
+      "label": "gallery:madewithbolt sightings",
+      "n": 29
+    },
+    {
+      "id": "src_gallery_rocket_showcases",
+      "label": "gallery:rocket_showcases sightings",
+      "n": 29
+    },
+    {
+      "id": "eligible",
+      "label": "Eligible",
+      "n": 34422
+    },
+    {
+      "id": "excluded",
+      "label": "Excluded (frame)",
+      "n": 8165
+    },
+    {
+      "id": "pilot_500_sampled",
+      "label": "Sampled: pilot-500",
+      "n": 610
+    },
+    {
+      "id": "pilot_500_blocked",
+      "label": "pilot-500: blocked",
+      "n": 24
+    },
+    {
+      "id": "pilot_500_dead",
+      "label": "pilot-500: dead",
+      "n": 92
+    },
+    {
+      "id": "pilot_500_error",
+      "label": "pilot-500: error",
+      "n": 4
+    },
+    {
+      "id": "pilot_500_login_wall",
+      "label": "pilot-500: login_wall",
+      "n": 42
+    },
+    {
+      "id": "pilot_500_ok",
+      "label": "pilot-500: ok",
+      "n": 448
+    },
+    {
+      "id": "pilot_500_analysed",
+      "label": "pilot-500: analysed",
+      "n": 448
+    }
+  ],
+  "edges": [
+    {
+      "from": "src_gallery_meku_community",
+      "to": "frame",
+      "n": 20196
+    },
+    {
+      "from": "src_gallery_devpost_bolt_wlh",
+      "to": "frame",
+      "n": 9526
+    },
+    {
+      "from": "src_gallery_v0_templates",
+      "to": "frame",
+      "n": 2233
+    },
+    {
+      "from": "src_legacy_repo_2025",
+      "to": "frame",
+      "n": 2231
+    },
+    {
+      "from": "src_sitemap_websim_projects",
+      "to": "frame",
+      "n": 2000
+    },
+    {
+      "from": "src_gallery_base44_templates",
+      "to": "frame",
+      "n": 1243
+    },
+    {
+      "from": "src_sitemap_v0_chats",
+      "to": "frame",
+      "n": 1000
+    },
+    {
+      "from": "src_gallery_devpost_v0",
+      "to": "frame",
+      "n": 854
+    },
+    {
+      "from": "src_gallery_devpost_base44",
+      "to": "frame",
+      "n": 633
+    },
+    {
+      "from": "src_gallery_macaly_community",
+      "to": "frame",
+      "n": 629
+    },
+    {
+      "from": "src_gallery_madewithlovable",
+      "to": "frame",
+      "n": 607
+    },
+    {
+      "from": "src_github_readme_markers",
+      "to": "frame",
+      "n": 498
+    },
+    {
+      "from": "src_gallery_readdy_templates",
+      "to": "frame",
+      "n": 410
+    },
+    {
+      "from": "src_gallery_figma_make_community",
+      "to": "frame",
+      "n": 308
+    },
+    {
+      "from": "src_template_rocket_templates",
+      "to": "frame",
+      "n": 300
+    },
+    {
+      "from": "src_gallery_lovable_templates",
+      "to": "frame",
+      "n": 227
+    },
+    {
+      "from": "src_control_github_prechatgpt",
+      "to": "frame",
+      "n": 196
+    },
+    {
+      "from": "src_template_readdy_ai_builder",
+      "to": "frame",
+      "n": 156
+    },
+    {
+      "from": "src_gallery_devpost_lovable",
+      "to": "frame",
+      "n": 145
+    },
+    {
+      "from": "src_gallery_floot_showcase",
+      "to": "frame",
+      "n": 70
+    },
+    {
+      "from": "src_gallery_devpost_replit",
+      "to": "frame",
+      "n": 51
+    },
+    {
+      "from": "src_gallery_anything_showcase",
+      "to": "frame",
+      "n": 41
+    },
+    {
+      "from": "src_gallery_devpost_figma_make",
+      "to": "frame",
+      "n": 40
+    },
+    {
+      "from": "src_gallery_madewithbolt",
+      "to": "frame",
+      "n": 29
+    },
+    {
+      "from": "src_gallery_rocket_showcases",
+      "to": "frame",
+      "n": 29
+    },
+    {
+      "from": "frame",
+      "to": "eligible",
+      "n": 34422
+    },
+    {
+      "from": "frame",
+      "to": "excluded",
+      "n": 8165
+    },
+    {
+      "from": "eligible",
+      "to": "pilot_500_sampled",
+      "n": 610
+    },
+    {
+      "from": "pilot_500_sampled",
+      "to": "pilot_500_blocked",
+      "n": 24
+    },
+    {
+      "from": "pilot_500_sampled",
+      "to": "pilot_500_dead",
+      "n": 92
+    },
+    {
+      "from": "pilot_500_sampled",
+      "to": "pilot_500_error",
+      "n": 4
+    },
+    {
+      "from": "pilot_500_sampled",
+      "to": "pilot_500_login_wall",
+      "n": 42
+    },
+    {
+      "from": "pilot_500_sampled",
+      "to": "pilot_500_ok",
+      "n": 448
+    },
+    {
+      "from": "pilot_500_ok",
+      "to": "pilot_500_analysed",
+      "n": null
+    }
+  ]
+}

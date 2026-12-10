@@ -1,0 +1,282 @@
+# Decision log
+
+A dated record of every methodological decision. Each entry gives the
+rationale and the alternatives we rejected. Entries are append-only: to change
+a decision, add a new entry that supersedes the old one and cite both IDs.
+METHODS.md cites these IDs.
+
+Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
+
+---
+
+## Archiving and capture
+
+### D-001 · 2026-12-09 · adopted. Archive with browsertrix-crawler WACZ, not ArchiveBox
+- **Decision:** Use Webrecorder `browsertrix-crawler` 1.15.5, with the image pinned by digest, to write one WACZ per capture.
+- **Rationale:**
+  - ArchiveBox writes its WARC with `wget`, which does not run JavaScript.
+  - Vibe-coded apps are React/Vite single-page apps that ship an empty `<div id="root">`, so a wget archive of one would be empty.
+  - WACZ wraps WARC (ISO 28500), can be replayed offline (replayweb.page, pywb), and is the format web-archiving research expects.
+- **Alternatives:**
+  - ArchiveBox: rejected, because it does not render JavaScript.
+  - SingleFile only: rejected, because the output is not a replayable WARC.
+  - Harvard LIL Scoop: kept as the fallback (D-002).
+
+### D-002 · 2026-12-09 · adopted. Scoop is the fallback archiver only
+- **Decision:** Use Scoop (Node 22) only if Docker is unavailable.
+- **Rationale:** It needs no Docker, but it captures less completely than browsertrix.
+- **Alternatives:** None that render JavaScript and write WARC without a container.
+
+### D-003 · 2026-12-09 · provisional. Storage
+- **Decision:** For the pilot, store bulk data on an encrypted APFS sparsebundle on the LaCie drive. Keep mutable state (SQLite) on the internal SSD.
+- **Rationale:** The LaCie is formatted exFAT with 256 KiB clusters. On that filesystem:
+  - every small file wastes space;
+  - SQLite and DuckDB locking is unsafe;
+  - the drive is shared with Time Machine and personal files;
+  - it would be our only copy.
+
+  An APFS image inside it fixes the filesystem problems. Encryption protects captured personal data and secrets.
+- **Alternatives:**
+  - Raw exFAT: rejected.
+  - Two dedicated 8–12 TB drives (archive plus backup): recommended before scaling; pending purchase.
+
+### D-004 · 2026-12-09 · adopted. Two-visit capture
+- **Decision:** Visit each app twice, seconds apart:
+  1. browsertrix writes the archive (WACZ);
+  2. Playwright then visits the same live URL for instrumentation: DOM at two viewports, accessibility tree, forms, HAR, cookies and storage, console, consent banner, JS-off render, and screenshots.
+- **Rationale:**
+  - Several measures must be taken live, before any interaction: cookies, console output, timings and the consent banner.
+  - browsertrix's own behaviours cannot serialise forms or open custom dropdowns.
+  - We state the two-visit design in the methods section.
+- **Alternatives:**
+  - Instrument inside browsertrix with custom behaviours: brittle, and it limits the instruments we can use.
+  - Instrument the replayed archive: misses network and cookie behaviour.
+
+### D-005 · 2026-12-09 · adopted. No video or audio; log every skipped media request
+- **Decision:**
+  - Block video and audio, including YouTube and Vimeo embeds, by URL pattern.
+  - Log every blocked request with its URL, MIME type and size (from Content-Length if cheap) in `skipped_media.jsonl`.
+- **Rationale:**
+  - Video dominates storage but adds nothing to the planned measures.
+  - The log lets us add the skipped bytes back, so page weight and CO₂ estimates stay comparable to HTTP Archive.
+- **Alternatives:** Full capture: storage cost roughly 10× higher.
+
+### D-006 · 2026-12-09 · adopted. No forms, no logins, no API or database probing
+- **Decision:** Capture only what an anonymous browser sees without interacting with the page. The only exceptions:
+  - opening custom dropdowns, to serialise their options;
+  - dismissing a consent banner, to compare before and after.
+- **Rationale:**
+  - Ethics: we do not create records in other people's backends.
+  - Legality.
+  - Reproducibility.
+- **Alternatives:** Interaction scripts: rejected for the pilot.
+
+### D-007 · 2026-12-09 · adopted. Lighthouse performance runs one at a time; other categories in parallel
+- **Decision:**
+  - **Accessibility, best-practices and SEO:** run for every app, 4–6 runs in parallel. Plan to run them against the replayed archive. The pilot fallback runs live, and the run records which mode it used.
+  - **Performance:** run live, strictly one at a time, on a stratified subsample, with 3–5 repeats on about 1–2k apps.
+  - **INP:** not reported.
+- **Rationale:**
+  - Lighthouse's documentation warns that parallel runs on one machine distort performance results.
+  - INP cannot be measured in a lab run.
+- **Alternatives:** PageSpeed Insights API for the remaining apps, cross-checked against our runs on about 1k apps.
+
+### D-013 · 2026-12-09 · adopted. Crawler identity and politeness
+- **Discovery:**
+  - User agent `CornellVibeDatasetResearch/0.1 (+contact URL)`.
+  - Obey robots.txt; every robots.txt consulted is archived with the run.
+  - At least 1 s between requests to the same host.
+  - Back off on 429 and 5xx responses.
+- **Capture:**
+  - A real Chrome 145 user agent plus the research token.
+  - Accept-Language en-US, timezone America/New_York, one recorded vantage point.
+- **Rationale:** Lovable's badge script changes behaviour when `navigator.userAgent` contains "puppeteer". A bare bot user agent would therefore measure a page real users never see.
+- **Alternatives:** A pure bot user agent, which would make the measurements invalid.
+
+### D-014 · 2026-12-09 · adopted. Viewports
+- **Decision:**
+  - Desktop 1440×900, which matches Impeccable and the Vibe Design Arena labels.
+  - Mobile 390×844.
+  - Screenshots: a lossless PNG of the viewport plus a full-page WebP, capped at 16,000 px high.
+
+### D-015 · 2026-12-09 · provisional. Capture scope and limits
+- **Decision:**
+  - Entry page plus up to 5 same-origin priority pages: pricing, sign-up or forms, about, privacy.
+  - Limits: 30 MB, 180 s, 4 s settle time, a second DOM snapshot at 15 s.
+- **Status:** To be locked as protocol v1 after the pilot.
+
+## Discovery
+
+### D-008 · 2026-12-09 · adopted. Legacy Bolt author e-mails are never used
+- **Context:** The 2025–2026 Bolt gallery dumps contain `author_email` for 1,321 of 1,323 projects. They were read from a Supabase back-office table using a public front-end key.
+- **Decision:**
+  - Legacy files are sealed in `legacy/` with restricted access.
+  - The pipeline takes only deploy URLs from them. Liveness is re-checked, and nothing is used for any personal field.
+  - The public repository is to be made private and purged of these files.
+- **Alternatives:** None that are acceptable.
+
+### D-009 · 2026-12-09 · adopted. No back-office or private APIs; no use of exposed keys
+- **Decision:**
+  - A gallery is harvested only through what its public listing page itself loads anonymously.
+  - Never query platform Supabase or Firebase tables with keys found in front-end code.
+  - Never re-scrape the Bolt gallery table.
+  - If a gallery is reachable only through such an API, skip it and record the skip in SOURCES.md.
+
+### D-010 · 2026-12-09 · adopted. Certificate Transparency is not used for platform subdomains
+- **Decision:** Do not use Certificate Transparency to find apps on platform subdomains.
+- **Rationale:** lovable.app, base44.app, replit.app and others serve app subdomains under wildcard certificates. crt.sh and Cert Spotter therefore reveal almost no app hosts, and Cert Spotter refuses Public Suffix List domains outright.
+- **Scope:** Certificate Transparency stays an option for custom domains only.
+
+### D-011 · 2026-12-09 · adopted. Common Crawl gives URLs only
+- **Decision:** Use Common Crawl only as a list of URLs, never for its HTML.
+- **Rationale:** Common Crawl's WARC HTML is the empty shell served before JavaScript runs.
+
+### D-012 · 2026-12-09 · adopted. App identity
+- **Decision:** `app_id` is the first 16 hex characters of the SHA-256 of the app key:
+  - normally the normalised origin;
+  - on multi-tenant path hosts (websim, v0 chats, replit.com, Readdy, AI Studio), the full normalised URL.
+- **Data model:**
+  - Every sighting is kept in `discoveries`.
+  - `apps` holds one row per app_id, with a `sources` list of every source that found it.
+
+### D-020 · 2026-12-09 · adopted. Author handles are salted hashes; contact data is never stored
+- **Decision:**
+  - A public author handle is stored only as `author_hash` (salted SHA-256, 16 hex characters), which lets us study apps per author.
+  - E-mail addresses, contact details and profile photos are never stored.
+
+### D-021 · 2026-12-09 · adopted. Excluded content
+- **Decision:**
+  - Exclude Claude and ChatGPT shared artifacts and chat pages: they are not deployed apps.
+  - Quarantine suspected phishing pages and exclude them from analysis.
+
+### D-023 · 2026-12-09 · adopted. Analytics injected by platforms is a finding
+- **Decision:** Record platform-injected tracking (Lovable `/__l5e/events`, Base44 visitor tracking, Meku analytics, the Bolt badge beacon) as data, not filter it out as noise.
+- **Rationale:** It is a collateral default, which is exactly what the study measures.
+
+## Sampling
+
+### D-016 · 2026-12-09 · provisional. Pilot sample design (pilot-500)
+- **Context:** On 2026-12-09 the PI asked that the pilot be sourced mainly from platform galleries.
+- **Target:** 500 vibe-coded apps, with the design in `pipeline/samples/pilot-500.yaml`.
+- **Quotas:**
+  - galleries 60%: equal allocation across platforms, capped at 80 per platform;
+  - legacy survivors 15%: proportional to platform;
+  - GitHub-README repositories 15%: apps with effort ground truth first;
+  - v0 chats with a deploy URL 10%.
+- **Rules:**
+  - **Stratum assignment:** each app belongs to exactly one family, in priority order: templates, controls, v0, GitHub, legacy, galleries. This keeps inclusion probabilities well defined. An app that fails a family's requirement is not passed down to the next family.
+  - **Random draw:** within each substratum, rank apps by sha256(seed:app_id) and take the first n_h. This is simple random sampling that does not depend on database order.
+  - **Weights:** N_h/n_h, relative to the discovered frame.
+  - **Reallocation:** unfilled quota is redistributed deterministically (D'Hondt on the shares, ties broken by list order).
+  - **Provenance:** the design file's SHA-256, the allocation and the member list are stored with the sample run.
+- **Rationale:**
+  - Galleries are the most reliable public source of *published* apps across many platforms.
+  - The per-platform cap stops Lovable and Bolt from dominating.
+  - The GitHub and v0 strata provide ground truth for build effort.
+  - The legacy stratum rescues apps that are already dying.
+- **Alternatives:** The Phase-2 main sample (uniform over non-gallery channels, stratified by platform × quarter, as in PHASE1_PLAN §2) is deferred until the Wayback and Common Crawl host lists exist. Gallery apps will remain a separate stratum there too.
+
+### D-017 · 2026-12-09 · adopted. Templates and controls are extra strata
+- **Decision:**
+  - Every platform blank-template app found is captured, because it is the baseline for "default left unchanged" and for attributing apps to platforms.
+  - About 50 control apps are drawn equally across control sources.
+  - Neither group counts toward the 500.
+- **Note:** Template clones in the main data keep a cluster ID; an unchanged default is itself a finding.
+
+### D-024 · 2026-12-09 · adopted. Template family is capped, not take-all
+- **Context:** Discovery found far more platform-made templates than expected: Rocket lists ~19.7k programmatically generated templates, Readdy ~580, Lovable 227 official templates.
+- **Decision:** In `pilot-500.yaml` the `templates` family matches `template:*` sources plus `gallery:lovable_templates` and `gallery:readdy_templates`, draws n=60 equally across platforms, and does not count toward the 500. Platform-made items (`platform_made`, `is_official`) are analysed separately from user apps. Base44 templates are user apps published as remixable templates and stay in the galleries family.
+- **Amends:** D-017 ("every template captured"). Blank starter projects per platform are still captured in full, as ad-hoc captures, because they are the baseline for template similarity.
+
+### D-018 · 2026-12-09 · adopted. Comparison groups
+- **Decision:** Every comparison group goes through the identical pipeline. The groups are:
+  - human-built apps from before November 2022 on the same generic hosts, from Wayback and GitHub (following Guzsvinecz et al. 2026);
+  - a sample of the Tranco top-1M list;
+  - a raw-LLM baseline (WebSight / harisec);
+  - a controlled prompt audit: the same ~50 prompts run through each builder.
+
+## Build effort
+
+### D-EFF-1 · 2026-12-09 · adopted (pre-registered). Effort bins
+- **Decision:** Bin apps by the number of user prompts or edits:
+  - **one/few-shot:** ≤ 3
+  - **moderate:** 4–20
+  - **complex:** > 20
+- **Pre-registration:** Fixed before any effort data was looked at. The `effort_bin()` macro in the catalog views implements these thresholds.
+- **Rationale:** "Few-shot" in practice means one prompt plus a couple of fixes. Above about 20 turns, apps typically carry custom content, routes and a backend.
+
+### D-EFF-2 · 2026-12-09 · adopted. Ground-truth sources
+- **Sources:**
+  - v0 public chats: `n_user_prompts` and the first prompt text.
+  - GitHub repositories synced by a platform: `n_bot_commits` (Lovable sync commits ≈ prompts or edits; **must be verified empirically** on repositories whose history we can check), `n_human_commits` and `repo_active_days`.
+  - Gallery remix and template provenance: `is_remix_of`.
+- **Storage:** Adapters store these under the `EFFORT_META_KEYS` keys.
+
+### D-EFF-3 · 2026-12-09 · adopted. Proxy calibration and validation
+- **Decision:**
+  - Proxy features computed from each capture (routes, JS bytes, DOM, words, sections, forms, backend/auth, unchanged defaults, custom domain, similarity to the blank template) are calibrated against D-EFF-2 on the subset that has both.
+  - The calibration is validated against a human-coded sample.
+  - Calibrated effort is reported with uncertainty, never as a bare label.
+
+## Instruments, ethics, process
+
+### D-019 · 2026-12-09 · adopted. Students' detectors
+- **Decision:**
+  - Use a pinned version of Impeccable (Apache-2.0) as the aesthetics "slop" instrument.
+  - Port Lumen's rules and slop-detector-backend's stack fingerprints, and validate them against human labels.
+  - Credit the tools as "student heuristic detectors, validated here".
+- **Condition:** The students must add LICENSE files first.
+
+### D-022 · 2026-12-09 · adopted. Pilot only until IRB and platform contact
+- **Decision:** Until a Cornell IRB determination and Cornell counsel's view are in hand, and Lovable, Bolt, Vercel and Base44 have been contacted, work is limited to discovery lists and the 500-app pilot.
+- **Context:** Lovable's terms of service forbid bots on "the Services".
+
+### D-025 · 2026-12-09 · adopted. Tiered release
+- **Tiers:**
+  - public: derived metrics;
+  - under a data-use agreement: screenshots and HTML;
+  - lab only: raw WACZ.
+- **Before release:** set up a takedown channel and run a secret scan. We never publish which apps are vulnerable.
+
+### D-026 · 2026-12-09 · adopted. Methods numbers are generated, never typed
+- **Decision:**
+  - Every pipeline command runs inside `provenance.run`, which records the parameters, counts, exclusion reasons, git commit and configuration hash.
+  - `vibecap report methods` regenerates `generated/` and the marked numbers in METHODS.md.
+- **Rationale:** Hand-copied numbers drift away from the data.
+
+### D-027 · 2026-12-09 · adopted. Capture new discoveries quickly
+- **Decision:** Aim to archive every newly discovered app within 72 hours.
+- **Rationale:** About 10–18% of apps go offline within a year, and specific apps found in 2025 are already 404.
+
+## Review amendments (2026-12-09, build-effort review; details in `pipeline/notes/review_effort.md`)
+
+### D-028 · 2026-12-09 · adopted. v0 family matches only the chat sitemap
+- **Context:** In `pilot-500.yaml` the `v0_chats` family matched `sources: ["*v0*"]`. That glob also matches `gallery:v0_templates`, so every v0 community template was assigned to the v0 family (10% quota) instead of the galleries family, contrary to D-016.
+- **Decision:** The family matches `sources: ["sitemap:v0_chats"]` (pilot-500 and e2e-40). v0 community templates are sampled in the galleries family under platform `v0`.
+- **Timing:** Changed before any pilot sample was drawn (the state DB had no `samples` rows on 2026-12-09).
+
+### D-EFF-4 · 2026-12-09 · adopted. Prompt estimators, exclusions and what counts as ground truth
+- **Amends D-EFF-2.** `n_bot_commits` is not binned directly: it overstates Lovable prompts 3–10×. The per-app prompt estimate (`effort_calibration.n_prompts_est`) is, in order: the source's `n_user_prompts`; Lovable `gh_n_lovable_edit_ids` if > 0; otherwise `gh_n_bot_commits_substantive` (platform-bot commits minus generic interim/sync/plan/visual-edit messages).
+- **Not ground truth:** repositories with 0 platform-bot commits (exported code), and repositories whose only platform bots are Figma Make or Rocket (sync batches). Implemented in `sample.is_ground_truth` and the `effort_calibration` view.
+- **v0 chats:** messages of type `message` that v0 sends for the user (timeout continuations; the canned "The preview tab crashed…"/"The preview is showing the following runtime errors" fix text) are auto messages, not prompts. On 8 random public chats this changed 3 counts (12→1, 2→1, 2→1).
+- **Dates:** template/initialisation commits (placeholder dates such as 2025-01-01T00:00:00Z) are excluded from `first_commit_at` and `repo_active_days`; this had inflated the span to ~707 days in 3 of 10 sampled Lovable repos.
+- **Bins (D-EFF-1) unchanged.** The bins are applied to sources with different units (typed prompts on v0, agent edits on Lovable, file-writing turns on Dyad), so calibration and bin distributions are reported per source. D-EFF-1's rationale sentence "above about 20 turns, apps typically carry custom content, routes and a backend" is a hypothesis to be tested in calibration, not evidence for the cut-point. "Pre-registered" means recorded in this log before analysis; it is not an external registration.
+
+### D-029 · 2026-12-09 · adopted (PI). Figma Make community uses a browser user agent
+- **Context:** Figma's WAF rejects non-browser user agents on the community listing (`gallery:figma_make_community`; see `pipeline/notes/galleries_b.md`).
+- **Decision:** The PI approved fetching the public Figma Make community listing with a browser user agent. Rate limits, robots.txt and public-content-only rules are unchanged, and no login is used. The adapter stays enabled (`FIGMA_ENABLED = True`).
+- **Still open:** `gallery:anything_showcase` (headless browser past a Vercel bot checkpoint) has not been decided and is excluded from the pilot discovery.
+
+### D-030 · 2026-12-09 · adopted. Browsing gallery stays local
+- **Decision:** `vibecap gallery` builds a static browsing page on the encrypted archive volume. Its server listens on localhost only, and archived HTML is served sandboxed (no script execution, no live requests).
+- **Release:** The gallery contains screenshots and HTML, so it falls in the data-use-agreement tier (D-025) and is not published.
+
+### D-031 · 2026-12-09 · adopted (PI). Balance platforms; GitHub only for effort ground truth
+- **Supersedes** the family split of D-016 (galleries 60%, legacy 15%, GitHub 15%, v0 chats 10%).
+- **Decision:** The pilot has two counted families. One is `platforms` (90%): galleries, sitemaps and legacy apps in one pool, stratified by platform, equal allocation, capped at 60 per platform. The other is `effort_ground_truth` (10%): GitHub-found apps, and only those with build-effort ground truth, equal across platforms.
+- **Rationale:** The PI wants platforms roughly balanced and not too many GitHub apps. GitHub-hosted apps over-represent developer users. Their value is effort calibration, which needs ground truth. The v0 chat family was always empty, because chats give no deploy URL.
+- **Timing:** Changed before the pilot sample was drawn (production discovery still running).
+
+### D-029 addendum · 2026-12-09 · PI. Anything gallery included
+- The PI approved `gallery:anything_showcase`: a headless Chromium with our identifying UA, paced at 1 page per 3 s, past Vercel's bot checkpoint. It is included in the pilot discovery.
+

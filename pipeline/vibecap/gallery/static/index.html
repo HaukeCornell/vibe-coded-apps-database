@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe-coded apps · dataset gallery</title>
+<style>
+  :root {
+    --bg: #f5f5f3; --panel: #fff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e2e2df;
+    --accent: #1b5fc1; --ok: #1e7b45; --warn: #a86400; --bad: #b3261e; --chip: #efefec;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--accent); }
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  h1 { font-size: 16px; margin: 0 12px 0 0; font-weight: 650; }
+  .meta-line { color: var(--muted); font-size: 12px; }
+  input[type=search], select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  input[type=search] { width: 240px; }
+  select { max-width: 200px; }
+  label.f { font-size: 12px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+  .count { font-weight: 600; }
+  main { padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; text-align: left; padding: 0; font: inherit; color: inherit; }
+  .card:hover, .card:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px #1b5fc133; }
+  .thumb { aspect-ratio: 16 / 10; background: #e9e9e6; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .cbody { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ctitle { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chost { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #333; white-space: nowrap; }
+  .chip.p { background: #e3ecfa; color: #163f7a; }
+  .chip.ok { background: #e2f2e8; color: var(--ok); }
+  .chip.bad { background: #f8e3e1; color: var(--bad); }
+  .chip.warn { background: #fbeed9; color: var(--warn); }
+  .more { text-align: center; color: var(--muted); padding: 20px; }
+  .empty { color: var(--muted); padding: 40px; text-align: center; }
+
+  /* detail */
+  #detail { position: fixed; inset: 0; z-index: 10; background: rgba(20,20,22,.55); display: none; }
+  #detail.open { display: block; }
+  .dwrap { position: absolute; inset: 20px; background: var(--panel); border-radius: 10px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+  .dhead { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .dhead .t { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dhead .sp { flex: 1; }
+  button.b, a.b { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  button.b:hover, a.b:hover { border-color: var(--accent); }
+  a.b.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .b[aria-disabled=true] { opacity: .45; pointer-events: none; }
+  .shots { overflow: auto; background: #e9e9e6; display: flex; flex-direction: column; min-height: 0; }
+  .tabs { display: flex; gap: 2px; padding: 8px 10px 0; position: sticky; top: 0; background: #e9e9e6; }
+  .tabs button { font: inherit; font-size: 12px; border: 0; background: transparent; padding: 5px 10px; border-radius: 6px 6px 0 0; cursor: pointer; color: var(--muted); }
+  .tabs button.on { background: #fff; color: var(--ink); }
+  .shot { padding: 10px; display: flex; justify-content: center; }
+  .shot img { max-width: 100%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .shot img.mobile { max-width: 390px; }
+  .side { overflow: auto; border-left: 1px solid var(--line); padding: 12px 14px 30px; }
+  .side h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; }
+  .side h3:first-child { margin-top: 0; }
+  dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 3px 10px; margin: 0; font-size: 13px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .prompt { background: #f6f6f3; border-left: 3px solid #c9c9c4; padding: 6px 8px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .score { display: inline-block; min-width: 30px; text-align: center; border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  .s-good { background: #e2f2e8; color: var(--ok); } .s-mid { background: #fbeed9; color: var(--warn); } .s-low { background: #f8e3e1; color: var(--bad); }
+  .note { font-size: 12px; color: var(--muted); }
+  kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: #fafafa; }
+  @media (max-width: 900px) { .dwrap { grid-template-columns: 1fr; inset: 0; border-radius: 0; } .side { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <h1>Vibe-coded apps</h1>
+    <input type="search" id="q" placeholder="Search title, URL, prompt…" aria-label="Search">
+    <label class="f">Platform <select id="f-platform"></select></label>
+    <label class="f">Status <select id="f-status"></select></label>
+    <label class="f">Build effort <select id="f-effort"></select></label>
+    <label class="f">Source <select id="f-source"></select></label>
+    <label class="f">Sample <select id="f-sample"></select></label>
+    <label class="f">Sort <select id="sort">
+      <option value="captured_desc">Newest capture</option>
+      <option value="platform">Platform, title</option>
+      <option value="a11y_asc">Lighthouse a11y (low first)</option>
+      <option value="axe_desc">axe violations (most first)</option>
+      <option value="routes_desc">Routes (most first)</option>
+      <option value="words_desc">Visible words (most first)</option>
+      <option value="js_desc">JS size (largest first)</option>
+      <option value="prompts_desc">Prompts (most first)</option>
+      <option value="defaults_desc">Defaults unchanged (most first)</option>
+      <option value="random">Shuffle</option>
+    </select></label>
+  </div>
+  <div class="row meta-line" style="margin-top:6px">
+    <span><span class="count" id="count">0</span> apps shown</span>
+    <span id="built"></span>
+    <span id="mode"></span>
+    <span>Click a card · <kbd>←</kbd>/<kbd>→</kbd> next/previous · <kbd>Esc</kbd> close</span>
+  </div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="more" id="more"></div>
+</main>
+
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <div class="dwrap">
+    <div class="dhead">
+      <button class="b" id="d-prev" title="Previous (←)">←</button>
+      <button class="b" id="d-next" title="Next (→)">→</button>
+      <span class="t" id="d-title"></span>
+      <span class="note" id="d-pos"></span>
+      <span class="sp"></span>
+      <a class="b primary" id="d-replay" target="_blank" rel="noopener">Replay archive</a>
+      <a class="b" id="d-live" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+      <button class="b" id="d-close" title="Close (Esc)">✕</button>
+    </div>
+    <div class="shots">
+      <div class="tabs" id="d-tabs"></div>
+      <div class="shot" id="d-shot"></div>
+    </div>
+    <div class="side" id="d-side"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const G = window.VIBE_GALLERY || { meta: {}, apps: [] };
+const APPS = G.apps;
+const SERVED = location.protocol.startsWith("http");
+const PAGE = 120;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const EFFORT = { one_few_shot: "one/few-shot (≤3 prompts)", moderate: "moderate (4–20)", complex: "complex (>20)" };
+const STATUS_CLS = { ok: "ok", partial: "warn", login_wall: "warn", dead: "bad", blocked: "bad", error: "bad" };
+
+// ---- derived fields
+for (const a of APPS) {
+  a._title = a.title || a.disc_title || a.host || a.url;
+  a._sources = Array.isArray(a.sources) ? a.sources : (a.sources ? [a.sources] : []);
+  a._samples = Array.isArray(a.samples) ? a.samples.map((s) => s.split(" / ")[0]) : [];
+  a._hay = [a._title, a.url, a.final_url, a.disc_title, a.disc_description, a.prompt_first, a.platform, a._sources.join(" ")]
+    .filter(Boolean).join(" ").toLowerCase();
+  a._rnd = Math.random();
+}
+
+// ---- filters
+function fill(sel, values, allLabel) {
+  const counts = new Map();
+  for (const v of values) counts.set(v, (counts.get(v) || 0) + 1);
+  const opts = [...counts.entries()].sort((x, y) => y[1] - x[1]);
+  sel.innerHTML = `<option value="">${esc(allLabel)} (${values.length})</option>` +
+    opts.map(([v, n]) => `<option value="${esc(v)}">${esc(EFFORT[v] || v)} (${n})</option>`).join("");
+}
+fill($("f-platform"), APPS.map((a) => a.platform || "unknown"), "All");
+fill($("f-status"), APPS.map((a) => a.capture_status || "none"), "All");
+fill($("f-effort"), APPS.map((a) => a.effort_bin || "unknown"), "All");
+fill($("f-source"), APPS.flatMap((a) => a._sources.length ? a._sources : ["—"]), "All");
+fill($("f-sample"), APPS.flatMap((a) => a._samples.length ? a._samples : ["—"]), "All");
+if (APPS.some((a) => a.capture_status === "ok")) $("f-status").value = "ok";
+
+const m = G.meta || {};
+$("built").textContent = `built ${m.built_at || "?"} · config ${m.config_hash || "?"} · git ${m.git_commit || "?"}` + (m.sample ? ` · sample ${m.sample}` : "");
+$("mode").innerHTML = SERVED ? "replay on" : "static mode: run <code>vibecap gallery serve</code> for replay and HTML views";
+
+const num = (v) => (typeof v === "number" ? v : -Infinity);
+const SORTS = {
+  captured_desc: (a, b) => String(b.captured_at || "").localeCompare(String(a.captured_at || "")),
+  platform: (a, b) => String(a.platform).localeCompare(String(b.platform)) || a._title.localeCompare(b._title),
+  a11y_asc: (a, b) => (a.lh_desktop_accessibility ?? 2) - (b.lh_desktop_accessibility ?? 2),
+  axe_desc: (a, b) => num(b.axe_desktop_violation_rules) - num(a.axe_desktop_violation_rules),
+  routes_desc: (a, b) => num(b.n_internal_routes) - num(a.n_internal_routes),
+  words_desc: (a, b) => num(b.words_visible) - num(a.words_visible),
+  js_desc: (a, b) => num(b.js_bytes) - num(a.js_bytes),
+  prompts_desc: (a, b) => num(b.n_prompts_est) - num(a.n_prompts_est),
+  defaults_desc: (a, b) => num(b.n_defaults_unchanged) - num(a.n_defaults_unchanged),
+  random: (a, b) => a._rnd - b._rnd,
+};
+
+let F = [], shown = 0;
+function apply() {
+  const q = $("q").value.trim().toLowerCase();
+  const fp = $("f-platform").value, fs = $("f-status").value, fe = $("f-effort").value,
+        fo = $("f-source").value, fm = $("f-sample").value;
+  F = APPS.filter((a) =>
+    (!q || q.split(/\s+/).every((t) => a._hay.includes(t))) &&
+    (!fp || (a.platform || "unknown") === fp) &&
+    (!fs || (a.capture_status || "none") === fs) &&
+    (!fe || (a.effort_bin || "unknown") === fe) &&
+    (!fo || (fo === "—" ? !a._sources.length : a._sources.includes(fo))) &&
+    (!fm || (fm === "—" ? !a._samples.length : a._samples.includes(fm))));
+  F.sort(SORTS[$("sort").value] || SORTS.captured_desc);
+  $("count").textContent = F.length.toLocaleString();
+  $("grid").innerHTML = "";
+  shown = 0;
+  more();
+  if (!F.length) $("grid").innerHTML = '<div class="empty">No apps match these filters.</div>';
+}
+
+const capPath = (a, f) => `../${a.dir}/derived/${f}`;
+function scoreCls(v) { return v >= 0.9 ? "s-good" : v >= 0.5 ? "s-mid" : "s-low"; }
+function card(a, i) {
+  const st = a.capture_status || "none";
+  const thumb = a.thumb ? `<img loading="lazy" src="thumbs/${esc(a.capture_id)}.webp" alt="">` : `<span>${esc(st)}${a.status_detail ? " · " + esc(a.status_detail) : ""}</span>`;
+  const chips = [`<span class="chip p">${esc(a.platform || "unknown")}</span>`];
+  if (st !== "ok") chips.push(`<span class="chip ${STATUS_CLS[st] || ""}">${esc(st)}</span>`);
+  if (a.effort_bin) chips.push(`<span class="chip">${esc(a.effort_bin.replace("_", "/").replace("_", "-"))} · ~${a.n_prompts_est}p</span>`);
+  if (typeof a.lh_desktop_accessibility === "number") chips.push(`<span class="chip ${scoreCls(a.lh_desktop_accessibility).replace("s-good", "ok").replace("s-mid", "warn").replace("s-low", "bad")}">a11y ${Math.round(a.lh_desktop_accessibility * 100)}</span>`);
+  if (typeof a.n_internal_routes === "number") chips.push(`<span class="chip">${a.n_internal_routes} routes</span>`);
+  if (a.is_control) chips.push(`<span class="chip warn">control</span>`);
+  return `<button class="card" data-i="${i}"><div class="thumb">${thumb}</div><div class="cbody">
+    <div class="ctitle" title="${esc(a._title)}">${esc(a._title)}</div>
+    <div class="chost">${esc(a.host || a.url)}</div><div class="chips">${chips.join("")}</div></div></button>`;
+}
+function more() {
+  const next = F.slice(shown, shown + PAGE);
+  $("grid").insertAdjacentHTML("beforeend", next.map((a, k) => card(a, shown + k)).join(""));
+  shown += next.length;
+  $("more").textContent = shown < F.length ? `Showing ${shown.toLocaleString()} of ${F.length.toLocaleString()} — scroll for more` : "";
+}
+new IntersectionObserver((es) => { if (es[0].isIntersecting && shown < F.length) more(); }, { rootMargin: "800px" }).observe($("more"));
+$("grid").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) open(+c.dataset.i); });
+for (const id of ["q", "f-platform", "f-status", "f-effort", "f-source", "f-sample", "sort"]) $(id).addEventListener("input", apply);
+
+// ---- detail
+let cur = -1, curTab = null;
+function fmtBytes(n) { return typeof n !== "number" ? "" : n > 1e6 ? (n / 1e6).toFixed(1) + " MB" : Math.round(n / 1e3) + " kB"; }
+function sc(v) { return typeof v === "number" ? `<span class="score ${scoreCls(v)}">${Math.round(v * 100)}</span>` : "—"; }
+function list(v) { return Array.isArray(v) ? v.join(", ") : (v && typeof v === "object" ? Object.keys(v).join(", ") : v); }
+function dl(rows) {
+  const r = rows.filter(([, v]) => v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length));
+  return r.length ? `<dl>${r.map(([k, v, raw]) => `<dt>${esc(k)}</dt><dd>${raw ? v : esc(list(v))}</dd>`).join("")}</dl>` : '<p class="note">—</p>';
+}
+const yes = (v) => (v === true || v === 1 ? "yes" : v === false || v === 0 ? "no" : v);
+
+function open(i) {
+  if (i < 0 || i >= F.length) return;
+  cur = i;
+  const a = F[i];
+  history.replaceState(null, "", "#app=" + a.app_id);
+  $("detail").classList.add("open");
+  $("d-title").textContent = a._title;
+  $("d-pos").textContent = `${i + 1} / ${F.length}`;
+  const files = new Set(a.files || []);
+  const rp = $("d-replay");
+  const canReplay = SERVED && files.has("capture.wacz");
+  rp.href = canReplay ? `replay.html?dir=${encodeURIComponent(a.dir)}&url=${encodeURIComponent(a.final_url || a.url)}&app=${a.app_id}` : "#";
+  rp.setAttribute("aria-disabled", String(!canReplay));
+  rp.title = canReplay ? "Open the archived site (all captured pages)" : (files.has("capture.wacz") ? "Run `vibecap gallery serve` to replay" : "No WACZ for this capture");
+  $("d-live").href = a.final_url || a.url;
+
+  const tabs = [
+    ["Desktop (full page)", "shot_desktop_full.webp", ""], ["Mobile (full page)", "shot_mobile_full.webp", "mobile"],
+    ["Desktop viewport", "shot_desktop_viewport.png", ""], ["Mobile viewport", "shot_mobile_viewport.png", "mobile"],
+    ["JS off", "shot_jsoff_viewport.png", ""],
+  ].filter(([, f]) => files.has(f));
+  if (!tabs.some(([, f]) => f === curTab)) curTab = tabs.length ? tabs[0][1] : null;
+  $("d-tabs").innerHTML = tabs.map(([l, f]) => `<button data-f="${f}" class="${f === curTab ? "on" : ""}">${esc(l)}</button>`).join("");
+  showShot(a, tabs);
+
+  const lh = (k) => a[k];
+  const html = [];
+  html.push("<h3>App</h3>" + dl([
+    ["URL", `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.url)}</a>`, true],
+    a.final_url && a.final_url !== a.url ? ["Final URL", a.final_url] : [],
+    ["Platform", a.platform + (a.fp_platform_guess && a.fp_platform_guess !== a.platform ? ` (fingerprint says ${a.fp_platform_guess})` : "")],
+    ["Status", (a.capture_status || "") + (a.status_detail ? " · " + a.status_detail : "") + (a.http_status ? ` · HTTP ${a.http_status}` : "")],
+    ["Control app", a.is_control ? "yes (human-built baseline)" : undefined],
+    ["Custom domain", yes(a.custom_domain)],
+  ].filter((r) => r.length)));
+
+  html.push("<h3>How we found it</h3>" + dl([
+    ["Sources", a._sources], ["Channels", a.channels],
+    a.listing_url ? ["Listing", `<a href="${esc(a.listing_url)}" target="_blank" rel="noopener noreferrer">${esc(a.listing_url)}</a>`, true] : [],
+    ["Listed title", a.disc_title !== a._title ? a.disc_title : undefined],
+    ["Created", a.created_at], ["First seen", a.first_seen_at],
+    ["Remix of", a.is_remix_of], ["Likes / views", a.n_likes != null || a.n_views != null ? `${a.n_likes ?? "—"} / ${a.n_views ?? "—"}` : undefined],
+    a.repo_url ? ["Repo", `<a href="${esc(a.repo_url)}" target="_blank" rel="noopener noreferrer">${esc(a.repo_url)}</a>`, true] : [],
+    ["Samples", a.samples],
+  ].filter((r) => r.length)) + (a.disc_description ? `<p class="prompt">${esc(a.disc_description)}</p>` : ""));
+
+  html.push("<h3>Build effort</h3>" + dl([
+    ["Effort bin", a.effort_bin ? EFFORT[a.effort_bin] : "unknown (no ground truth)"],
+    ["Prompts (estimate)", a.n_prompts_est], ["User prompts (chat)", a.n_user_prompts],
+    ["Lovable edit IDs", a.gh_n_lovable_edit_ids], ["Platform-bot commits", a.n_bot_commits], ["Human commits", a.n_human_commits],
+    ["Routes", a.n_internal_routes], ["Visible words", a.words_visible], ["DOM nodes", a.dom_nodes],
+    ["First-party JS", fmtBytes(a.js_bytes)], ["Forms / inputs", a.n_forms != null ? `${a.n_forms} / ${a.n_inputs}` : undefined],
+    ["Auth UI", yes(a.has_auth_ui)], ["Backends", a.backends || a.fp_backends],
+    ["Defaults unchanged", a.n_defaults_unchanged],
+    ["Placeholder text", a.placeholder_kinds],
+  ]) + (a.prompt_first ? `<p class="note" style="margin:8px 0 2px">First prompt</p><p class="prompt">${esc(a.prompt_first)}</p>` : "") +
+    (Array.isArray(a.routes_sample) && a.routes_sample.length ? `<p class="note">Routes: ${esc(a.routes_sample.slice(0, 15).join("  "))}</p>` : ""));
+
+  html.push("<h3>Values snapshot</h3>" + dl([
+    ["Lighthouse desktop", lh("lh_desktop_accessibility") != null ? `a11y ${sc(lh("lh_desktop_accessibility"))} · BP ${sc(lh("lh_desktop_best_practices"))} · SEO ${sc(lh("lh_desktop_seo"))}` : undefined, true],
+    ["Lighthouse mobile", lh("lh_mobile_accessibility") != null ? `a11y ${sc(lh("lh_mobile_accessibility"))} · BP ${sc(lh("lh_mobile_best_practices"))} · SEO ${sc(lh("lh_mobile_seo"))}` : undefined, true],
+    ["Performance", lh("lh_desktop_perf_performance") != null || lh("lh_mobile_perf_performance") != null ? `desktop ${sc(lh("lh_desktop_perf_performance"))} · mobile ${sc(lh("lh_mobile_perf_performance"))}` : undefined, true],
+    ["axe violations", a.axe_desktop_violation_rules != null ? `${a.axe_desktop_violation_rules} rules, ${a.axe_desktop_violation_nodes} nodes (${a.axe_desktop_critical_rules || 0} critical, ${a.axe_desktop_serious_rules || 0} serious)` : undefined],
+    ["axe rules", a.axe_desktop_violation_ids],
+    ["3rd-party hosts", a.net_third_party_hosts], ["Cookies (3rd-party)", a.cookies_n != null ? `${a.cookies_n} (${a.cookies_third_party || 0})` : undefined],
+    ["Consent banner", yes(a.consent_banner)], ["Accept/reject area", a.consent_accept_reject_area_ratio],
+    ["Analytics", a.fp_analytics], ["Frameworks", a.fp_frameworks], ["Stock images", yes(a.uses_stock_images)],
+    ["Console errors", a.console_errors],
+  ]));
+
+  const fl = (f, label) => files.has(f) ? `<a class="b" ${SERVED || !/\.(html|zst)$/.test(f) ? `href="${esc(capPath(a, f))}"` : 'aria-disabled="true" title="needs vibecap gallery serve"'} target="_blank" rel="noopener">${esc(label)}</a>` : "";
+  html.push("<h3>Files</h3><div class=\"links\">" + [
+    fl("dom_desktop.html.zst", "DOM desktop"), fl("dom_mobile.html.zst", "DOM mobile"), fl("dom_desktop_t15.html.zst", "DOM +15 s"),
+    fl("dom_jsoff.html.zst", "DOM JS-off"), fl("raw.html", "Raw HTML"), fl("axe_desktop.json", "axe"), fl("forms.json", "forms"),
+    fl("consent.json", "consent"), fl("fingerprints.json", "fingerprints"), fl("styles.json", "styles"), fl("text_desktop.json", "text"),
+    files.has("capture.wacz") ? `<a class="b" href="../${esc(a.dir)}/capture.wacz" download>WACZ ${fmtBytes(a.wacz_bytes)}</a>` : "",
+    `<a class="b" href="../${esc(a.dir)}/meta.json" target="_blank">meta.json</a>`,
+  ].join("") + "</div><p class=\"note\">HTML views are inert (sandboxed, no scripts, no network). " +
+    `Folder: <code>${esc(a.dir || "")}</code></p>` + dl([
+    ["Captured", a.captured_at], ["Pages", a.n_pages], ["Protocol", a.protocol_version], ["app_id", a.app_id], ["capture_id", a.capture_id],
+  ]));
+  $("d-side").innerHTML = html.join("");
+  $("d-side").scrollTop = 0;
+}
+function showShot(a, tabs) {
+  const t = tabs.find(([, f]) => f === curTab);
+  $("d-shot").innerHTML = t ? `<img src="${esc(capPath(a, t[1]))}" class="${t[2]}" alt="${esc(t[0])} screenshot of ${esc(a._title)}">`
+                            : `<p class="note">No screenshot (${esc(a.capture_status || "")}${a.status_detail ? " · " + esc(a.status_detail) : ""}).</p>`;
+  document.querySelector(".shots").scrollTop = 0;
+}
+$("d-tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  curTab = b.dataset.f;
+  for (const x of $("d-tabs").children) x.classList.toggle("on", x === b);
+  const a = F[cur];
+  showShot(a, [...$("d-tabs").children].map((x) => [x.textContent, x.dataset.f, /mobile/i.test(x.textContent) ? "mobile" : ""]));
+});
+function close() { $("detail").classList.remove("open"); history.replaceState(null, "", location.pathname + location.search); }
+$("d-close").onclick = close;
+$("d-prev").onclick = () => open(cur - 1);
+$("d-next").onclick = () => open(cur + 1);
+$("detail").addEventListener("click", (e) => { if (e.target.id === "detail") close(); });
+document.addEventListener("keydown", (e) => {
+  if (!$("detail").classList.contains("open")) return;
+  if (e.key === "Escape") close();
+  else if (e.key === "ArrowRight") { e.preventDefault(); open(cur + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); open(cur - 1); }
+});
+
+apply();
+const h = location.hash.match(/app=([0-9a-f]+)/);
+if (h) {
+  let i = F.findIndex((a) => a.app_id === h[1]);
+  if (i < 0) { for (const id of ["q", "f-platform", "f-status", "f-effort", "f-source", "f-sample"]) $(id).value = ""; apply(); i = F.findIndex((a) => a.app_id === h[1]); }
+  if (i >= 0) open(i);
+}
+</script>
+</body>
+</html>
