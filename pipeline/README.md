@@ -155,8 +155,15 @@ tailscale funnel --https=443 off    # stop sharing
 - Signed-in users can download WACZ files per app and the Parquet catalog (`gallery/downloads/`).
 - `--no-auth` is for this machine only: it refuses requests that arrive through a proxy or Funnel.
 
-The server must be running, with the archive volume mounted. After a reboot, mount the volume and
-start `vibecap gallery serve` again.
+On the Mac mini a launchd agent (`edu.cornell.vibedataset.gallery`) keeps the server running.
+It mounts the encrypted archive if needed and restarts the server if it exits. macOS does not let
+background services read `~/Documents`, so the agent runs a separate copy of the package in
+`~/vibe-dataset-work/gallery-venv`. After changing gallery code, refresh that copy and restart:
+
+```bash
+uv pip install --python ~/vibe-dataset-work/gallery-venv/bin/python --reinstall ./
+launchctl kickstart -k gui/$(id -u)/edu.cornell.vibedataset.gallery
+```
 
 ## Layout
 
