@@ -1,0 +1,29 @@
+# Supplementary sample 1 (2026-12-10). Read by `vibecap sample pilot --name supp-1`.
+# Adds sources admitted after pilot-500 (D-033, D-034) and Lovable apps with effort ground
+# truth (pilot-500 had 2). A separate sample with its own weights; pilot-500 is unchanged.
+# See pilot-500.yaml for the full field reference.
+
+name: supp-1
+seed: 20261210
+target: 350
+
+families:
+  # Lovable repos with platform-bot edit history (GitHub searches up to 2026-09 and 2025-12).
+  - name: lovable_ground_truth
+    counted: true
+    share: 0.13
+    match: {channels: [github], platforms: [lovable]}
+    require: {has_ground_truth: true}
+    substrata: none
+
+  # New sources, one stratum per source, equal allocation (about 34 each).
+  - name: new_sources
+    counted: true
+    share: 0.87
+    match:
+      sources: ["sitemap:manus_space", "sitemap:manus_directory", "gallery:rosebud_games",
+                "gallery:spawn_games", "gallery:hf_deepsite", "gallery:hf_anycoder",
+                "gallery:vibeapps_dev", "gallery:vibcod_dev", "gallery:devpost_builder_more"]
+    substrata: source
+    allocation: equal
+    cap_per_substratum: 40

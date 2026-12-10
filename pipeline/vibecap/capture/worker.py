@@ -43,7 +43,7 @@ from .instrument import write_json, write_zst
 CAP = config.CAPTURE
 ROBOTS_AGENT = "CornellVibeDatasetResearch"
 HARD_TIMEOUT_S = 900
-FINAL = ("ok", "partial", "dead", "login_wall", "blocked", "error")
+FINAL = ("ok", "partial", "dead", "login_wall", "blocked", "not_frontend", "error")
 
 
 # ---------------------------------------------------------------------------

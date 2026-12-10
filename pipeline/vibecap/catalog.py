@@ -258,6 +258,17 @@ CREATE OR REPLACE VIEW effort_calibration AS
       OR (n_bot_commits > 0 AND NOT regexp_full_match(coalesce(gh_bot_platforms, '[]'),
                                                       '\\[("(figma_make|rocket)",?\\s*)+\\]'));
 
+-- inclusion (docs/methodology/INCLUSION.md, D-032): which captured apps enter value analyses.
+-- empty_render = a vibe-coded front end that rendered nothing (counted and reported, not analysed)
+CREATE OR REPLACE VIEW inclusion AS
+  SELECT app_id, platform, capture_id, capture_status, is_control,
+         CASE WHEN capture_id IS NULL THEN 'not_captured'
+              WHEN capture_status <> 'ok' AND capture_status <> 'partial' THEN capture_status
+              WHEN coalesce(dom_nodes, 0) <= 12 AND coalesce(words_visible, 0) < 5
+                   AND coalesce(n_interactive, 0) = 0 AND coalesce(n_images, 0) = 0 THEN 'empty_render'
+              ELSE 'analysable' END AS inclusion
+  FROM app_wide;
+
 -- pre-registered effort bins (DECISIONS.md D-EFF-1): <=3 one/few-shot, 4-20 moderate, >20 complex
 CREATE OR REPLACE MACRO effort_bin(n) AS
   CASE WHEN n IS NULL THEN NULL WHEN n <= 3 THEN 'one_few_shot' WHEN n <= 20 THEN 'moderate' ELSE 'complex' END;

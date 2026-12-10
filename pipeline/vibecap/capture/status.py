@@ -107,7 +107,7 @@ def _net_detail(err: str) -> str:
 
 
 def classify(ev: Evidence) -> tuple[str, str | None]:
-    """Return (status, detail). status in ok|dead|login_wall|blocked|error."""
+    """Return (status, detail). status in ok|dead|login_wall|blocked|not_frontend|error."""
     if ev.net_error and not ev.http_status:
         if DEAD_NET_ERRORS.search(ev.net_error):
             return "dead", "net:" + _net_detail(ev.net_error)
@@ -174,6 +174,11 @@ def classify(ev: Evidence) -> tuple[str, str | None]:
         # The site is up but failing. Recorded as dead with a retryable detail;
         # the worker re-tries these on a later pass.
         return "dead", f"http_{ev.http_status}_retryable"
+    # IC2 (docs/methodology/INCLUSION.md): the main document must be HTML. A JSON/XML/text
+    # endpoint is a back-end service, not a human-facing front end.
+    ctype = (headers.get("content-type") or "").split(";")[0].strip().lower()
+    if ctype and not re.search(r"html|xml\+xhtml", ctype) and (ev.http_status or 200) < 400:
+        return "not_frontend", f"non_html:{ctype}"
     return "ok", None
 
 

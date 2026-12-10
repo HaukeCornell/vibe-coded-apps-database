@@ -7,6 +7,7 @@ reviewer's audit can all be produced from it.
 | File | What it is | Who writes it |
 |---|---|---|
 | [METHODS.md](METHODS.md) | Draft of the paper's methods section. Numbers sit in `<!-- n:name -->…<!-- /n -->` markers (no spaces in the real file) | Prose: humans. Numbers: `vibecap report methods` |
+| [INCLUSION.md](INCLUSION.md) | Inclusion criteria IC1–IC5 (what counts as a vibe-coded, human-facing web artifact) and where each is enforced | Humans (PI-approved, D-032) |
 | [DECISIONS.md](DECISIONS.md) | Dated, append-only decision log (D-xxx), with rationale and alternatives | Humans, at the time of each decision |
 | [SOURCES.md](SOURCES.md) | One row per discovery source: URL, mechanism, ordering, fields, effort signals, robots, biases, date checked; plus skipped sources | Integrator, from `pipeline/notes/*.md` |
 | `generated/methods_numbers.md` | Supplementary tables S1–S4: per-source yield, frame, exclusions, sample composition, capture outcomes, tool versions, config hashes, runs | Generated |

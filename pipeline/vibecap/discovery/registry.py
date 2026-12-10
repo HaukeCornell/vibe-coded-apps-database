@@ -26,6 +26,7 @@ MODULES: tuple[str, ...] = (
     # galleries / showcases
     "lovable", "bolt", "base44", "replit", "anything", "other_showcases_a",
     "v0", "websim", "rocket", "meku", "figma_make", "readdy", "other_showcases_b",
+    "platforms_c", "community_d",
     # repositories, legacy seeds, comparison groups
     "github_readme", "legacy", "controls",
 )

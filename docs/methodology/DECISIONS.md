@@ -280,3 +280,26 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 ### D-029 addendum · 2026-12-09 · PI. Anything gallery included
 - The PI approved `gallery:anything_showcase`: a headless Chromium with our identifying UA, paced at 1 page per 3 s, past Vercel's bot checkpoint. It is included in the pilot discovery.
 
+### D-032 · 2026-12-10 · adopted (PI). Inclusion criteria
+- **Decision:** The dataset covers only vibe-coded, human-facing web front ends (`INCLUSION.md`, IC1–IC5).
+  - Excluded: fully automated back-end services such as APIs, bots and agent servers, and non-web agent outputs such as slides, documents and media.
+  - Games are included as their own artifact type.
+  - Login-only apps and empty renders are counted as outcomes, not analysed.
+- **Rationale:** Human values such as accessibility, privacy defaults, dark patterns and aesthetics can only be compared across artifacts that people see and use. Back-end services have no comparable surface.
+- **Implementation:**
+  - At capture, a non-HTML main document becomes `not_frontend`.
+  - The catalog's `inclusion` view separates `analysable` apps from `empty_render`.
+  - Phase 2 adds labels for artifact type and edge cases.
+  - Each new source is checked against IC1–IC3 before admission.
+
+### D-033 · 2026-12-10 · PI. Sources with anti-bot ToS clauses; browser access past JS challenges
+- Manus, Rosebud and Spawn have terms of service that prohibit bots, but robots.txt allows the paths used. They are included on the same basis as Lovable (D-022: pilot scope until IRB and platform contact).
+- YouWare and Genspark show a Cloudflare JavaScript challenge. The PI approved access with a normal browser, provided they meet the inclusion criteria first. Interactive CAPTCHAs are never solved.
+- Blink stays excluded: it fails IC3, because its public pages lead only to owner-only previews.
+
+### D-034 · 2026-12-10 · adopted. Community sources admitted under D-032
+- **Admitted:** Hugging Face DeepSite (listing ~182k; captured by sampling) and AnyCoder; vibeapps.dev and vibcod.dev (weak claim basis); Devpost hackathons whose rules require a builder.
+- **Excluded inside admitted sources:** adult Hugging Face spaces (HF NSFW tag or keyword hits) under IC5; AnyCoder apps that show only a stock Gradio/Streamlit interface.
+- **Held:** IDE-agent builds (Vibe Jam, "vibe coding" Devpost events, AI-IDE hackathons) pending a PI decision on whether IC1 extends from hosted builders to coding agents.
+- **Devpost ToS:** section 4 (2025-12-05) bans automated scraping while robots.txt allows everything. This is treated the same as D-033.
+

@@ -27,7 +27,7 @@ from .state import connect, now
 
 DOCS_DIR = config.REPO_DIR / "docs" / "methodology"
 GEN_DIR = DOCS_DIR / "generated"
-CAPTURE_STATUSES = ("ok", "partial", "dead", "blocked", "login_wall", "error", "queued", "running")
+CAPTURE_STATUSES = ("ok", "partial", "dead", "blocked", "login_wall", "not_frontend", "error", "queued", "running")
 
 
 def _slug(s: str) -> str:
@@ -232,8 +232,8 @@ def render_md(d: dict) -> str:
         for x in s["strata"]:
             oc = s["capture_outcome_by_stratum"].get(x["stratum"], {})
             rows.append({**x, "weight": f"{x['weight']:.2f}" if x["weight"] else "", **{st: oc.get(st, 0) for st in
-                         ("ok", "partial", "dead", "blocked", "login_wall", "error", "not_captured")}})
-        L.append(_md_table(rows, ["stratum", "N_h", "n_h", "weight", "ok", "partial", "dead", "blocked", "login_wall",
+                         ("ok", "partial", "dead", "blocked", "login_wall", "not_frontend", "error", "not_captured")}})
+        L.append(_md_table(rows, ["stratum", "N_h", "n_h", "weight", "ok", "partial", "dead", "blocked", "login_wall", "not_frontend",
                                   "error", "not_captured"]))
         L.append(f"\nCapture outcome: {json.dumps(s['capture_outcome'])}; analysed (effort features): {s['analysed']}; "
                  f"captures {s['capture_first']} to {s['capture_last']}.\n")

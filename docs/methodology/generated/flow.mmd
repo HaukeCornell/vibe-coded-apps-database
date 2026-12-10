@@ -1,32 +1,40 @@
 flowchart TD
-  frame["Unique apps (deduplicated)<br/>n = 42587"]
+  frame["Unique apps (deduplicated)<br/>n = 60045"]
   src_gallery_meku_community["gallery:meku_community sightings<br/>n = 20197"]
   src_gallery_devpost_bolt_wlh["gallery:devpost_bolt_wlh sightings<br/>n = 9564"]
+  src_gallery_hf_anycoder["gallery:hf_anycoder sightings<br/>n = 8874"]
+  src_sitemap_manus_space["sitemap:manus_space sightings<br/>n = 4314"]
   src_gallery_v0_templates["gallery:v0_templates sightings<br/>n = 2233"]
   src_legacy_repo_2025["legacy:repo_2025 sightings<br/>n = 2231"]
+  src_gallery_vibeapps_dev["gallery:vibeapps_dev sightings<br/>n = 2000"]
   src_sitemap_websim_projects["sitemap:websim_projects sightings<br/>n = 2000"]
   src_gallery_base44_templates["gallery:base44_templates sightings<br/>n = 1243"]
   src_sitemap_v0_chats["sitemap:v0_chats sightings<br/>n = 1000"]
+  src_github_readme_markers["github:readme_markers sightings<br/>n = 900"]
   src_gallery_devpost_v0["gallery:devpost_v0 sightings<br/>n = 857"]
+  src_gallery_rosebud_games["gallery:rosebud_games sightings<br/>n = 830"]
   src_gallery_devpost_base44["gallery:devpost_base44 sightings<br/>n = 641"]
   src_gallery_macaly_community["gallery:macaly_community sightings<br/>n = 629"]
+  src_sitemap_manus_directory["sitemap:manus_directory sightings<br/>n = 622"]
   src_gallery_madewithlovable["gallery:madewithlovable sightings<br/>n = 609"]
-  src_github_readme_markers["github:readme_markers sightings<br/>n = 500"]
   src_gallery_readdy_templates["gallery:readdy_templates sightings<br/>n = 411"]
   src_gallery_figma_make_community["gallery:figma_make_community sightings<br/>n = 308"]
   src_template_rocket_templates["template:rocket_templates sightings<br/>n = 300"]
+  src_gallery_devpost_builder_more["gallery:devpost_builder_more sightings<br/>n = 248"]
   src_gallery_lovable_templates["gallery:lovable_templates sightings<br/>n = 227"]
   src_control_github_prechatgpt["control:github_prechatgpt sightings<br/>n = 200"]
+  src_gallery_spawn_games["gallery:spawn_games sightings<br/>n = 191"]
   src_template_readdy_ai_builder["template:readdy_ai_builder sightings<br/>n = 170"]
   src_gallery_devpost_lovable["gallery:devpost_lovable sightings<br/>n = 145"]
+  src_gallery_vibcod_dev["gallery:vibcod_dev sightings<br/>n = 91"]
   src_gallery_floot_showcase["gallery:floot_showcase sightings<br/>n = 70"]
   src_gallery_devpost_replit["gallery:devpost_replit sightings<br/>n = 51"]
   src_gallery_anything_showcase["gallery:anything_showcase sightings<br/>n = 41"]
   src_gallery_devpost_figma_make["gallery:devpost_figma_make sightings<br/>n = 40"]
   src_gallery_madewithbolt["gallery:madewithbolt sightings<br/>n = 29"]
   src_gallery_rocket_showcases["gallery:rocket_showcases sightings<br/>n = 29"]
-  eligible["Eligible<br/>n = 34422"]
-  excluded["Excluded (frame)<br/>n = 8165"]
+  eligible["Eligible<br/>n = 50848"]
+  excluded["Excluded (frame)<br/>n = 9197"]
   pilot_500_sampled["Sampled: pilot-500<br/>n = 610"]
   pilot_500_blocked["pilot-500: blocked<br/>n = 24"]
   pilot_500_dead["pilot-500: dead<br/>n = 92"]
@@ -36,31 +44,39 @@ flowchart TD
   pilot_500_analysed["pilot-500: analysed<br/>n = 448"]
   src_gallery_meku_community -->|20196| frame
   src_gallery_devpost_bolt_wlh -->|9526| frame
+  src_gallery_hf_anycoder -->|8874| frame
+  src_sitemap_manus_space -->|4314| frame
   src_gallery_v0_templates -->|2233| frame
   src_legacy_repo_2025 -->|2231| frame
+  src_gallery_vibeapps_dev -->|1934| frame
   src_sitemap_websim_projects -->|2000| frame
   src_gallery_base44_templates -->|1243| frame
   src_sitemap_v0_chats -->|1000| frame
+  src_github_readme_markers -->|898| frame
   src_gallery_devpost_v0 -->|854| frame
+  src_gallery_rosebud_games -->|830| frame
   src_gallery_devpost_base44 -->|633| frame
   src_gallery_macaly_community -->|629| frame
+  src_sitemap_manus_directory -->|622| frame
   src_gallery_madewithlovable -->|607| frame
-  src_github_readme_markers -->|498| frame
   src_gallery_readdy_templates -->|410| frame
   src_gallery_figma_make_community -->|308| frame
   src_template_rocket_templates -->|300| frame
+  src_gallery_devpost_builder_more -->|242| frame
   src_gallery_lovable_templates -->|227| frame
   src_control_github_prechatgpt -->|196| frame
+  src_gallery_spawn_games -->|191| frame
   src_template_readdy_ai_builder -->|156| frame
   src_gallery_devpost_lovable -->|145| frame
+  src_gallery_vibcod_dev -->|90| frame
   src_gallery_floot_showcase -->|70| frame
   src_gallery_devpost_replit -->|51| frame
   src_gallery_anything_showcase -->|41| frame
   src_gallery_devpost_figma_make -->|40| frame
   src_gallery_madewithbolt -->|29| frame
   src_gallery_rocket_showcases -->|29| frame
-  frame -->|34422| eligible
-  frame -->|8165| excluded
+  frame -->|50848| eligible
+  frame -->|9197| excluded
   eligible -->|610| pilot_500_sampled
   pilot_500_sampled -->|24| pilot_500_blocked
   pilot_500_sampled -->|92| pilot_500_dead

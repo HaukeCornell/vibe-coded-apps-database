@@ -125,13 +125,18 @@ def _require_fail(app: FrameApp, req: dict) -> str | None:
     return None
 
 
-def _substratum(app: FrameApp, how: str | None) -> str:
+def _substratum(app: FrameApp, how: str | None, family: dict | None = None) -> str:
     if how in (None, "none"):
         return "all"
     if how == "platform":
         return app.platform
     if how == "source":
-        return sorted(app.sources)[0] if app.sources else "unknown"
+        # prefer a source the family matched on (an app also seen by other channels keeps its
+        # stratum in this family's sources); otherwise the alphabetically first source
+        globs = ((family or {}).get("match") or {}).get("sources") or []
+        matched = sorted(s for s in app.sources if any(fnmatch.fnmatch(s, g) for g in globs))
+        pool = matched or sorted(app.sources)
+        return pool[0] if pool else "unknown"
     if how == "ground_truth":
         return "with_ground_truth" if app.has_ground_truth else "no_ground_truth"
     raise ValueError(f"unknown substrata: {how}")
@@ -257,7 +262,7 @@ def draw(con, design: dict, design_sha: str, *, seed: int | None = None, name: s
                 if why:
                     plan.excluded[f"{f['name']}:{why}"] += 1
                 else:
-                    members[f["name"]][_substratum(a, f.get("substrata"))].append(a)
+                    members[f["name"]][_substratum(a, f.get("substrata"), f)].append(a)
                 break
         else:
             plan.excluded["no_family_matched"] += 1

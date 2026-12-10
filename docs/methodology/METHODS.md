@@ -7,7 +7,7 @@ change the prose around them. The per-source detail is in
 [SOURCES.md](SOURCES.md), the rationale for each choice in
 [DECISIONS.md](DECISIONS.md) (cited as D-xxx), and the full generated tables in
 [generated/methods_numbers.md](generated/methods_numbers.md).
-Numbers last generated: <!--n:generated_at-->2026-12-09T19:04:31+00:00<!--/n--> (pipeline commit <!--n:git_commit-->e7e435c<!--/n-->,
+Numbers last generated: <!--n:generated_at-->2026-12-10T07:10:27+00:00<!--/n--> (pipeline commit <!--n:git_commit-->bce7c1a<!--/n-->,
 configuration hash <!--n:config_hash-->add4d039290f<!--/n-->).*
 
 ---
@@ -49,12 +49,12 @@ commit and a configuration hash. All requests sent an identifying user agent
 with a contact URL, obeyed `robots.txt`, and were spaced at least
 <!--n:discovery_min_interval_s-->1.0<!--/n--> s apart per host (D-013).
 
-Across <!--n:n_sources-->25<!--/n--> sources, discovery between
-<!--n:discovery_first-->2026-12-09<!--/n--> and <!--n:discovery_last-->2026-12-09<!--/n-->
-recorded <!--n:n_sightings-->43,725<!--/n--> sightings. Deduplication left
-<!--n:n_unique_apps-->42,587<!--/n--> unique apps across
-<!--n:n_platforms-->15<!--/n--> platform labels, of which
-<!--n:n_multi_source-->1065<!--/n--> were found by more than one source. The
+Across <!--n:n_sources-->33<!--/n--> sources, discovery between
+<!--n:discovery_first-->2026-12-09<!--/n--> and <!--n:discovery_last-->2026-12-10<!--/n-->
+recorded <!--n:n_sightings-->61,295<!--/n--> sightings. Deduplication left
+<!--n:n_unique_apps-->60,045<!--/n--> unique apps across
+<!--n:n_platforms-->22<!--/n--> platform labels, of which
+<!--n:n_multi_source-->1101<!--/n--> were found by more than one source. The
 per-source counts are in Table S1 (`generated/methods_numbers.md` §1).
 
 **App identity and platform attribution.** We normalised URLs (https, lower-case
@@ -68,17 +68,26 @@ evidence type is stored per app.
 
 ## 2. Eligibility and exclusion
 
-An app was eligible if (a) the source presented it as public or published,
-(b) it had a deploy URL rather than only an editor or chat page, and (c) it was
-not a shared chatbot artifact (Claude or ChatGPT shares) and not a suspected
-phishing page (D-021). Sightings that failed a criterion were still recorded,
-with a reason, so that every exclusion can be counted.
+Inclusion criteria are in `INCLUSION.md` (D-032). In short, an app was included if:
+- (IC1) there was evidence that an AI app builder generated it (builder deploy domain,
+  builder listing, builder README or sync-bot commits, or a hackathon rule or tag);
+- (IC2) its URL served an HTML front end for human visitors, not a back-end service or a
+  non-web agent output;
+- (IC3) it was public;
+- (IC4) it was made for a human requester rather than being a platform's own marketing page
+  (platform-generated templates form a separate reference stratum);
+- (IC5) it was safe to analyse (no phishing or illegal content, D-021).
 
-<!--n:n_eligible-->34,422<!--/n--> apps were eligible
-(<!--n:n_eligible_vibe-->34,226<!--/n--> vibe-coded, plus
+At discovery, an app also needed a deploy URL rather than only an editor or chat page.
+Sightings that failed a criterion were still recorded, with a reason, so that every
+exclusion can be counted. After capture, non-HTML endpoints (`not_frontend`) and pages that
+rendered nothing (`empty_render`) were counted but not analysed.
+
+<!--n:n_eligible-->50,848<!--/n--> apps were eligible
+(<!--n:n_eligible_vibe-->50,652<!--/n--> vibe-coded, plus
 <!--n:n_controls-->196<!--/n--> comparison apps).
-<!--n:n_excluded_apps-->8165<!--/n--> apps were excluded at the frame level, and
-<!--n:n_excluded_sightings-->8181<!--/n--> individual sightings were marked
+<!--n:n_excluded_apps-->9197<!--/n--> apps were excluded at the frame level, and
+<!--n:n_excluded_sightings-->9216<!--/n--> individual sightings were marked
 ineligible. The reasons are listed in Table S2 (`generated/methods_numbers.md` §3).
 
 ## 3. Sampling

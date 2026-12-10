@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09T19:04:31+00:00",
+  "generated_at": "2026-12-10T07:10:27+00:00",
   "nodes": [
     {
       "id": "frame",
       "label": "Unique apps (deduplicated)",
-      "n": 42587
+      "n": 60045
     },
     {
       "id": "src_gallery_meku_community",
@@ -17,6 +17,16 @@
       "n": 9564
     },
     {
+      "id": "src_gallery_hf_anycoder",
+      "label": "gallery:hf_anycoder sightings",
+      "n": 8874
+    },
+    {
+      "id": "src_sitemap_manus_space",
+      "label": "sitemap:manus_space sightings",
+      "n": 4314
+    },
+    {
       "id": "src_gallery_v0_templates",
       "label": "gallery:v0_templates sightings",
       "n": 2233
@@ -25,6 +35,11 @@
       "id": "src_legacy_repo_2025",
       "label": "legacy:repo_2025 sightings",
       "n": 2231
+    },
+    {
+      "id": "src_gallery_vibeapps_dev",
+      "label": "gallery:vibeapps_dev sightings",
+      "n": 2000
     },
     {
       "id": "src_sitemap_websim_projects",
@@ -42,9 +57,19 @@
       "n": 1000
     },
     {
+      "id": "src_github_readme_markers",
+      "label": "github:readme_markers sightings",
+      "n": 900
+    },
+    {
       "id": "src_gallery_devpost_v0",
       "label": "gallery:devpost_v0 sightings",
       "n": 857
+    },
+    {
+      "id": "src_gallery_rosebud_games",
+      "label": "gallery:rosebud_games sightings",
+      "n": 830
     },
     {
       "id": "src_gallery_devpost_base44",
@@ -57,14 +82,14 @@
       "n": 629
     },
     {
+      "id": "src_sitemap_manus_directory",
+      "label": "sitemap:manus_directory sightings",
+      "n": 622
+    },
+    {
       "id": "src_gallery_madewithlovable",
       "label": "gallery:madewithlovable sightings",
       "n": 609
-    },
-    {
-      "id": "src_github_readme_markers",
-      "label": "github:readme_markers sightings",
-      "n": 500
     },
     {
       "id": "src_gallery_readdy_templates",
@@ -82,6 +107,11 @@
       "n": 300
     },
     {
+      "id": "src_gallery_devpost_builder_more",
+      "label": "gallery:devpost_builder_more sightings",
+      "n": 248
+    },
+    {
       "id": "src_gallery_lovable_templates",
       "label": "gallery:lovable_templates sightings",
       "n": 227
@@ -92,6 +122,11 @@
       "n": 200
     },
     {
+      "id": "src_gallery_spawn_games",
+      "label": "gallery:spawn_games sightings",
+      "n": 191
+    },
+    {
       "id": "src_template_readdy_ai_builder",
       "label": "template:readdy_ai_builder sightings",
       "n": 170
@@ -100,6 +135,11 @@
       "id": "src_gallery_devpost_lovable",
       "label": "gallery:devpost_lovable sightings",
       "n": 145
+    },
+    {
+      "id": "src_gallery_vibcod_dev",
+      "label": "gallery:vibcod_dev sightings",
+      "n": 91
     },
     {
       "id": "src_gallery_floot_showcase",
@@ -134,12 +174,12 @@
     {
       "id": "eligible",
       "label": "Eligible",
-      "n": 34422
+      "n": 50848
     },
     {
       "id": "excluded",
       "label": "Excluded (frame)",
-      "n": 8165
+      "n": 9197
     },
     {
       "id": "pilot_500_sampled",
@@ -189,6 +229,16 @@
       "n": 9526
     },
     {
+      "from": "src_gallery_hf_anycoder",
+      "to": "frame",
+      "n": 8874
+    },
+    {
+      "from": "src_sitemap_manus_space",
+      "to": "frame",
+      "n": 4314
+    },
+    {
       "from": "src_gallery_v0_templates",
       "to": "frame",
       "n": 2233
@@ -197,6 +247,11 @@
       "from": "src_legacy_repo_2025",
       "to": "frame",
       "n": 2231
+    },
+    {
+      "from": "src_gallery_vibeapps_dev",
+      "to": "frame",
+      "n": 1934
     },
     {
       "from": "src_sitemap_websim_projects",
@@ -214,9 +269,19 @@
       "n": 1000
     },
     {
+      "from": "src_github_readme_markers",
+      "to": "frame",
+      "n": 898
+    },
+    {
       "from": "src_gallery_devpost_v0",
       "to": "frame",
       "n": 854
+    },
+    {
+      "from": "src_gallery_rosebud_games",
+      "to": "frame",
+      "n": 830
     },
     {
       "from": "src_gallery_devpost_base44",
@@ -229,14 +294,14 @@
       "n": 629
     },
     {
+      "from": "src_sitemap_manus_directory",
+      "to": "frame",
+      "n": 622
+    },
+    {
       "from": "src_gallery_madewithlovable",
       "to": "frame",
       "n": 607
-    },
-    {
-      "from": "src_github_readme_markers",
-      "to": "frame",
-      "n": 498
     },
     {
       "from": "src_gallery_readdy_templates",
@@ -254,6 +319,11 @@
       "n": 300
     },
     {
+      "from": "src_gallery_devpost_builder_more",
+      "to": "frame",
+      "n": 242
+    },
+    {
       "from": "src_gallery_lovable_templates",
       "to": "frame",
       "n": 227
@@ -264,6 +334,11 @@
       "n": 196
     },
     {
+      "from": "src_gallery_spawn_games",
+      "to": "frame",
+      "n": 191
+    },
+    {
       "from": "src_template_readdy_ai_builder",
       "to": "frame",
       "n": 156
@@ -272,6 +347,11 @@
       "from": "src_gallery_devpost_lovable",
       "to": "frame",
       "n": 145
+    },
+    {
+      "from": "src_gallery_vibcod_dev",
+      "to": "frame",
+      "n": 90
     },
     {
       "from": "src_gallery_floot_showcase",
@@ -306,12 +386,12 @@
     {
       "from": "frame",
       "to": "eligible",
-      "n": 34422
+      "n": 50848
     },
     {
       "from": "frame",
       "to": "excluded",
-      "n": 8165
+      "n": 9197
     },
     {
       "from": "eligible",

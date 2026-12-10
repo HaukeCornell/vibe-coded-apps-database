@@ -201,7 +201,7 @@ def sample_pilot(name: str = typer.Option("pilot-500", help="sample name"),
         console.print("[yellow]dry run: nothing written[/yellow]")
 
 
-def _sample_targets(sample_name: str, *, statuses_done=("ok", "partial", "dead", "login_wall", "blocked"),
+def _sample_targets(sample_name: str, *, statuses_done=("ok", "partial", "dead", "login_wall", "blocked", "not_frontend"),
                     recapture: bool = False, limit: Optional[int] = None) -> list[dict]:
     from .state import connect
     con = connect()

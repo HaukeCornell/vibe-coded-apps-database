@@ -50,6 +50,7 @@ See the docstring in `discovery/base.py`. One module per source in `vibecap/disc
 - `dead`: DNS failure, 404/410, or a platform "not found" or "unpublished" placeholder
 - `login_wall`
 - `blocked`: bot challenge or CAPTCHA
+- `not_frontend`: the main document is not HTML (JSON, XML, plain text): a back-end endpoint, excluded by IC2 (`docs/methodology/INCLUSION.md`)
 - `error`: our failure
 
 Every non-ok status keeps whatever evidence was captured (status code, screenshot, raw HTML).

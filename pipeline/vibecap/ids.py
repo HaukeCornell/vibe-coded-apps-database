@@ -33,11 +33,22 @@ HOST_SUFFIX_PLATFORM = {
     "macaly-app.com": "macaly",
     "hostingersite.com": "hostinger_horizons",
     "vusercontent.net": "v0",
+    # batch C platforms (notes/galleries_c.md)
+    "manus.space": "manus",
+    "blinkusercontent.com": "blink",
+    "sites.blink.new": "blink",
+    "blinkpowered.com": "blink",
+    "rosebud.ai": "rosebud",
+    "spawn.co": "spawn",
+    # galleries_d: Berrry.app (one-prompt app builder) deploys
+    "berrry.app": "berrry",
     # generic hosts: platform must come from discovery source or fingerprint
     "vercel.app": None,
     "netlify.app": None,
     "github.io": None,
     "pages.dev": None,
+    # galleries_d: Hugging Face Spaces (DeepSite/AnyCoder); platform comes from the Space tag
+    "hf.space": None,
 }
 
 _TRACKING_PARAMS = re.compile(r"^(utm_|ref$|fbclid$|gclid$|via$|source$)")
@@ -73,12 +84,16 @@ def app_key(url: str) -> str:
     host = p.hostname or ""
     if host in ("websim.com", "websim.ai", "v0.app", "v0.dev", "github.com", "replit.com",
                 "publish.readdy.site", "ai.studio",
+                # batch C: games served as pages under the platform host
+                "rosebud.ai", "spawn.co", "blink.new",
                 # integration: Readdy previews serve many apps under one host by path
                 "preview.amazingsite.co", "readdy.link", "readdy.cc",
                 # listing/gallery hosts: only seen in *excluded* sightings (no deploy URL);
                 # path-keyed so each listing entry counts once in the flow diagram
                 "devpost.com", "figma.com", "macaly.com", "floot.com", "anything.com",
-                "madewithlovable.com", "madewithbolt.com", "base44.com", "rocket.new", "meku.dev"):
+                "madewithlovable.com", "madewithbolt.com", "base44.com", "rocket.new", "meku.dev",
+                # galleries_d listing hosts
+                "vibejam.com", "vibeapps.dev", "vibcod.dev", "huggingface.co"):
         return n
     return f"https://{host}/"
 
