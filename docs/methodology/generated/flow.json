@@ -1,10 +1,15 @@
 {
-  "generated_at": "2026-12-10T07:10:27+00:00",
+  "generated_at": "2026-12-10T15:21:07+00:00",
   "nodes": [
     {
       "id": "frame",
       "label": "Unique apps (deduplicated)",
-      "n": 60045
+      "n": 249473
+    },
+    {
+      "id": "src_gallery_hf_deepsite",
+      "label": "gallery:hf_deepsite sightings",
+      "n": 181647
     },
     {
       "id": "src_gallery_meku_community",
@@ -27,6 +32,11 @@
       "n": 4314
     },
     {
+      "id": "src_gallery_devpost_ai_ide",
+      "label": "gallery:devpost_ai_ide sightings",
+      "n": 2238
+    },
+    {
       "id": "src_gallery_v0_templates",
       "label": "gallery:v0_templates sightings",
       "n": 2233
@@ -35,6 +45,16 @@
       "id": "src_legacy_repo_2025",
       "label": "legacy:repo_2025 sightings",
       "n": 2231
+    },
+    {
+      "id": "src_gallery_vibejam",
+      "label": "gallery:vibejam sightings",
+      "n": 2022
+    },
+    {
+      "id": "src_gallery_spawn_games",
+      "label": "gallery:spawn_games sightings",
+      "n": 2000
     },
     {
       "id": "src_gallery_vibeapps_dev",
@@ -47,6 +67,16 @@
       "n": 2000
     },
     {
+      "id": "src_gallery_devpost_vibe_coding",
+      "label": "gallery:devpost_vibe_coding sightings",
+      "n": 1335
+    },
+    {
+      "id": "src_github_readme_markers",
+      "label": "github:readme_markers sightings",
+      "n": 1300
+    },
+    {
       "id": "src_gallery_base44_templates",
       "label": "gallery:base44_templates sightings",
       "n": 1243
@@ -55,11 +85,6 @@
       "id": "src_sitemap_v0_chats",
       "label": "sitemap:v0_chats sightings",
       "n": 1000
-    },
-    {
-      "id": "src_github_readme_markers",
-      "label": "github:readme_markers sightings",
-      "n": 900
     },
     {
       "id": "src_gallery_devpost_v0",
@@ -97,6 +122,11 @@
       "n": 411
     },
     {
+      "id": "src_gallery_devpost_builder_more",
+      "label": "gallery:devpost_builder_more sightings",
+      "n": 381
+    },
+    {
       "id": "src_gallery_figma_make_community",
       "label": "gallery:figma_make_community sightings",
       "n": 308
@@ -107,11 +137,6 @@
       "n": 300
     },
     {
-      "id": "src_gallery_devpost_builder_more",
-      "label": "gallery:devpost_builder_more sightings",
-      "n": 248
-    },
-    {
       "id": "src_gallery_lovable_templates",
       "label": "gallery:lovable_templates sightings",
       "n": 227
@@ -120,11 +145,6 @@
       "id": "src_control_github_prechatgpt",
       "label": "control:github_prechatgpt sightings",
       "n": 200
-    },
-    {
-      "id": "src_gallery_spawn_games",
-      "label": "gallery:spawn_games sightings",
-      "n": 191
     },
     {
       "id": "src_template_readdy_ai_builder",
@@ -174,12 +194,52 @@
     {
       "id": "eligible",
       "label": "Eligible",
-      "n": 50848
+      "n": 237854
     },
     {
       "id": "excluded",
       "label": "Excluded (frame)",
-      "n": 9197
+      "n": 11619
+    },
+    {
+      "id": "ide_agents_1_sampled",
+      "label": "Sampled: ide-agents-1",
+      "n": 300
+    },
+    {
+      "id": "ide_agents_1_blocked",
+      "label": "ide-agents-1: blocked",
+      "n": 9
+    },
+    {
+      "id": "ide_agents_1_dead",
+      "label": "ide-agents-1: dead",
+      "n": 73
+    },
+    {
+      "id": "ide_agents_1_error",
+      "label": "ide-agents-1: error",
+      "n": 2
+    },
+    {
+      "id": "ide_agents_1_login_wall",
+      "label": "ide-agents-1: login_wall",
+      "n": 9
+    },
+    {
+      "id": "ide_agents_1_ok",
+      "label": "ide-agents-1: ok",
+      "n": 203
+    },
+    {
+      "id": "ide_agents_1_partial",
+      "label": "ide-agents-1: partial",
+      "n": 4
+    },
+    {
+      "id": "ide_agents_1_analysed",
+      "label": "ide-agents-1: analysed",
+      "n": 207
     },
     {
       "id": "pilot_500_sampled",
@@ -215,9 +275,54 @@
       "id": "pilot_500_analysed",
       "label": "pilot-500: analysed",
       "n": 448
+    },
+    {
+      "id": "supp_1_sampled",
+      "label": "Sampled: supp-1",
+      "n": 350
+    },
+    {
+      "id": "supp_1_blocked",
+      "label": "supp-1: blocked",
+      "n": 9
+    },
+    {
+      "id": "supp_1_dead",
+      "label": "supp-1: dead",
+      "n": 31
+    },
+    {
+      "id": "supp_1_error",
+      "label": "supp-1: error",
+      "n": 2
+    },
+    {
+      "id": "supp_1_login_wall",
+      "label": "supp-1: login_wall",
+      "n": 11
+    },
+    {
+      "id": "supp_1_ok",
+      "label": "supp-1: ok",
+      "n": 292
+    },
+    {
+      "id": "supp_1_partial",
+      "label": "supp-1: partial",
+      "n": 5
+    },
+    {
+      "id": "supp_1_analysed",
+      "label": "supp-1: analysed",
+      "n": 297
     }
   ],
   "edges": [
+    {
+      "from": "src_gallery_hf_deepsite",
+      "to": "frame",
+      "n": 181647
+    },
     {
       "from": "src_gallery_meku_community",
       "to": "frame",
@@ -239,6 +344,11 @@
       "n": 4314
     },
     {
+      "from": "src_gallery_devpost_ai_ide",
+      "to": "frame",
+      "n": 2219
+    },
+    {
       "from": "src_gallery_v0_templates",
       "to": "frame",
       "n": 2233
@@ -247,6 +357,16 @@
       "from": "src_legacy_repo_2025",
       "to": "frame",
       "n": 2231
+    },
+    {
+      "from": "src_gallery_vibejam",
+      "to": "frame",
+      "n": 1973
+    },
+    {
+      "from": "src_gallery_spawn_games",
+      "to": "frame",
+      "n": 2000
     },
     {
       "from": "src_gallery_vibeapps_dev",
@@ -259,6 +379,16 @@
       "n": 2000
     },
     {
+      "from": "src_gallery_devpost_vibe_coding",
+      "to": "frame",
+      "n": 1301
+    },
+    {
+      "from": "src_github_readme_markers",
+      "to": "frame",
+      "n": 1296
+    },
+    {
       "from": "src_gallery_base44_templates",
       "to": "frame",
       "n": 1243
@@ -267,11 +397,6 @@
       "from": "src_sitemap_v0_chats",
       "to": "frame",
       "n": 1000
-    },
-    {
-      "from": "src_github_readme_markers",
-      "to": "frame",
-      "n": 898
     },
     {
       "from": "src_gallery_devpost_v0",
@@ -309,6 +434,11 @@
       "n": 410
     },
     {
+      "from": "src_gallery_devpost_builder_more",
+      "to": "frame",
+      "n": 374
+    },
+    {
       "from": "src_gallery_figma_make_community",
       "to": "frame",
       "n": 308
@@ -319,11 +449,6 @@
       "n": 300
     },
     {
-      "from": "src_gallery_devpost_builder_more",
-      "to": "frame",
-      "n": 242
-    },
-    {
       "from": "src_gallery_lovable_templates",
       "to": "frame",
       "n": 227
@@ -332,11 +457,6 @@
       "from": "src_control_github_prechatgpt",
       "to": "frame",
       "n": 196
-    },
-    {
-      "from": "src_gallery_spawn_games",
-      "to": "frame",
-      "n": 191
     },
     {
       "from": "src_template_readdy_ai_builder",
@@ -386,12 +506,57 @@
     {
       "from": "frame",
       "to": "eligible",
-      "n": 50848
+      "n": 237854
     },
     {
       "from": "frame",
       "to": "excluded",
-      "n": 9197
+      "n": 11619
+    },
+    {
+      "from": "eligible",
+      "to": "ide_agents_1_sampled",
+      "n": 300
+    },
+    {
+      "from": "ide_agents_1_sampled",
+      "to": "ide_agents_1_blocked",
+      "n": 9
+    },
+    {
+      "from": "ide_agents_1_sampled",
+      "to": "ide_agents_1_dead",
+      "n": 73
+    },
+    {
+      "from": "ide_agents_1_sampled",
+      "to": "ide_agents_1_error",
+      "n": 2
+    },
+    {
+      "from": "ide_agents_1_sampled",
+      "to": "ide_agents_1_login_wall",
+      "n": 9
+    },
+    {
+      "from": "ide_agents_1_sampled",
+      "to": "ide_agents_1_ok",
+      "n": 203
+    },
+    {
+      "from": "ide_agents_1_sampled",
+      "to": "ide_agents_1_partial",
+      "n": 4
+    },
+    {
+      "from": "ide_agents_1_ok",
+      "to": "ide_agents_1_analysed",
+      "n": null
+    },
+    {
+      "from": "ide_agents_1_partial",
+      "to": "ide_agents_1_analysed",
+      "n": null
     },
     {
       "from": "eligible",
@@ -426,6 +591,51 @@
     {
       "from": "pilot_500_ok",
       "to": "pilot_500_analysed",
+      "n": null
+    },
+    {
+      "from": "eligible",
+      "to": "supp_1_sampled",
+      "n": 350
+    },
+    {
+      "from": "supp_1_sampled",
+      "to": "supp_1_blocked",
+      "n": 9
+    },
+    {
+      "from": "supp_1_sampled",
+      "to": "supp_1_dead",
+      "n": 31
+    },
+    {
+      "from": "supp_1_sampled",
+      "to": "supp_1_error",
+      "n": 2
+    },
+    {
+      "from": "supp_1_sampled",
+      "to": "supp_1_login_wall",
+      "n": 11
+    },
+    {
+      "from": "supp_1_sampled",
+      "to": "supp_1_ok",
+      "n": 292
+    },
+    {
+      "from": "supp_1_sampled",
+      "to": "supp_1_partial",
+      "n": 5
+    },
+    {
+      "from": "supp_1_ok",
+      "to": "supp_1_analysed",
+      "n": null
+    },
+    {
+      "from": "supp_1_partial",
+      "to": "supp_1_analysed",
       "n": null
     }
   ]

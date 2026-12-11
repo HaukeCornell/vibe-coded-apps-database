@@ -1,0 +1,50 @@
+# Phase 2 main sample (PI 2026-12-10: "we need probably 10000" analysable apps).
+# Pilot yield was 950 analysable / 1,258 captured (~75%), so we draw ~13,000 counted apps.
+# Same seed as pilot-500: with identical rank keys the platforms family of pilot-500 is
+# (up to the effort family) nested in this one, and already-captured apps are reused.
+# Family semantics: see pilot-500.yaml.
+
+name: main-1
+seed: 20261209
+target: 13000
+
+families:
+  - name: templates
+    counted: false
+    n: 120
+    match: {sources: ["template:*", "gallery:lovable_templates", "gallery:readdy_templates"]}
+    substrata: platform
+    allocation: equal
+    cap_per_substratum: 40
+
+  - name: controls
+    counted: false
+    take_all: true
+    match: {is_control: true}
+    substrata: source
+    allocation: equal
+
+  # IDE-agent builds stay a separate comparison group (D-035, ide-agents-1 / later ide-agents-2).
+  - name: ide_agents_excluded
+    counted: false
+    n: 0
+    match: {sources: ["gallery:vibejam", "gallery:devpost_vibe_coding", "gallery:devpost_ai_ide"]}
+    substrata: none
+
+  - name: effort_ground_truth
+    counted: true
+    share: 0.04
+    match: {channels: [github]}
+    require: {has_ground_truth: true}
+    substrata: platform
+    allocation: equal
+
+  # Equal per platform, capped: small platforms are taken whole, large ones (DeepSite, Meku,
+  # AnyCoder, Bolt, Manus, Lovable, Base44, Websim, Spawn) get up to the cap each.
+  - name: platforms
+    counted: true
+    share: 0.96
+    match: {channels: [gallery, sitemap, social, legacy]}
+    substrata: platform
+    allocation: equal
+    cap_per_substratum: 1100

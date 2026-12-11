@@ -103,10 +103,10 @@ def _clean(v):
             return None
     except (TypeError, ValueError):
         pass
+    if hasattr(v, "tolist") and getattr(v, "ndim", 0) > 0:   # numpy array (list column)
+        return [_clean(x) for x in v.tolist()]
     if hasattr(v, "item") and not isinstance(v, (list, dict, str)):
         v = v.item()
-    if hasattr(v, "tolist"):
-        v = v.tolist()
     if isinstance(v, str) and v[:1] in "[{" and v[-1:] in "]}":
         try:
             return json.loads(v)

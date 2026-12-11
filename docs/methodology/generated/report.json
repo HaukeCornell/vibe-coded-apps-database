@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-10T07:10:27+00:00",
+  "generated_at": "2026-12-10T15:21:07+00:00",
   "config_hash_current": "add4d039290f",
-  "git_commit": "bce7c1a",
-  "git_dirty": true,
+  "git_commit": "2cf20e3",
+  "git_dirty": false,
   "capture_config": {
     "protocol_version": "pilot-0.1",
     "browsertrix_image": "webrecorder/browsertrix-crawler:1.15.5@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843",
@@ -28,6 +28,21 @@
     "chromium": "playwright-1.58 chromium 145"
   },
   "sources": [
+    {
+      "source": "gallery:hf_deepsite",
+      "channel": "gallery",
+      "sightings": 181647,
+      "unique_apps": 181647,
+      "excluded_sightings": 784,
+      "eligible_apps": 180863,
+      "first_found": "2026-12-10T07:12:45+00:00",
+      "last_found": "2026-12-10T07:15:47+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "deepsite": 181647
+      }
+    },
     {
       "source": "gallery:meku_community",
       "channel": "gallery",
@@ -95,6 +110,28 @@
       }
     },
     {
+      "source": "gallery:devpost_ai_ide",
+      "channel": "gallery",
+      "sightings": 2238,
+      "unique_apps": 2219,
+      "excluded_sightings": 1084,
+      "eligible_apps": 1135,
+      "first_found": "2026-12-10T08:05:41+00:00",
+      "last_found": "2026-12-10T08:43:11+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "unknown": 2184,
+        "lovable": 10,
+        "base44": 7,
+        "replit": 6,
+        "bolt": 5,
+        "v0": 4,
+        "google_ai_studio": 2,
+        "figma_make": 1
+      }
+    },
+    {
       "source": "gallery:v0_templates",
       "channel": "gallery",
       "sightings": 2233,
@@ -126,6 +163,45 @@
         "lovable": 349,
         "base44": 266,
         "replit": 59
+      }
+    },
+    {
+      "source": "gallery:vibejam",
+      "channel": "gallery",
+      "sightings": 2022,
+      "unique_apps": 1973,
+      "excluded_sightings": 0,
+      "eligible_apps": 1970,
+      "first_found": "2026-12-10T07:43:14+00:00",
+      "last_found": "2026-12-10T07:43:15+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "unknown": 1812,
+        "websim": 83,
+        "replit": 27,
+        "lovable": 22,
+        "bolt": 17,
+        "rosebud": 8,
+        "base44": 2,
+        "v0": 1,
+        "spawn": 1,
+        "google_ai_studio": 1
+      }
+    },
+    {
+      "source": "gallery:spawn_games",
+      "channel": "gallery",
+      "sightings": 2000,
+      "unique_apps": 2000,
+      "excluded_sightings": 38,
+      "eligible_apps": 1962,
+      "first_found": "2026-12-10T07:06:11+00:00",
+      "last_found": "2026-12-10T07:45:55+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "spawn": 2000
       }
     },
     {
@@ -165,6 +241,52 @@
       }
     },
     {
+      "source": "gallery:devpost_vibe_coding",
+      "channel": "gallery",
+      "sightings": 1335,
+      "unique_apps": 1301,
+      "excluded_sightings": 509,
+      "eligible_apps": 798,
+      "first_found": "2026-12-10T07:43:17+00:00",
+      "last_found": "2026-12-10T08:05:40+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "unknown": 1126,
+        "lovable": 102,
+        "replit": 21,
+        "bolt": 16,
+        "manus": 14,
+        "base44": 7,
+        "v0": 6,
+        "figma_make": 4,
+        "rocket": 2,
+        "google_ai_studio": 2,
+        "emergent": 2
+      }
+    },
+    {
+      "source": "github:readme_markers",
+      "channel": "github",
+      "sightings": 1300,
+      "unique_apps": 1296,
+      "excluded_sightings": 0,
+      "eligible_apps": 1296,
+      "first_found": "2026-12-09T10:18:10+00:00",
+      "last_found": "2026-12-10T07:53:14+00:00",
+      "n_runs": 3,
+      "run_statuses": "ok",
+      "platforms": {
+        "lovable": 869,
+        "ai_studio": 72,
+        "v0": 71,
+        "rocket": 71,
+        "figma_make": 71,
+        "dyad": 71,
+        "base44": 71
+      }
+    },
+    {
       "source": "gallery:base44_templates",
       "channel": "gallery",
       "sightings": 1243,
@@ -192,27 +314,6 @@
       "run_statuses": "ok",
       "platforms": {
         "v0": 1000
-      }
-    },
-    {
-      "source": "github:readme_markers",
-      "channel": "github",
-      "sightings": 900,
-      "unique_apps": 898,
-      "excluded_sightings": 0,
-      "eligible_apps": 898,
-      "first_found": "2026-12-09T10:18:10+00:00",
-      "last_found": "2026-12-10T07:05:13+00:00",
-      "n_runs": 2,
-      "run_statuses": "ok",
-      "platforms": {
-        "lovable": 471,
-        "ai_studio": 72,
-        "v0": 71,
-        "rocket": 71,
-        "figma_make": 71,
-        "dyad": 71,
-        "base44": 71
       }
     },
     {
@@ -329,6 +430,28 @@
       }
     },
     {
+      "source": "gallery:devpost_builder_more",
+      "channel": "gallery",
+      "sightings": 381,
+      "unique_apps": 374,
+      "excluded_sightings": 95,
+      "eligible_apps": 280,
+      "first_found": "2026-12-10T07:06:18+00:00",
+      "last_found": "2026-12-10T07:12:41+00:00",
+      "n_runs": 1,
+      "run_statuses": "ok",
+      "platforms": {
+        "plotly_studio": 126,
+        "unknown": 125,
+        "berrry": 43,
+        "base44": 42,
+        "lovable": 21,
+        "v0": 11,
+        "vibeflow": 4,
+        "figma_make": 2
+      }
+    },
+    {
       "source": "gallery:figma_make_community",
       "channel": "gallery",
       "sightings": 308,
@@ -359,27 +482,6 @@
       }
     },
     {
-      "source": "gallery:devpost_builder_more",
-      "channel": "gallery",
-      "sightings": 248,
-      "unique_apps": 242,
-      "excluded_sightings": 81,
-      "eligible_apps": 162,
-      "first_found": "2026-12-10T07:06:18+00:00",
-      "last_found": "2026-12-10T07:10:27+00:00",
-      "n_runs": 1,
-      "run_statuses": "running",
-      "platforms": {
-        "unknown": 111,
-        "berrry": 43,
-        "base44": 42,
-        "lovable": 21,
-        "plotly_studio": 12,
-        "v0": 11,
-        "figma_make": 2
-      }
-    },
-    {
       "source": "gallery:lovable_templates",
       "channel": "gallery",
       "sightings": 227,
@@ -407,21 +509,6 @@
       "run_statuses": "ok",
       "platforms": {
         "unknown": 196
-      }
-    },
-    {
-      "source": "gallery:spawn_games",
-      "channel": "gallery",
-      "sightings": 191,
-      "unique_apps": 191,
-      "excluded_sightings": 0,
-      "eligible_apps": 191,
-      "first_found": "2026-12-10T07:06:11+00:00",
-      "last_found": "2026-12-10T07:10:26+00:00",
-      "n_runs": 1,
-      "run_statuses": "running",
-      "platforms": {
-        "spawn": 191
       }
     },
     {
@@ -592,6 +679,13 @@
       "last": "2026-12-09T13:39:35+00:00"
     },
     {
+      "source": "gallery:devpost_ai_ide",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-10T08:05:40+00:00",
+      "last": "2026-12-10T08:43:11+00:00"
+    },
+    {
       "source": "gallery:devpost_base44",
       "status": "ok",
       "n": 1,
@@ -607,10 +701,10 @@
     },
     {
       "source": "gallery:devpost_builder_more",
-      "status": "running",
+      "status": "ok",
       "n": 1,
       "first": "2026-12-10T07:06:17+00:00",
-      "last": null
+      "last": "2026-12-10T07:12:41+00:00"
     },
     {
       "source": "gallery:devpost_figma_make",
@@ -641,6 +735,13 @@
       "last": "2026-12-09T14:06:52+00:00"
     },
     {
+      "source": "gallery:devpost_vibe_coding",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-10T07:43:16+00:00",
+      "last": "2026-12-10T08:05:40+00:00"
+    },
+    {
       "source": "gallery:figma_make_community",
       "status": "ok",
       "n": 1,
@@ -660,6 +761,13 @@
       "n": 1,
       "first": "2026-12-10T07:06:08+00:00",
       "last": "2026-12-10T07:06:17+00:00"
+    },
+    {
+      "source": "gallery:hf_deepsite",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-10T07:12:41+00:00",
+      "last": "2026-12-10T07:15:47+00:00"
     },
     {
       "source": "gallery:lovable_templates",
@@ -719,10 +827,10 @@
     },
     {
       "source": "gallery:spawn_games",
-      "status": "running",
+      "status": "ok",
       "n": 1,
       "first": "2026-12-10T07:06:07+00:00",
-      "last": null
+      "last": "2026-12-10T07:45:55+00:00"
     },
     {
       "source": "gallery:v0_templates",
@@ -746,11 +854,18 @@
       "last": "2026-12-10T07:06:08+00:00"
     },
     {
+      "source": "gallery:vibejam",
+      "status": "ok",
+      "n": 1,
+      "first": "2026-12-10T07:43:12+00:00",
+      "last": "2026-12-10T07:43:15+00:00"
+    },
+    {
       "source": "github:readme_markers",
       "status": "ok",
-      "n": 2,
+      "n": 3,
       "first": "2026-12-09T10:17:19+00:00",
-      "last": "2026-12-10T07:05:13+00:00"
+      "last": "2026-12-10T07:53:14+00:00"
     },
     {
       "source": "legacy:repo_2025",
@@ -803,122 +918,208 @@
     }
   ],
   "frame": {
-    "unique_apps": 60045,
-    "eligible": 50848,
+    "unique_apps": 249473,
+    "eligible": 237854,
     "controls": 196,
-    "eligible_vibe": 50652,
-    "multi_source": 1101,
-    "n_platforms": 22,
+    "eligible_vibe": 237658,
+    "multi_source": 1140,
+    "n_platforms": 26,
     "by_platform": {
+      "deepsite": 180863,
       "meku": 20208,
       "anycoder": 8020,
-      "bolt": 6035,
-      "manus": 4937,
-      "unknown": 2164,
-      "base44": 2133,
-      "websim": 2000,
-      "lovable": 1743,
-      "v0": 930,
-      "rosebud": 830,
+      "bolt": 6072,
+      "unknown": 5654,
+      "manus": 4951,
+      "lovable": 2275,
+      "base44": 2145,
+      "websim": 2083,
+      "spawn": 1963,
+      "v0": 941,
+      "rosebud": 838,
       "readdy": 564,
-      "rocket": 400,
-      "spawn": 191,
+      "rocket": 401,
       "macaly": 188,
-      "figma_make": 129,
-      "replit": 84,
+      "replit": 138,
+      "figma_make": 134,
+      "plotly_studio": 126,
       "ai_studio": 72,
       "dyad": 71,
       "floot": 68,
       "anything": 38,
       "berrry": 21,
-      "plotly_studio": 12,
-      "chef": 10
+      "chef": 10,
+      "google_ai_studio": 5,
+      "vibeflow": 3,
+      "emergent": 2
     },
     "by_evidence": {
-      "host_suffix": 31542,
-      "source": 22573,
-      "none": 5930
+      "source": 204809,
+      "host_suffix": 33644,
+      "none": 11020
     }
   },
-  "sightings_total": 61295,
+  "sightings_total": 250879,
   "exclusions": {
     "sighting": {
-      "no_web_app_link": 3725,
+      "no_web_app_link": 5332,
       "listing_dead": 1734,
       "no_deploy_url": 1593,
       "bolt_not_approved_in_gallery": 825,
-      "stock_framework_ui": 650,
+      "stock_framework_ui": 653,
+      "suspected_adult_content": 514,
       "deploy_url_behind_disallowed_redirect": 441,
-      "duplicate_of_listed_space": 145,
-      "suspected_adult_content": 59,
-      "no_app_url_on_listing": 44
+      "duplicate_of_listed_space": 369,
+      "not_for_all_audiences": 102,
+      "no_app_url_on_listing": 44,
+      "parse_failed": 38
     },
     "app": {
-      "no_web_app_link": 3722,
+      "no_web_app_link": 5322,
       "listing_dead": 1734,
       "no_deploy_url": 1577,
       "bolt_not_approved_in_gallery": 825,
-      "stock_framework_ui": 650,
+      "stock_framework_ui": 653,
+      "suspected_adult_content": 514,
       "deploy_url_behind_disallowed_redirect": 441,
-      "duplicate_of_listed_space": 145,
-      "suspected_adult_content": 59,
-      "no_app_url_on_listing": 44
+      "duplicate_of_listed_space": 369,
+      "not_for_all_audiences": 102,
+      "no_app_url_on_listing": 44,
+      "parse_failed": 38
     },
     "run": {
-      "sample:-:frame:no_web_app_link": 3545,
+      "sample:-:no_family_matched": 270689,
+      "sample:-:frame:no_web_app_link": 12784,
+      "sample:-:frame:listing_dead": 5202,
+      "sample:-:frame:no_deploy_url": 4731,
       "discover:gallery:devpost_bolt_wlh:no_web_app_link": 3196,
+      "discover:github:readme_markers:no_deploy_url": 3129,
       "discover:legacy:repo_2025:url_kind:platform_project_page": 2992,
-      "discover:github:readme_markers:no_deploy_url": 1904,
+      "sample:-:frame:bolt_not_approved_in_gallery": 2475,
       "discover:gallery:v0_templates:listing_dead": 1734,
-      "sample:-:frame:listing_dead": 1734,
       "discover:legacy:repo_2025:url_kind:github_repo": 1597,
-      "sample:-:frame:no_deploy_url": 1577,
+      "sample:-:frame:deploy_url_behind_disallowed_redirect": 1323,
+      "sample:-:frame:stock_framework_ui": 1306,
+      "discover:gallery:devpost_ai_ide:no_web_app_link": 1084,
+      "sample:-:frame:suspected_adult_content": 1028,
       "discover:legacy:repo_2025:url_kind:github_pr": 1000,
       "discover:sitemap:v0_chats:no_deploy_url": 991,
       "discover:control:github_prechatgpt:no_homepage_on_allowed_host": 852,
       "discover:legacy:repo_2025:bolt_not_approved_in_gallery": 825,
-      "sample:-:frame:bolt_not_approved_in_gallery": 825,
+      "sample:-:frame:duplicate_of_listed_space": 738,
       "discover:gallery:hf_anycoder:stock_framework_ui": 650,
+      "sample:-:lovable_ground_truth:no_ground_truth": 590,
+      "discover:gallery:devpost_vibe_coding:no_web_app_link": 509,
+      "discover:gallery:hf_deepsite:suspected_adult_content": 455,
       "discover:gallery:macaly_community:deploy_url_behind_disallowed_redirect": 441,
-      "sample:-:frame:deploy_url_behind_disallowed_redirect": 441,
       "sample:-:effort_ground_truth:no_ground_truth": 436,
       "discover:gallery:v0_templates:no_deploy_url": 311,
       "discover:gallery:figma_make_community:no_deploy_url": 274,
       "discover:control:github_prechatgpt:template_or_library_like": 269,
+      "discover:gallery:hf_deepsite:duplicate_of_listed_space": 224,
+      "sample:-:frame:not_for_all_audiences": 204,
       "discover:gallery:devpost_v0:no_web_app_link": 174,
       "discover:gallery:hf_anycoder:duplicate_of_listed_space": 145,
+      "sample:-:frame:no_app_url_on_listing": 131,
+      "discover:gallery:hf_deepsite:not_for_all_audiences": 102,
       "discover:gallery:vibeapps_dev:no_web_app_link": 96,
+      "discover:gallery:devpost_builder_more:no_web_app_link": 95,
       "discover:gallery:devpost_base44:no_web_app_link": 88,
-      "discover:github:readme_markers:duplicate_repo_in_run": 59,
+      "discover:github:readme_markers:duplicate_repo_in_run": 78,
+      "lighthouse:-:lighthouse_failed": 76,
+      "sample:-:frame:parse_failed": 76,
       "discover:gallery:hf_anycoder:suspected_adult_content": 59,
       "discover:gallery:devpost_lovable:no_web_app_link": 50,
-      "sample:-:frame:no_app_url_on_listing": 43,
       "discover:control:github_prechatgpt:fork_or_template": 39,
+      "discover:gallery:spawn_games:parse_failed": 38,
       "discover:gallery:madewithlovable:no_app_url_on_listing": 35,
-      "lighthouse:-:lighthouse_failed": 29,
       "discover:legacy:repo_2025:url_kind:platform_other_page": 27,
+      "discover:github:readme_markers:template_repo": 22,
       "discover:control:github_prechatgpt:repo_too_large": 20,
       "discover:gallery:devpost_figma_make:no_web_app_link": 19,
       "discover:gallery:devpost_replit:no_web_app_link": 18,
       "discover:template:readdy_ai_builder:no_deploy_url": 15,
       "discover:legacy:repo_2025:duplicate_in_csv": 11,
-      "discover:github:readme_markers:template_repo": 10,
       "discover:legacy:repo_2025:url_kind:social_or_junk": 7,
       "discover:legacy:repo_2025:url_kind:github_other": 4,
       "discover:control:github_prechatgpt:duplicate_repo_in_run": 4,
       "discover:gallery:anything_showcase:no_app_url_on_listing": 4,
       "discover:gallery:vibcod_dev:no_web_app_link": 3,
+      "discover:gallery:hf_deepsite:stock_framework_ui": 3,
       "discover:legacy:repo_2025:url_kind:ephemeral_preview": 2,
       "discover:control:github_prechatgpt:pushed_after_cutoff": 2,
+      "discover:github:readme_markers:homepage_not_deploy": 2,
       "discover:gallery:readdy_templates:no_deploy_url": 2,
       "discover:gallery:madewithbolt:no_app_url_on_listing": 2,
       "discover:gallery:floot_showcase:no_app_url_on_listing": 2,
-      "discover:github:readme_markers:homepage_not_deploy": 1,
-      "discover:github:readme_markers:homepage_bad_url": 1,
+      "discover:github:readme_markers:homepage_bad_url": 2,
       "discover:gallery:vibcod_dev:no_app_url_on_listing": 1
     }
   },
   "samples": {
+    "ide-agents-1": {
+      "n": 300,
+      "n_counted": 300,
+      "strata": [
+        {
+          "stratum": "ide_agents/gallery:devpost_ai_ide",
+          "n_h": 100,
+          "weight": 11.35,
+          "N_h": 1135
+        },
+        {
+          "stratum": "ide_agents/gallery:devpost_vibe_coding",
+          "n_h": 100,
+          "weight": 7.86,
+          "N_h": 786
+        },
+        {
+          "stratum": "ide_agents/gallery:vibejam",
+          "n_h": 100,
+          "weight": 19.67,
+          "N_h": 1967
+        }
+      ],
+      "capture_outcome": {
+        "ok": 203,
+        "dead": 73,
+        "blocked": 9,
+        "partial": 4,
+        "login_wall": 9,
+        "error": 2
+      },
+      "capture_outcome_by_stratum": {
+        "ide_agents/gallery:devpost_vibe_coding": {
+          "ok": 66,
+          "dead": 22,
+          "partial": 1,
+          "login_wall": 6,
+          "blocked": 4,
+          "error": 1
+        },
+        "ide_agents/gallery:vibejam": {
+          "dead": 33,
+          "ok": 63,
+          "partial": 2,
+          "blocked": 1,
+          "error": 1
+        },
+        "ide_agents/gallery:devpost_ai_ide": {
+          "ok": 74,
+          "dead": 18,
+          "blocked": 4,
+          "partial": 1,
+          "login_wall": 3
+        }
+      },
+      "analysed": 207,
+      "seed": 20261210,
+      "design_sha256": "56a539656af6e94e93b9d63c5391d7c630ac2c70774bc4945e6e25e938449f9e",
+      "sample_run_id": "01M9FXVN16GNWHBZQG7JAQ35FY",
+      "drawn_at": "2026-12-10T12:11:43+00:00",
+      "capture_first": "2026-12-09T15:22:03+00:00",
+      "capture_last": "2026-12-10T13:36:05+00:00"
+    },
     "pilot-500": {
       "n": 610,
       "n_counted": 500,
@@ -1152,60 +1353,217 @@
       "drawn_at": "2026-12-09T14:08:08+00:00",
       "capture_first": "2026-12-09T14:08:08+00:00",
       "capture_last": "2026-12-09T15:44:05+00:00"
+    },
+    "supp-1": {
+      "n": 350,
+      "n_counted": 350,
+      "strata": [
+        {
+          "stratum": "lovable_ground_truth/all",
+          "n_h": 46,
+          "weight": 6.065217391304348,
+          "N_h": 279
+        },
+        {
+          "stratum": "new_sources/gallery:devpost_builder_more",
+          "n_h": 34,
+          "weight": 8.235294117647058,
+          "N_h": 280
+        },
+        {
+          "stratum": "new_sources/gallery:hf_anycoder",
+          "n_h": 34,
+          "weight": 235.88235294117646,
+          "N_h": 8020
+        },
+        {
+          "stratum": "new_sources/gallery:hf_deepsite",
+          "n_h": 34,
+          "weight": 5319.5,
+          "N_h": 180863
+        },
+        {
+          "stratum": "new_sources/gallery:rosebud_games",
+          "n_h": 34,
+          "weight": 24.41176470588235,
+          "N_h": 830
+        },
+        {
+          "stratum": "new_sources/gallery:spawn_games",
+          "n_h": 34,
+          "weight": 57.705882352941174,
+          "N_h": 1962
+        },
+        {
+          "stratum": "new_sources/gallery:vibcod_dev",
+          "n_h": 34,
+          "weight": 2.5294117647058822,
+          "N_h": 86
+        },
+        {
+          "stratum": "new_sources/gallery:vibeapps_dev",
+          "n_h": 34,
+          "weight": 53.794117647058826,
+          "N_h": 1829
+        },
+        {
+          "stratum": "new_sources/sitemap:manus_directory",
+          "n_h": 33,
+          "weight": 18.848484848484848,
+          "N_h": 622
+        },
+        {
+          "stratum": "new_sources/sitemap:manus_space",
+          "n_h": 33,
+          "weight": 130.72727272727272,
+          "N_h": 4314
+        }
+      ],
+      "capture_outcome": {
+        "dead": 31,
+        "ok": 292,
+        "login_wall": 11,
+        "error": 2,
+        "blocked": 9,
+        "partial": 5
+      },
+      "capture_outcome_by_stratum": {
+        "lovable_ground_truth/all": {
+          "dead": 11,
+          "ok": 29,
+          "login_wall": 6
+        },
+        "new_sources/gallery:hf_anycoder": {
+          "ok": 31,
+          "login_wall": 1,
+          "dead": 2
+        },
+        "new_sources/gallery:spawn_games": {
+          "ok": 34
+        },
+        "new_sources/gallery:vibeapps_dev": {
+          "ok": 26,
+          "dead": 4,
+          "blocked": 2,
+          "login_wall": 2
+        },
+        "new_sources/sitemap:manus_space": {
+          "ok": 32,
+          "login_wall": 1
+        },
+        "new_sources/sitemap:manus_directory": {
+          "ok": 31,
+          "error": 1,
+          "blocked": 1
+        },
+        "new_sources/gallery:devpost_builder_more": {
+          "dead": 13,
+          "ok": 14,
+          "partial": 4,
+          "blocked": 1,
+          "error": 1,
+          "login_wall": 1
+        },
+        "new_sources/gallery:hf_deepsite": {
+          "ok": 34
+        },
+        "new_sources/gallery:rosebud_games": {
+          "ok": 33,
+          "partial": 1
+        },
+        "new_sources/gallery:vibcod_dev": {
+          "ok": 28,
+          "blocked": 5,
+          "dead": 1
+        }
+      },
+      "analysed": 297,
+      "seed": 20261210,
+      "design_sha256": "bc2d34cd009e2fdb27bad3aa2b0965d926c4323513aca11d029aa3879e39548b",
+      "sample_run_id": "01M9FF3SCSSYYZDWS685VQ8D70",
+      "drawn_at": "2026-12-10T07:54:00+00:00",
+      "capture_first": "2026-12-10T07:54:03+00:00",
+      "capture_last": "2026-12-10T09:18:46+00:00"
     }
   },
   "captures": {
     "by_status": {
-      "ok": 448,
-      "dead": 92,
-      "login_wall": 42,
-      "blocked": 24,
-      "error": 8
+      "ok": 941,
+      "dead": 196,
+      "login_wall": 62,
+      "blocked": 42,
+      "error": 17,
+      "partial": 9
     },
-    "apps_captured": 610,
+    "apps_captured": 1258,
     "first": "2026-12-09T14:08:08+00:00",
-    "last": "2026-12-09T15:44:05+00:00",
+    "last": "2026-12-10T13:36:05+00:00",
     "protocol_versions": {
-      "pilot-0.1": 614
+      "pilot-0.1": 1267
     },
     "config_hashes": {
-      "add4d039290f": 614
+      "add4d039290f": 1267
     },
     "status_detail_top": [
       [
         "dead",
-        "netlify_site_not_found",
-        34
-      ],
-      [
-        "login_wall",
-        "redirect_to_login_path",
-        29
-      ],
-      [
-        "blocked",
-        "robots_txt_disallow",
-        18
+        "net:err_name_not_resolved",
+        46
       ],
       [
         "dead",
         "vercel_deployment_not_found",
-        18
+        43
+      ],
+      [
+        "login_wall",
+        "redirect_to_login_path",
+        38
       ],
       [
         "dead",
-        "net:err_name_not_resolved",
-        16
+        "netlify_site_not_found",
+        37
+      ],
+      [
+        "blocked",
+        "robots_txt_disallow",
+        27
       ],
       [
         "dead",
-        "replit_not_live",
-        10
+        "http_404",
+        25
       ],
       [
         "login_wall",
         "login_form_only",
-        9
+        17
+      ],
+      [
+        "dead",
+        "replit_not_live",
+        14
+      ],
+      [
+        "blocked",
+        "cloudflare_challenge",
+        8
+      ],
+      [
+        "error",
+        "net:err_ssl_version_or_cipher_mismatch",
+        6
+      ],
+      [
+        "error",
+        "timeout",
+        6
+      ],
+      [
+        "login_wall",
+        "redirect_to_auth_host",
+        6
       ],
       [
         "blocked",
@@ -1214,27 +1572,42 @@
       ],
       [
         "dead",
-        "http_404",
-        4
-      ],
-      [
-        "error",
-        "net:err_ssl_version_or_cipher_mismatch",
-        4
-      ],
-      [
-        "login_wall",
-        "redirect_to_auth_host",
-        4
+        "http_503_retryable",
+        5
       ],
       [
         "dead",
         "github_pages_not_found",
+        4
+      ],
+      [
+        "dead",
+        "net:err_connection_refused",
+        3
+      ],
+      [
+        "dead",
+        "railway_not_found",
+        3
+      ],
+      [
+        "dead",
+        "http_502_retryable",
+        2
+      ],
+      [
+        "dead",
+        "http_522_retryable",
         2
       ],
       [
         "dead",
         "net:err_cert_common_name_invalid",
+        2
+      ],
+      [
+        "dead",
+        "vercel_deployment_paused",
         2
       ],
       [
@@ -1244,98 +1617,69 @@
       ],
       [
         "error",
-        "timeout",
+        "net:err_ssl_unrecognized_name_alert",
+        2
+      ],
+      [
+        "partial",
+        "failed_steps:wacz_entry_status_400",
         2
       ],
       [
         "blocked",
         "access_denied",
         1
-      ],
-      [
-        "dead",
-        "http_500_retryable",
-        1
-      ],
-      [
-        "dead",
-        "http_522_retryable",
-        1
-      ],
-      [
-        "dead",
-        "http_525_retryable",
-        1
-      ],
-      [
-        "dead",
-        "vercel_deployment_disabled",
-        1
-      ],
-      [
-        "dead",
-        "vercel_deployment_paused",
-        1
-      ],
-      [
-        "dead",
-        "vercel_not_found",
-        1
       ]
     ]
   },
   "tool_versions": {
-    "browsertrix={'image': 'webrecorder/browsertrix-crawler:1.15.5@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'repo_digests': ['webrecorder/browsertrix-crawler@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843'], 'image_id': 'sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'crawler_version': '1.15.5'}": 614,
-    "playwright=1.58.0": 614,
-    "axe_core=4.14.1": 614,
-    "lighthouse_pinned=13.7.0": 614,
-    "python=3.12.16": 614,
-    "httpx=0.29.0": 614,
-    "tldextract=5.4.0": 614,
-    "pillow=13.0.0": 614,
+    "browsertrix={'image': 'webrecorder/browsertrix-crawler:1.15.5@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'repo_digests': ['webrecorder/browsertrix-crawler@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843'], 'image_id': 'sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'crawler_version': '1.15.5'}": 1266,
+    "playwright=1.58.0": 1266,
+    "axe_core=4.14.1": 1266,
+    "lighthouse_pinned=13.7.0": 1266,
+    "python=3.12.16": 1266,
+    "httpx=0.29.0": 1266,
+    "tldextract=5.4.0": 1266,
+    "pillow=13.0.0": 1266,
+    "chromium=145.0.7632.6": 1239,
+    "vibecap_git_dirty=True": 816,
     "vibecap_git=e7e435c": 614,
-    "vibecap_git_dirty=True": 614,
-    "chromium=145.0.7632.6": 596,
-    "chromium=None": 18
+    "vibecap_git_dirty=False": 450,
+    "vibecap_git=6687671": 352,
+    "vibecap_git=2cf20e3": 300,
+    "chromium=None": 27
   },
   "effort": {
-    "captures_with_features": 448
+    "captures_with_features": 950
   },
   "runs": [
     {
       "kind": "capture",
       "status": "ok",
-      "n": 2,
+      "n": 6,
       "first": "2026-12-09T14:08:08+00:00",
-      "last": "2026-12-09T15:44:06+00:00"
+      "last": "2026-12-10T13:36:06+00:00"
     },
     {
       "kind": "discover",
       "status": "ok",
-      "n": 32,
+      "n": 39,
       "first": "2026-12-09T10:12:59+00:00",
-      "last": "2026-12-10T07:06:17+00:00"
-    },
-    {
-      "kind": "discover",
-      "status": "running",
-      "n": 2,
-      "first": "2026-12-10T07:06:07+00:00",
-      "last": null
+      "last": "2026-12-10T08:43:11+00:00"
     },
     {
       "kind": "effort",
       "status": "ok",
-      "n": 1,
+      "n": 3,
       "first": "2026-12-09T15:44:06+00:00",
-      "last": "2026-12-09T15:46:25+00:00"
+      "last": "2026-12-10T13:36:53+00:00"
     },
     {
       "kind": "export",
       "status": "ok",
-      "n": 4,
+      "n": 6,
       "first": "2026-12-09T15:46:26+00:00",
-      "last": "2026-12-10T07:10:27+00:00"
+      "last": "2026-12-10T15:21:06+00:00"
     },
     {
       "kind": "lighthouse",
@@ -1347,9 +1691,9 @@
     {
       "kind": "lighthouse",
       "status": "ok",
-      "n": 2,
+      "n": 6,
       "first": "2026-12-09T15:51:16+00:00",
-      "last": "2026-12-10T07:10:24+00:00"
+      "last": "2026-12-10T15:20:47+00:00"
     },
     {
       "kind": "probe",
@@ -1361,20 +1705,24 @@
     {
       "kind": "sample",
       "status": "ok",
-      "n": 1,
+      "n": 3,
       "first": "2026-12-09T14:08:08+00:00",
-      "last": "2026-12-09T14:08:08+00:00"
+      "last": "2026-12-10T12:11:44+00:00"
     }
   ],
   "config_hashes": {
-    "add4d039290f": 45,
+    "add4d039290f": 64,
     "68a5acc9118b": 1
   },
   "git_commits": {
     "e7e435c+dirty": 27,
-    "bce7c1a+dirty": 10,
-    "e2ecb69+dirty": 9
+    "bce7c1a+dirty": 11,
+    "2cf20e3": 11,
+    "e2ecb69+dirty": 9,
+    "6687671": 3,
+    "0348d1a": 3,
+    "6687671+dirty": 1
   },
   "discovery_first": "2026-12-09T10:12:59+00:00",
-  "discovery_last": "2026-12-10T07:10:27+00:00"
+  "discovery_last": "2026-12-10T08:43:11+00:00"
 }

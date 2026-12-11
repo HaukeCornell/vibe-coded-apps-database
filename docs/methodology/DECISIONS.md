@@ -315,3 +315,13 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - **Accountability:** logins, downloads and replay opens are logged per account (`<WORK_ROOT>/logs/gallery_access.jsonl`). `vibecap gallery user remove` revokes access at once.
 - **Not public:** this is still the data-use tier (D-025); a public release waits for the IRB determination and a takedown channel. Funnel is switched off with `tailscale funnel --https=443 off`.
 
+
+### D-037 · 2026-12-10 · adopted (PI). Main sample of about 10,000 analysable apps
+- **Decision:** The 950 analysable pilot apps are not enough for Phase 2. The PI set a target of about 10,000 analysable apps.
+- **Design:** `samples/main-1.yaml` uses seed 20261209, the pilot's seed, so the pilot's platform draws are nested inside it and existing captures are reused.
+  - 13,000 counted apps, which allows for the pilot's ~75% analysable yield. They are drawn equal per platform with a cap of about 1,036; small platforms are taken whole.
+  - The effort-ground-truth family takes all 339 available apps.
+  - 120 templates and all 196 human controls are added as uncounted families.
+  - IDE-agent builds stay out (D-035).
+- **Drawn:** 13,316 apps on 2026-12-10. Capture started the same day (`console/main1.sh`).
+- **Follow-up:** platforms ending under about 750 analysable are topped up in `main-1b`. The human controls must grow to about 2,000–3,000 (PHASE2_PLAN.md section 4).
