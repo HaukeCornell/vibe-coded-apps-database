@@ -157,7 +157,7 @@ This run compares platforms with each other and with IDE-agent builds. The main 
    - Start from Gray et al. 2024 (dark patterns), Scheuerman et al. 2021 (gender forms), the lit-review value taxonomy and INCLUSION.md (artifact type, IC2, IC4, IC5).
    - Pilot it on 50 apps, revise, and freeze version 1.
 2. **Gold sample.**
-   - Draw a probability sample of about 400–600 apps with known inclusion probabilities.
+   - Draw a probability sample of about 300 apps with known inclusion probabilities (only if human validation goes ahead, section 10).
    - Stratify by platform × detector decision, so that both positives and negatives are covered.
 3. **Coders.**
    - Two coders per app; the undergraduate intern plus a second trained coder.
