@@ -325,3 +325,9 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
   - IDE-agent builds stay out (D-035).
 - **Drawn:** 13,316 apps on 2026-12-10. Capture started the same day (`console/main1.sh`).
 - **Follow-up:** platforms ending under about 750 analysable are topped up in `main-1b`. The human controls must grow to about 2,000–3,000 (PHASE2_PLAN.md section 4).
+
+### D-038 · 2026-12-11 · adopted (PI). Phase 2 scope: between-platform comparisons, no human-built baseline, aesthetics included
+- **RQ2** compares platforms with each other, with IDE-agent builds as one more group. It uses significance tests and effect sizes (PHASE2_PLAN.md section 5): omnibus tests, deviation-from-mean contrasts, pre-registered pairs and Holm/BH correction.
+- **No human-built baseline in this run.** A matched baseline is too hard to get right. The 196 pre-ChatGPT controls remain as a descriptive reference only.
+- **Aesthetics, taste and visual complexity are in scope** as descriptive defaults (palette, fonts, style tokens, complexity, homogenisation), not as quality rankings.
+- **Google AI Studio has no public gallery.** Its GitHub exports with a deploy link are admitted as the AI Studio stratum. This is an exception to D-031's GitHub rule (GitHub apps need effort ground truth), because GitHub is the only public discovery channel for this platform.

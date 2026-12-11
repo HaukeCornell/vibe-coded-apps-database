@@ -455,6 +455,66 @@ def gallery_user(action: str = typer.Argument(..., help="add | remove | list"),
         raise typer.BadParameter("use: add <name> | remove <name> | list")
 
 
+def _progress_once(sample: str, log: Optional[Path], with_lighthouse: bool = False) -> None:
+    import datetime as dt
+    from .state import connect
+    con = connect()
+    try:
+        rows = con.execute("""
+            SELECT s.app_id,
+                   (SELECT c.status FROM captures c WHERE c.app_id=s.app_id
+                     ORDER BY COALESCE(c.finished_at,c.started_at) DESC LIMIT 1) AS status,
+                   (SELECT c.capture_dir FROM captures c WHERE c.app_id=s.app_id
+                     ORDER BY COALESCE(c.finished_at,c.started_at) DESC LIMIT 1) AS cdir
+            FROM samples s WHERE s.sample_name=?""", (sample,)).fetchall()
+        since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)).isoformat()
+        last_hour = con.execute("""SELECT COUNT(*) FROM captures c JOIN samples s
+              ON s.app_id=c.app_id AND s.sample_name=? WHERE c.finished_at >= ?""",
+                                (sample, since)).fetchone()[0]
+    finally:
+        con.close()
+    if not rows:
+        console.print(f"[red]no sample named {sample}[/]")
+        return
+    from collections import Counter
+    st = Counter(r["status"] or "not yet" for r in rows)
+    n = len(rows)
+    done = sum(v for k, v in st.items() if k in ("ok", "partial", "dead", "login_wall", "blocked", "not_frontend"))
+    left = n - done
+    good = [r for r in rows if r["status"] in ("ok", "partial") and r["cdir"]]
+    stages = [ln for ln in log.read_text(errors="replace").splitlines()
+              if ln.startswith("=== ")] if log and log.exists() else []
+    # counting Lighthouse reports stats thousands of files on the HDD: only while it runs
+    lh_now = with_lighthouse or (stages and "lighthouse" in stages[-1])
+    lh = {k: sum((Path(r["cdir"]) / "derived" / f).exists() for r in good)
+          for k, f in (("a11y", "lighthouse_desktop.json.zst"), ("perf", "lighthouse_perf_desktop.json.zst"))
+          } if lh_now else None
+    console.rule(f"{sample}   {dt.datetime.now():%a %H:%M}")
+    console.print(f"captured  {done:>6,} / {n:,}  ({100*done/n:.0f}%)   left {left:,}   "
+                  f"last hour {last_hour:,}" + (f"   ETA ~{left/last_hour:.0f} h" if last_hour and left else ""))
+    console.print("statuses  " + "  ".join(f"{k} {v:,}" for k, v in st.most_common()))
+    console.print(f"usable    {len(good):,} ok/partial" +
+                  (f"   lighthouse a11y {lh['a11y']:,}   perf {lh['perf']:,}" if lh else ""))
+    if stages:
+        console.print(f"stage     {stages[-1][4:]}")
+
+
+@app.command()
+def progress(sample: str = typer.Option("main-1", "--sample"),
+             log: Optional[Path] = typer.Option(None, help="runner log (default console/<sample>.log)"),
+             watch: int = typer.Option(0, help="refresh every N seconds (Ctrl-C to stop)"),
+             lighthouse: bool = typer.Option(False, "--lighthouse", help="also count Lighthouse reports (slow)")):
+    """How far a sample's capture and Lighthouse runs are."""
+    import time
+    if log is None:
+        log = config.WORK_ROOT / "console" / f"{sample.replace('-', '')}.log"
+    while True:
+        _progress_once(sample, log, with_lighthouse=lighthouse)
+        if not watch:
+            break
+        time.sleep(watch)
+
+
 @app.command()
 def info():
     """Paths, config hash and git state."""
