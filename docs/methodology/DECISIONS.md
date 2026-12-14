@@ -331,3 +331,9 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - **No human-built baseline in this run.** A matched baseline is too hard to get right. The 196 pre-ChatGPT controls remain as a descriptive reference only.
 - **Aesthetics, taste and visual complexity are in scope** as descriptive defaults (palette, fonts, style tokens, complexity, homogenisation), not as quality rankings.
 - **Google AI Studio has no public gallery.** Its GitHub exports with a deploy link are admitted as the AI Studio stratum. This is an exception to D-031's GitHub rule (GitHub apps need effort ground truth), because GitHub is the only public discovery channel for this platform.
+
+### D-039 · 2026-12-13 · adopted (PI). Top-up `main-1b`; human validation coding kept
+- `main-1` finished with 11,144 usable captures. Base44 (442) and Bolt (696) fell under about 750 usable, and Google AI Studio was missing.
+- `samples/main-1b.yaml` uses the same seed. It mirrors the earlier families with n 0, so the Base44 (1,736) and Bolt (1,250) draws contain main-1's draws exactly. It also draws 1,036 of the 2,989 AI Studio GitHub exports that have a deploy link. About 1,950 apps are new. The analysis sample is main-1 ∪ main-1b.
+- The Lighthouse performance pass for main-1 was paused at 1,926 apps so that it would not compete with the capture for CPU. It resumes after the main-1b capture (`console/main1b.sh`).
+- The PI keeps human validation coding: about 300 apps, two coders.

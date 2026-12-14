@@ -1,0 +1,32 @@
+# Top-up to main-1 (D-039, 2026-12-13). Same seed as main-1/pilot-500, and the earlier families are
+# mirrored with n 0, so the base44/bolt pools match main-1 and these draws are supersets
+# of main-1's (already-captured apps are reused). The analysis sample is main-1 ∪ main-1b.
+name: main-1b
+seed: 20261209
+target: 1036
+
+families:
+  - {name: templates, counted: false, n: 0, match: {sources: ["template:*", "gallery:lovable_templates", "gallery:readdy_templates"]}, substrata: none}
+  - {name: controls, counted: false, n: 0, match: {is_control: true}, substrata: none}
+  - {name: ide_agents_excluded, counted: false, n: 0, match: {sources: ["gallery:vibejam", "gallery:devpost_vibe_coding", "gallery:devpost_ai_ide"]}, substrata: none}
+
+  # Google AI Studio has no public gallery: GitHub exports with a deploy URL (D-038).
+  - name: ai_studio
+    counted: true
+    share: 1.0
+    match: {platforms: [ai_studio, google_ai_studio]}
+    substrata: none
+
+  - {name: effort_ground_truth, counted: false, n: 0, match: {channels: [github]}, require: {has_ground_truth: true}, substrata: platform}
+
+  # Platforms under ~750 usable in main-1 (base44 442, bolt 696) whose frames have room.
+  - name: base44_topup
+    counted: false
+    n: 1736
+    match: {channels: [gallery, sitemap, social, legacy], platforms: [base44]}
+    substrata: platform
+  - name: bolt_topup
+    counted: false
+    n: 1250
+    match: {channels: [gallery, sitemap, social, legacy], platforms: [bolt]}
+    substrata: platform
