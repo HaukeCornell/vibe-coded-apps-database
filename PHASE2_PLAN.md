@@ -107,6 +107,8 @@ Aesthetics is hard to judge but easy to describe. We measure the **defaults**, n
 | "Slop" tells | Impeccable rules (pinned version), counted per app, as descriptive features | DOM, styles |
 | Homogenisation | Screenshot embeddings (DINOv2 and CLIP, both pinned); within-platform dispersion versus between-platform distance (PERMANOVA/PERMDISP); nearest-neighbour near-duplicate rate; distance from the platform's blank template | screenshots |
 
+**Tooling.** Visual complexity, colour and layout metrics come from **UIM** (User Interface Metrics, Mark Colley; successor of Aalto Interface Metrics) rather than home-grown code. It runs on our stored viewport screenshots unchanged; see docs/analysis/UIM_COMPATIBILITY.md for the comparison, gaps and plan.
+
 **Framing.** Lopes's *Aesthetic Injustice* (2024) offers the normative angle. When a few builders set the visual defaults for hundreds of thousands of sites, whose aesthetic norms get encoded, and who is disadvantaged when sites in that look are discounted? This links RQ4 (homogenisation) to fairness without claiming that any look is better.
 
 **Taste (optional, clearly labelled).** A learned aesthetic predictor can be reported as one more descriptive feature, never as a verdict. Candidates are the LAION aesthetic model or a model calibrated on the Vibe Design Arena human preference data (60 apps, about 53k pairwise judgements). The limits are stated plainly: such predictors encode their training raters' taste.
