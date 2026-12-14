@@ -35,10 +35,12 @@ frame_app = typer.Typer(no_args_is_help=True, help="Sampling frame")
 sample_app = typer.Typer(no_args_is_help=True, help="Seeded samples")
 report_app = typer.Typer(no_args_is_help=True, help="Generated documentation")
 gallery_app = typer.Typer(no_args_is_help=True, help="Browsable HTML gallery of the captures")
+analyze_app = typer.Typer(no_args_is_help=True, help="Phase 2 value analyses")
 app.add_typer(frame_app, name="frame")
 app.add_typer(sample_app, name="sample")
 app.add_typer(report_app, name="report")
 app.add_typer(gallery_app, name="gallery")
+app.add_typer(analyze_app, name="analyze")
 console = Console(width=None if os.isatty(1) else 160)
 
 
@@ -513,6 +515,40 @@ def progress(sample: str = typer.Option("main-1", "--sample"),
         if not watch:
             break
         time.sleep(watch)
+
+
+def _catalog_con():
+    import duckdb
+    con = duckdb.connect()
+    con.execute((config.CATALOG_DIR / "views.sql").read_text())
+    return con
+
+
+@analyze_app.command("core")
+def analyze_core(split: str = typer.Option("explore", help="explore | confirm | all"),
+                 out: Optional[Path] = typer.Option(None, help="report dir (default docs/analysis/core_v1[_<split>])"),
+                 workers: int = typer.Option(8, help="processes for feature extraction")):
+    """Core value metrics: per-app features, then between-platform statistics and a report."""
+    import datetime as dt
+    from .analysis import core, features
+    con = _catalog_con()
+    frame = core.load_frame(con)
+    caps = con.execute("SELECT capture_id, capture_dir FROM captures").df()
+    caps = caps[caps["capture_id"].isin(set(frame["capture_id"]))]
+    feats = features.build(caps, workers=workers, progress=console.print)
+    d = core.derive(frame, feats)
+    if split != "all":
+        d = d[d["split"] == split]
+    console.print(f"analysing {len(d):,} apps ({split}) in {d['grp'].nunique()} groups")
+    res = core.analyse(d)
+    if out is None:
+        out = config.PIPELINE_DIR.parent / "docs" / "analysis" / ("core_v1" if split == "explore" else f"core_v1_{split}")
+    meta = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "git": config.git_commit(), "config_hash": config.CONFIG_HASH, "split": split,
+            "n_apps": int(len(d)), "feature_version": features.FEATURE_VERSION}
+    rep = core.write_report(res, out, meta)
+    (out / "results.json").write_text(json.dumps({"meta": meta, **res}, default=float, indent=1))
+    console.print(f"report: {rep}")
 
 
 @app.command()

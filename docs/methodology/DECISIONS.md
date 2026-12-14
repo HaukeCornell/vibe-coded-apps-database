@@ -337,3 +337,13 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - `samples/main-1b.yaml` uses the same seed. It mirrors the earlier families with n 0, so the Base44 (1,736) and Bolt (1,250) draws contain main-1's draws exactly. It also draws 1,036 of the 2,989 AI Studio GitHub exports that have a deploy link. About 1,950 apps are new. The analysis sample is main-1 ∪ main-1b.
 - The Lighthouse performance pass for main-1 was paused at 1,926 apps so that it would not compete with the capture for CPU. It resumes after the main-1b capture (`console/main1b.sh`).
 - The PI keeps human validation coding: about 300 apps, two coders.
+
+### D-040 · 2026-12-14 · adopted (PI). Lighthouse performance recalibrated; core analysis v1; wrapped platforms; coding budget
+- **Lighthouse performance** is not used for now. Reports use the default 4× CPU slowdown on a machine whose Lighthouse benchmark (`benchmarkIndex`) is 4,249, so Total Blocking Time is about 0 for almost every page. The full serial pass was stopped at about 1,900 apps. It will be redone with a calibrated multiplier on about 50 apps per platform.
+- **Core analysis v1** (`vibecap analyze core`) covers only deterministic metrics: axe, Lighthouse accessibility, network, cookies, headers and DOM.
+  - It runs on a fixed 30% exploration split (salted hash of app_id). The 70% confirmation split is kept for after pre-registration.
+  - Groups need at least 60 apps in the split to be tested.
+- **Wrapped platforms.** Rosebud, Spawn and Websim apps run in a cross-origin iframe inside the platform page. Page-level metrics describe the wrapper, so these platforms are shown but not tested until an inner-frame pass exists.
+- **Trackers** come from the DuckDuckGo Tracker Radar list (sha256-pinned). Only tracking categories count; Google Fonts is reported separately.
+- **One v0 URL** carries a `_vercel_share` token (a deployment-protection bypass). It is excluded from the analysis, under the rule against signed preview tokens.
+- **Human validation coding** is capped at about two coder-days (PHASE2_PLAN.md section 6).

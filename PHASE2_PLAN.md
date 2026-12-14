@@ -35,10 +35,11 @@ For every analysable app we already have the following on disk:
 
 **950 is a pilot, not the study sample.** The PI's target is about **10,000 analysable apps**. With the pilot yield (about 75% of captures are analysable), that means drawing about 13,000. The main sample `main-1` (13,316 apps) was drawn and started capturing on 2026-12-10 (section 6).
 
-**Known issue to fix first.** Lighthouse performance medians are 0.99 on desktop and 0.94 on mobile. That is far above HTTP Archive norms and looks too good. Before any performance number goes into a paper, check the following (week 0):
-- the throttling mode;
-- whether the runs hit a warm cache;
-- whether the pages are tiny SPAs whose content loads after Lighthouse stops measuring.
+**Lighthouse performance: diagnosed (2026-12-14), not used until recalibrated (D-040).** Medians were 0.99 desktop and 0.94 mobile, far above HTTP Archive norms; the intern's run showed the same. The reports use standard simulated mobile throttling (150 ms RTT, 1.6 Mbps, 4× CPU slowdown). Two causes:
+1. **Under-throttled CPU.** The 4× CPU multiplier is calibrated for much slower machines. Lighthouse rates the Mac mini at 4,249 on its own speed benchmark (`benchmarkIndex`). Total Blocking Time therefore comes out as 0 ms for almost every page, and TBT alone carries 30% of the score.
+2. **Genuinely light pages.** The median first visit is about 520 KB against about 2.5 MB on the web overall. Pages are mostly static, with CLS 0 (another 25% of the score).
+
+**Fix:** set the CPU multiplier from Lighthouse's own calibration for the measured `benchmarkIndex`, validate on about 100 apps against a real mid-range phone profile, then run a stratified subsample of about 50 apps per platform. The full serial pass (about 60 hours) was stopped.
 
 ---
 
@@ -160,29 +161,46 @@ This run compares platforms with each other and with IDE-agent builds. The main 
 
 ## 6. Validation of detectors and LLM labels (layers B and C)
 
+**Budget: about two coder-days (about 14–16 hours) in total** (PI, 2026-12-14). The design is built around that:
 
-1. **Codebook.**
-   - Start from Gray et al. 2024 (dark patterns), Scheuerman et al. 2021 (gender forms), the lit-review value taxonomy and INCLUSION.md (artifact type, IC2, IC4, IC5).
-   - Pilot it on 50 apps, revise, and freeze version 1.
-2. **Gold sample.**
-   - Draw a probability sample of about 300 apps with known inclusion probabilities .
-   - Stratify by platform × detector decision, so that both positives and negatives are covered.
-3. **Coders.**
-   - Two coders per app; the undergraduate intern plus a second trained coder.
-   - Coders work in the gallery (replay, screenshots) with a coding form.
-   - α is computed on a 20% overlap, disagreements are adjudicated, and κ/α is reported per code.
-4. **LLM labels.**
-   - Pin the model, prompt, temperature and seed. Inputs are screenshots, visible text and the forms JSON.
-   - Every prompt and response is stored in the catalog.
-   - LLM labels are used only for codes where LLM–human agreement is close to human–human agreement.
-5. **Estimates.** Prevalence and group differences use PPI or DSL, combining the LLM labels with the human validation set.
-6. **Detectors.** Every rule-based detector reports precision and recall against the human validation set before its counts are used.
-7. **Pre-registration.** Register RQs, hypotheses and the analysis plan (OSF) before running the main sample.
+1. **Fast coding tool in the gallery.** One screen per app, showing the screenshot with the replay one click away. Keyboard shortcuts for every code, autosave per account. No spreadsheets.
+2. **What gets coded, in order of value per minute:**
+
+| Pass | Codes | Time per app | Apps | Hours |
+|---|---|---|---|---|
+| 1 | Domain (12 categories), application type (8), "looks AI-generated" (1–5), shows people (yes/no) | about 40 s | 400 | about 4.5 |
+| 2 | Dark patterns: presence of each Mathur et al. 2019 category (7 checkboxes), one screen plus a quick scroll | about 2 min | 200 | about 6.5 |
+| Overlap | A second coder repeats 60 apps of pass 1 and 40 of pass 2 for reliability (κ/α per code) | | 100 | about 2 |
+| | | | **Total** | **about 13** |
+
+3. **Sampling.** The apps are a probability sample with known inclusion probabilities, stratified by platform, so PPI/DSL estimates stay valid. For dark patterns, the sample is enriched with apps the detectors flag, and the enrichment is corrected by the known weights.
+4. **LLM labels** carry the full sample. Pin the model, prompt, temperature and seed; inputs are screenshots, visible text and the forms JSON; every prompt and response goes in the catalog. A code is used only where LLM–human agreement is close to human–human agreement on the overlap set. With 400 and 200 human labels, PPI still narrows the CIs compared with the human labels alone (Baumann et al. 2025 find even about 100 human labels help).
+5. **Detectors** report precision and recall against the pass 2 labels before their counts are used.
+6. **What we give up.** No human coding of representation, tone or Gray-level dark-pattern subtypes. Those stay LLM-only and are reported as exploratory.
+7. **Pre-registration.** Contrasts and smallest effects of interest are registered on OSF before the confirmation split (70% of apps) is analysed.
 
 Instrument checks for layer A:
 - re-run 5% of apps to measure test-retest variance;
 - run two accessibility engines and report where they disagree;
 - put WebAIM and Almanac figures beside ours for context only, not as a test.
+
+---
+
+## 6b. Performance and access by region
+
+**Question.** Do vibe-coded apps work as well for people in the Global South, Europe and Asia as in the US? This is an accessibility-as-justice question. Most apps are hosted in the US, and many depend on Google services that are blocked in mainland China.
+
+**Measures that need no VPN** (computed from what we already have):
+- **Data cost of a page view** by country: page weight × mobile data price per GB (ITU/A4AI price data) for Nigeria, Kenya, India, Brazil, Indonesia, the Philippines, Germany and the US.
+- **Modelled load time** by country: Lighthouse simulation with each country's median mobile RTT and throughput (Ookla or M-Lab open data) in place of the default profile.
+- **Mainland China dependency:** the app loads Google, Meta, X/Twitter, YouTube or Hugging Face resources. This is already in core v1 (exploratory). Its hosting domain is checked by a DNS-injection probe: a DNS query whose path crosses the Great Firewall gets a forged answer back, which shows whether the platform domain (`*.vercel.app`, `*.lovable.app`, `*.hf.space`, …) is blocked. This is a standard, benign measurement technique, and it is done per domain, not per app.
+
+**Measures through Tailscale/Mullvad exit nodes** (Lagos, Johannesburg, São Paulo, Bogotá, Jakarta, Manila, Hong Kong, Frankfurt, plus a US baseline; Mullvad has no node in mainland China or India):
+- **Reachability:** whether the app loads at all from the region, or shows an error, a geo-block or a bot challenge. Mullvad addresses are datacenter IPs and attract more bot challenges, so every region is compared with a US Mullvad node, not with our own connection.
+- **Serving location:** the CDN edge from the response headers (Cloudflare `cf-ray`, Vercel `x-vercel-id`, CloudFront `x-amz-cf-pop`, Fastly `x-served-by`). This shows whether an app is served from a nearby edge or from the US, and is not affected by the VPN.
+- **Latency, corrected for the tunnel:** time to first byte through the exit, minus the time to a reference CDN endpoint fetched through the same exit (Cloudflare's `/cdn-cgi/trace`, which also names the edge it hit). The difference is roughly the extra delay the app's hosting adds in that region. Comparisons between platforms within a region are valid even if the tunnel is slow, because every app pays the same tunnel cost.
+- **Scope:** a stratified subsample of about 30 apps per platform (about 600 apps) × 9 regions, lightweight HTTP and headless loads only. About 6–8 hours.
+- **Operational note:** an exit node routes all of the Mac mini's outgoing traffic, so the geo pass runs only when no capture is running. The gallery keeps working, because Funnel traffic stays on Tailscale.
 
 ---
 
@@ -262,7 +280,8 @@ tail -f ~/vibe-dataset-work/console/main1.log    # raw log, one line per app
 | 1 | Layer A over everything captured so far: second accessibility engine, CO2.js, trackers, security headers. Publish `metrics_v1` Parquet plus a metrics page in the gallery |
 | 1–2 | Aesthetic features (3a): palette, fonts, style tokens, complexity, embeddings. Layer B detectors: forms and defaults, social proof and placeholders, pre-consent tracking, Impeccable, Lumen port, template diff |
 | 2 | Pre-register RQ2 contrasts and smallest effects of interest (OSF) |
-| 2–3 | Codebook pilot; human validation set for detectors and LLM labels (smaller than first planned, about 300 apps) |
+| 2 | Coding tool in the gallery; codebook pilot on 20 apps |
+| 2–3 | Human validation coding: two coder-days (section 6). Geo pass (section 6b) |
 | 3–4 | LLM labelling (domain and application type first, then dark patterns and "AI look"); agreement analysis; detector precision and recall |
 | 4 | Domain map (RQ0) and between-platform analysis (RQ1, RQ2, RQ4). First results draft |
 | 5+ | RQ3 and RQ5 (attribution, effort), paper writing, tiered data release |
@@ -276,13 +295,16 @@ tail -f ~/vibe-dataset-work/console/main1.log    # raw log, one line per app
 - RQ2 compares platforms with each other, with significance tests and effect sizes.
 - No human-built baseline in this run; the 196 controls are a descriptive reference only.
 - Aesthetics, taste and visual complexity are in scope, as descriptive defaults rather than quality rankings.
-- Human validation coding stays (2026-12-13): about 300 apps, two coders, for the LLM labels and the rule-based detectors.
+- Human validation coding stays (2026-12-13), with a budget of about two coder-days (2026-12-14, section 6).
+- Lighthouse performance is recalibrated and run on a subsample; the full pass is stopped (D-040).
+- Regional performance and access go in (section 6b).
+- Core analysis v1 of the deterministic metrics runs as soon as collection finishes (D-040).
 - Top-up `main-1b` for Google AI Studio, Base44 and Bolt (D-039).
 
 **Open:**
 1. **Pre-registered contrasts.** Which platform pairs matter most to you? So far: Google AI Studio vs Lovable, Lovable vs Bolt, hosted builders vs IDE agents.
-2. **Coders.** The intern plus a second trained coder (about 100 hours in total)?
+2. **Coders.** The intern for the main passes (about 11 hours), plus someone for the 2-hour reliability overlap?
 3. **LLM budget and model** for labelling about 10,000 apps (a few hundred dollars; to be confirmed).
 4. **Venue and timeline** (CHI, FAccT, CSCW).
 5. **IRB amendment** for the human coding, before it starts.
-6. **Lighthouse performance.** The full serial pass takes about 60 hours, and its scores still look too good. Run it on everything, or validate it first and then run it on a stratified subsample of about 2,000?
+6. **Geo pass go-ahead.** Running it switches the Mac mini's internet traffic through Mullvad exit nodes for about 6–8 hours.

@@ -21,6 +21,9 @@ dependencies = [
   "numpy>=2.0",        # effort/templates.py, features.py (also a pandas dep)
 ]
 
+[project.optional-dependencies]
+analysis = ["scipy>=1.14", "statsmodels>=0.14", "matplotlib>=3.9"]
+
 [project.scripts]
 vibecap = "vibecap.cli:app"
 

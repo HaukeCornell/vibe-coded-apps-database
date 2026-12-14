@@ -1,1 +1,1 @@
-{"name":"vibecap-node-tools","private":true,"dependencies":{"axe-core":"4.14.1","lighthouse":"13.7.0","replaywebpage":"2.5.6"}}
+{"name":"vibecap-node-tools","private":true,"dependencies":{"@tgwf/co2":"0.16.9","axe-core":"4.14.1","lighthouse":"13.7.0","replaywebpage":"2.5.6"}}
