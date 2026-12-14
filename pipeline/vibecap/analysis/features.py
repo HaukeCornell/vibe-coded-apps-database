@@ -7,7 +7,11 @@ columns add up desktop, mobile and JS-off visits.)
 
 Instruments (pinned, recorded in the output):
 - DuckDuckGo Tracker Radar blocklist (extension-tds v6). Its sha256 is stored per row. A request counts as
-  tracking only if its domain has a tracking category (TRACKING_CATS); Google Fonts and CDNs do not.
+  tracking only if (a) its domain has a tracking category (TRACKING_CATS) and (b) the list's own
+  semantics block it: an entry with default "block" counts unless an "ignore" rule matches the URL;
+  an entry with default "ignore" (e.g. google.com, cloudflare.com, youtube.com) counts only if a
+  blocking rule matches the URL (e.g. google.com/pagead/). Click-to-load rules (block-ctl-*) do not
+  count. Google Fonts and CDNs (cdnjs.cloudflare.com) therefore do not count.
 - Security headers on the main document (MDN Observatory header set, presence only).
 - html lang: the attribute on the rendered desktop DOM.
 - JS-off render: visible text with JavaScript disabled vs enabled.
@@ -27,7 +31,7 @@ import zstandard
 
 from .. import config
 
-FEATURE_VERSION = "core-2"
+FEATURE_VERSION = "core-3"
 TDS_PATH = Path(os.environ.get("VIBECAP_TDS", config.WORK_ROOT / "reference" / "ddg_tds.json"))
 
 # Exploratory: well-documented service families blocked in mainland China. A page that loads
@@ -66,6 +70,26 @@ def _suffixes(host: str):
     parts = host.split(".")
     for i in range(len(parts) - 1):
         yield ".".join(parts[i:])
+
+
+_rule_re: dict[str, re.Pattern] = {}
+
+
+def _blocked(url: str, entry: dict) -> bool:
+    """DuckDuckGo blocklist semantics for one request to a listed tracker domain."""
+    for r in entry.get("rules") or []:
+        pat = r.get("rule")
+        if not pat:
+            continue
+        rx = _rule_re.get(pat)
+        if rx is None:
+            try:
+                rx = _rule_re[pat] = re.compile(pat)
+            except re.error:
+                continue
+        if rx.search(url):
+            return (r.get("action") or "block") == "block"
+    return entry.get("default") == "block"
 
 
 def _match(host: str, table: dict) -> str | None:
@@ -144,6 +168,8 @@ def capture_features(capture_dir: str) -> dict:
                 continue
             t = _match(host, tds["trackers"])
             if t and not (set(tds["trackers"][t].get("categories") or []) & TRACKING_CATS):
+                t = None
+            if t and not _blocked(r.get("url") or "", tds["trackers"][t]):
                 t = None
             if t:
                 ent = tds["trackers"][t].get("owner", {}).get("name") or t

@@ -1,10 +1,11 @@
 flowchart TD
-  frame["Unique apps (deduplicated)<br/>n = 249473"]
+  frame["Unique apps (deduplicated)<br/>n = 252390"]
   src_gallery_hf_deepsite["gallery:hf_deepsite sightings<br/>n = 181647"]
   src_gallery_meku_community["gallery:meku_community sightings<br/>n = 20197"]
   src_gallery_devpost_bolt_wlh["gallery:devpost_bolt_wlh sightings<br/>n = 9564"]
   src_gallery_hf_anycoder["gallery:hf_anycoder sightings<br/>n = 8874"]
   src_sitemap_manus_space["sitemap:manus_space sightings<br/>n = 4314"]
+  src_github_readme_markers["github:readme_markers sightings<br/>n = 4300"]
   src_gallery_devpost_ai_ide["gallery:devpost_ai_ide sightings<br/>n = 2238"]
   src_gallery_v0_templates["gallery:v0_templates sightings<br/>n = 2233"]
   src_legacy_repo_2025["legacy:repo_2025 sightings<br/>n = 2231"]
@@ -13,7 +14,6 @@ flowchart TD
   src_gallery_vibeapps_dev["gallery:vibeapps_dev sightings<br/>n = 2000"]
   src_sitemap_websim_projects["sitemap:websim_projects sightings<br/>n = 2000"]
   src_gallery_devpost_vibe_coding["gallery:devpost_vibe_coding sightings<br/>n = 1335"]
-  src_github_readme_markers["github:readme_markers sightings<br/>n = 1300"]
   src_gallery_base44_templates["gallery:base44_templates sightings<br/>n = 1243"]
   src_sitemap_v0_chats["sitemap:v0_chats sightings<br/>n = 1000"]
   src_gallery_devpost_v0["gallery:devpost_v0 sightings<br/>n = 857"]
@@ -37,7 +37,7 @@ flowchart TD
   src_gallery_devpost_figma_make["gallery:devpost_figma_make sightings<br/>n = 40"]
   src_gallery_madewithbolt["gallery:madewithbolt sightings<br/>n = 29"]
   src_gallery_rocket_showcases["gallery:rocket_showcases sightings<br/>n = 29"]
-  eligible["Eligible<br/>n = 237854"]
+  eligible["Eligible<br/>n = 240771"]
   excluded["Excluded (frame)<br/>n = 11619"]
   ide_agents_1_sampled["Sampled: ide-agents-1<br/>n = 300"]
   ide_agents_1_blocked["ide-agents-1: blocked<br/>n = 9"]
@@ -47,6 +47,24 @@ flowchart TD
   ide_agents_1_ok["ide-agents-1: ok<br/>n = 203"]
   ide_agents_1_partial["ide-agents-1: partial<br/>n = 4"]
   ide_agents_1_analysed["ide-agents-1: analysed<br/>n = 207"]
+  main_1_sampled["Sampled: main-1<br/>n = 13316"]
+  main_1_blocked["main-1: blocked<br/>n = 209"]
+  main_1_dead["main-1: dead<br/>n = 1006"]
+  main_1_error["main-1: error<br/>n = 39"]
+  main_1_login_wall["main-1: login_wall<br/>n = 915"]
+  main_1_not_frontend["main-1: not_frontend<br/>n = 3"]
+  main_1_ok["main-1: ok<br/>n = 11082"]
+  main_1_partial["main-1: partial<br/>n = 62"]
+  main_1_analysed["main-1: analysed<br/>n = 11144"]
+  main_1b_sampled["Sampled: main-1b<br/>n = 4022"]
+  main_1b_blocked["main-1b: blocked<br/>n = 78"]
+  main_1b_dead["main-1b: dead<br/>n = 562"]
+  main_1b_error["main-1b: error<br/>n = 14"]
+  main_1b_login_wall["main-1b: login_wall<br/>n = 989"]
+  main_1b_not_frontend["main-1b: not_frontend<br/>n = 1"]
+  main_1b_ok["main-1b: ok<br/>n = 2368"]
+  main_1b_partial["main-1b: partial<br/>n = 10"]
+  main_1b_analysed["main-1b: analysed<br/>n = 2378"]
   pilot_500_sampled["Sampled: pilot-500<br/>n = 610"]
   pilot_500_blocked["pilot-500: blocked<br/>n = 24"]
   pilot_500_dead["pilot-500: dead<br/>n = 92"]
@@ -67,6 +85,7 @@ flowchart TD
   src_gallery_devpost_bolt_wlh -->|9526| frame
   src_gallery_hf_anycoder -->|8874| frame
   src_sitemap_manus_space -->|4314| frame
+  src_github_readme_markers -->|4213| frame
   src_gallery_devpost_ai_ide -->|2219| frame
   src_gallery_v0_templates -->|2233| frame
   src_legacy_repo_2025 -->|2231| frame
@@ -75,7 +94,6 @@ flowchart TD
   src_gallery_vibeapps_dev -->|1934| frame
   src_sitemap_websim_projects -->|2000| frame
   src_gallery_devpost_vibe_coding -->|1301| frame
-  src_github_readme_markers -->|1296| frame
   src_gallery_base44_templates -->|1243| frame
   src_sitemap_v0_chats -->|1000| frame
   src_gallery_devpost_v0 -->|854| frame
@@ -99,7 +117,7 @@ flowchart TD
   src_gallery_devpost_figma_make -->|40| frame
   src_gallery_madewithbolt -->|29| frame
   src_gallery_rocket_showcases -->|29| frame
-  frame -->|237854| eligible
+  frame -->|240771| eligible
   frame -->|11619| excluded
   eligible -->|300| ide_agents_1_sampled
   ide_agents_1_sampled -->|9| ide_agents_1_blocked
@@ -110,6 +128,26 @@ flowchart TD
   ide_agents_1_sampled -->|4| ide_agents_1_partial
   ide_agents_1_ok --> ide_agents_1_analysed
   ide_agents_1_partial --> ide_agents_1_analysed
+  eligible -->|13316| main_1_sampled
+  main_1_sampled -->|209| main_1_blocked
+  main_1_sampled -->|1006| main_1_dead
+  main_1_sampled -->|39| main_1_error
+  main_1_sampled -->|915| main_1_login_wall
+  main_1_sampled -->|3| main_1_not_frontend
+  main_1_sampled -->|11082| main_1_ok
+  main_1_sampled -->|62| main_1_partial
+  main_1_ok --> main_1_analysed
+  main_1_partial --> main_1_analysed
+  eligible -->|4022| main_1b_sampled
+  main_1b_sampled -->|78| main_1b_blocked
+  main_1b_sampled -->|562| main_1b_dead
+  main_1b_sampled -->|14| main_1b_error
+  main_1b_sampled -->|989| main_1b_login_wall
+  main_1b_sampled -->|1| main_1b_not_frontend
+  main_1b_sampled -->|2368| main_1b_ok
+  main_1b_sampled -->|10| main_1b_partial
+  main_1b_ok --> main_1b_analysed
+  main_1b_partial --> main_1b_analysed
   eligible -->|610| pilot_500_sampled
   pilot_500_sampled -->|24| pilot_500_blocked
   pilot_500_sampled -->|92| pilot_500_dead

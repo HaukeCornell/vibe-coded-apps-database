@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T15:21:07+00:00",
+  "generated_at": "2026-12-14T14:05:00+00:00",
   "config_hash_current": "add4d039290f",
-  "git_commit": "2cf20e3",
+  "git_commit": "a4cde37",
   "git_dirty": false,
   "capture_config": {
     "protocol_version": "pilot-0.1",
@@ -107,6 +107,27 @@
       "run_statuses": "ok",
       "platforms": {
         "manus": 4314
+      }
+    },
+    {
+      "source": "github:readme_markers",
+      "channel": "github",
+      "sightings": 4300,
+      "unique_apps": 4213,
+      "excluded_sightings": 0,
+      "eligible_apps": 4213,
+      "first_found": "2026-12-09T10:18:10+00:00",
+      "last_found": "2026-12-11T15:14:45+00:00",
+      "n_runs": 4,
+      "run_statuses": "ok",
+      "platforms": {
+        "ai_studio": 2989,
+        "lovable": 869,
+        "v0": 71,
+        "rocket": 71,
+        "figma_make": 71,
+        "dyad": 71,
+        "base44": 71
       }
     },
     {
@@ -263,27 +284,6 @@
         "rocket": 2,
         "google_ai_studio": 2,
         "emergent": 2
-      }
-    },
-    {
-      "source": "github:readme_markers",
-      "channel": "github",
-      "sightings": 1300,
-      "unique_apps": 1296,
-      "excluded_sightings": 0,
-      "eligible_apps": 1296,
-      "first_found": "2026-12-09T10:18:10+00:00",
-      "last_found": "2026-12-10T07:53:14+00:00",
-      "n_runs": 3,
-      "run_statuses": "ok",
-      "platforms": {
-        "lovable": 869,
-        "ai_studio": 72,
-        "v0": 71,
-        "rocket": 71,
-        "figma_make": 71,
-        "dyad": 71,
-        "base44": 71
       }
     },
     {
@@ -863,9 +863,9 @@
     {
       "source": "github:readme_markers",
       "status": "ok",
-      "n": 3,
+      "n": 4,
       "first": "2026-12-09T10:17:19+00:00",
-      "last": "2026-12-10T07:53:14+00:00"
+      "last": "2026-12-11T15:14:45+00:00"
     },
     {
       "source": "legacy:repo_2025",
@@ -918,10 +918,10 @@
     }
   ],
   "frame": {
-    "unique_apps": 249473,
-    "eligible": 237854,
+    "unique_apps": 252390,
+    "eligible": 240771,
     "controls": 196,
-    "eligible_vibe": 237658,
+    "eligible_vibe": 240575,
     "multi_source": 1140,
     "n_platforms": 26,
     "by_platform": {
@@ -931,6 +931,7 @@
       "bolt": 6072,
       "unknown": 5654,
       "manus": 4951,
+      "ai_studio": 2989,
       "lovable": 2275,
       "base44": 2145,
       "websim": 2083,
@@ -943,7 +944,6 @@
       "replit": 138,
       "figma_make": 134,
       "plotly_studio": 126,
-      "ai_studio": 72,
       "dyad": 71,
       "floot": 68,
       "anything": 38,
@@ -954,12 +954,12 @@
       "emergent": 2
     },
     "by_evidence": {
-      "source": 204809,
+      "source": 207726,
       "host_suffix": 33644,
       "none": 11020
     }
   },
-  "sightings_total": 250879,
+  "sightings_total": 253879,
   "exclusions": {
     "sighting": {
       "no_web_app_link": 5332,
@@ -988,58 +988,60 @@
       "parse_failed": 38
     },
     "run": {
-      "sample:-:no_family_matched": 270689,
-      "sample:-:frame:no_web_app_link": 12784,
-      "sample:-:frame:listing_dead": 5202,
-      "sample:-:frame:no_deploy_url": 4731,
+      "sample:-:no_family_matched": 493990,
+      "sample:-:frame:no_web_app_link": 23428,
+      "discover:github:readme_markers:no_deploy_url": 11746,
+      "sample:-:frame:listing_dead": 8670,
+      "sample:-:frame:no_deploy_url": 7885,
+      "sample:-:frame:bolt_not_approved_in_gallery": 4125,
       "discover:gallery:devpost_bolt_wlh:no_web_app_link": 3196,
-      "discover:github:readme_markers:no_deploy_url": 3129,
       "discover:legacy:repo_2025:url_kind:platform_project_page": 2992,
-      "sample:-:frame:bolt_not_approved_in_gallery": 2475,
+      "sample:-:frame:stock_framework_ui": 2612,
+      "sample:-:effort_ground_truth:no_ground_truth": 2276,
+      "sample:-:frame:deploy_url_behind_disallowed_redirect": 2205,
+      "sample:-:frame:suspected_adult_content": 2056,
       "discover:gallery:v0_templates:listing_dead": 1734,
       "discover:legacy:repo_2025:url_kind:github_repo": 1597,
-      "sample:-:frame:deploy_url_behind_disallowed_redirect": 1323,
-      "sample:-:frame:stock_framework_ui": 1306,
+      "sample:-:frame:duplicate_of_listed_space": 1476,
       "discover:gallery:devpost_ai_ide:no_web_app_link": 1084,
-      "sample:-:frame:suspected_adult_content": 1028,
       "discover:legacy:repo_2025:url_kind:github_pr": 1000,
       "discover:sitemap:v0_chats:no_deploy_url": 991,
       "discover:control:github_prechatgpt:no_homepage_on_allowed_host": 852,
       "discover:legacy:repo_2025:bolt_not_approved_in_gallery": 825,
-      "sample:-:frame:duplicate_of_listed_space": 738,
       "discover:gallery:hf_anycoder:stock_framework_ui": 650,
+      "lighthouse:-:lighthouse_failed": 608,
       "sample:-:lovable_ground_truth:no_ground_truth": 590,
       "discover:gallery:devpost_vibe_coding:no_web_app_link": 509,
       "discover:gallery:hf_deepsite:suspected_adult_content": 455,
       "discover:gallery:macaly_community:deploy_url_behind_disallowed_redirect": 441,
-      "sample:-:effort_ground_truth:no_ground_truth": 436,
+      "sample:-:frame:not_for_all_audiences": 408,
       "discover:gallery:v0_templates:no_deploy_url": 311,
       "discover:gallery:figma_make_community:no_deploy_url": 274,
       "discover:control:github_prechatgpt:template_or_library_like": 269,
       "discover:gallery:hf_deepsite:duplicate_of_listed_space": 224,
-      "sample:-:frame:not_for_all_audiences": 204,
+      "sample:-:frame:no_app_url_on_listing": 219,
       "discover:gallery:devpost_v0:no_web_app_link": 174,
+      "sample:-:frame:parse_failed": 152,
       "discover:gallery:hf_anycoder:duplicate_of_listed_space": 145,
-      "sample:-:frame:no_app_url_on_listing": 131,
+      "discover:github:readme_markers:duplicate_repo_in_run": 122,
       "discover:gallery:hf_deepsite:not_for_all_audiences": 102,
       "discover:gallery:vibeapps_dev:no_web_app_link": 96,
       "discover:gallery:devpost_builder_more:no_web_app_link": 95,
       "discover:gallery:devpost_base44:no_web_app_link": 88,
-      "discover:github:readme_markers:duplicate_repo_in_run": 78,
-      "lighthouse:-:lighthouse_failed": 76,
-      "sample:-:frame:parse_failed": 76,
       "discover:gallery:hf_anycoder:suspected_adult_content": 59,
+      "discover:github:readme_markers:template_repo": 54,
       "discover:gallery:devpost_lovable:no_web_app_link": 50,
       "discover:control:github_prechatgpt:fork_or_template": 39,
       "discover:gallery:spawn_games:parse_failed": 38,
       "discover:gallery:madewithlovable:no_app_url_on_listing": 35,
       "discover:legacy:repo_2025:url_kind:platform_other_page": 27,
-      "discover:github:readme_markers:template_repo": 22,
       "discover:control:github_prechatgpt:repo_too_large": 20,
       "discover:gallery:devpost_figma_make:no_web_app_link": 19,
+      "discover:github:readme_markers:homepage_not_deploy": 18,
       "discover:gallery:devpost_replit:no_web_app_link": 18,
       "discover:template:readdy_ai_builder:no_deploy_url": 15,
       "discover:legacy:repo_2025:duplicate_in_csv": 11,
+      "discover:github:readme_markers:homepage_bad_url": 10,
       "discover:legacy:repo_2025:url_kind:social_or_junk": 7,
       "discover:legacy:repo_2025:url_kind:github_other": 4,
       "discover:control:github_prechatgpt:duplicate_repo_in_run": 4,
@@ -1048,11 +1050,9 @@
       "discover:gallery:hf_deepsite:stock_framework_ui": 3,
       "discover:legacy:repo_2025:url_kind:ephemeral_preview": 2,
       "discover:control:github_prechatgpt:pushed_after_cutoff": 2,
-      "discover:github:readme_markers:homepage_not_deploy": 2,
       "discover:gallery:readdy_templates:no_deploy_url": 2,
       "discover:gallery:madewithbolt:no_app_url_on_listing": 2,
       "discover:gallery:floot_showcase:no_app_url_on_listing": 2,
-      "discover:github:readme_markers:homepage_bad_url": 2,
       "discover:gallery:vibcod_dev:no_app_url_on_listing": 1
     }
   },
@@ -1119,6 +1119,431 @@
       "drawn_at": "2026-12-10T12:11:43+00:00",
       "capture_first": "2026-12-09T15:22:03+00:00",
       "capture_last": "2026-12-10T13:36:05+00:00"
+    },
+    "main-1": {
+      "n": 13316,
+      "n_counted": 13000,
+      "strata": [
+        {
+          "stratum": "controls/control:github_prechatgpt",
+          "n_h": 196,
+          "weight": 1.0,
+          "N_h": 196
+        },
+        {
+          "stratum": "effort_ground_truth/dyad",
+          "n_h": 34,
+          "weight": 1.0,
+          "N_h": 34
+        },
+        {
+          "stratum": "effort_ground_truth/lovable",
+          "n_h": 279,
+          "weight": 1.0,
+          "N_h": 279
+        },
+        {
+          "stratum": "effort_ground_truth/v0",
+          "n_h": 26,
+          "weight": 1.0,
+          "N_h": 26
+        },
+        {
+          "stratum": "platforms/anycoder",
+          "n_h": 1036,
+          "weight": 7.741312741312742,
+          "N_h": 8020
+        },
+        {
+          "stratum": "platforms/anything",
+          "n_h": 38,
+          "weight": 1.0,
+          "N_h": 38
+        },
+        {
+          "stratum": "platforms/base44",
+          "n_h": 1036,
+          "weight": 1.9835907335907337,
+          "N_h": 2055
+        },
+        {
+          "stratum": "platforms/berrry",
+          "n_h": 21,
+          "weight": 1.0,
+          "N_h": 21
+        },
+        {
+          "stratum": "platforms/bolt",
+          "n_h": 1036,
+          "weight": 5.818532818532819,
+          "N_h": 6028
+        },
+        {
+          "stratum": "platforms/chef",
+          "n_h": 10,
+          "weight": 1.0,
+          "N_h": 10
+        },
+        {
+          "stratum": "platforms/deepsite",
+          "n_h": 1036,
+          "weight": 174.57818532818533,
+          "N_h": 180863
+        },
+        {
+          "stratum": "platforms/figma_make",
+          "n_h": 58,
+          "weight": 1.0,
+          "N_h": 58
+        },
+        {
+          "stratum": "platforms/floot",
+          "n_h": 68,
+          "weight": 1.0,
+          "N_h": 68
+        },
+        {
+          "stratum": "platforms/lovable",
+          "n_h": 1036,
+          "weight": 1.005791505791506,
+          "N_h": 1042
+        },
+        {
+          "stratum": "platforms/macaly",
+          "n_h": 188,
+          "weight": 1.0,
+          "N_h": 188
+        },
+        {
+          "stratum": "platforms/manus",
+          "n_h": 1036,
+          "weight": 4.765444015444015,
+          "N_h": 4937
+        },
+        {
+          "stratum": "platforms/meku",
+          "n_h": 1035,
+          "weight": 19.52463768115942,
+          "N_h": 20208
+        },
+        {
+          "stratum": "platforms/plotly_studio",
+          "n_h": 125,
+          "weight": 1.0,
+          "N_h": 125
+        },
+        {
+          "stratum": "platforms/replit",
+          "n_h": 83,
+          "weight": 1.0,
+          "N_h": 83
+        },
+        {
+          "stratum": "platforms/rocket",
+          "n_h": 29,
+          "weight": 1.0,
+          "N_h": 29
+        },
+        {
+          "stratum": "platforms/rosebud",
+          "n_h": 830,
+          "weight": 1.0,
+          "N_h": 830
+        },
+        {
+          "stratum": "platforms/spawn",
+          "n_h": 1035,
+          "weight": 1.8956521739130434,
+          "N_h": 1962
+        },
+        {
+          "stratum": "platforms/unknown",
+          "n_h": 1035,
+          "weight": 1.8975845410628018,
+          "N_h": 1964
+        },
+        {
+          "stratum": "platforms/v0",
+          "n_h": 853,
+          "weight": 1.0,
+          "N_h": 853
+        },
+        {
+          "stratum": "platforms/vibeflow",
+          "n_h": 2,
+          "weight": 1.0,
+          "N_h": 2
+        },
+        {
+          "stratum": "platforms/websim",
+          "n_h": 1035,
+          "weight": 1.932367149758454,
+          "N_h": 2000
+        },
+        {
+          "stratum": "templates/lovable",
+          "n_h": 40,
+          "weight": 5.675,
+          "N_h": 227
+        },
+        {
+          "stratum": "templates/readdy",
+          "n_h": 40,
+          "weight": 14.1,
+          "N_h": 564
+        },
+        {
+          "stratum": "templates/rocket",
+          "n_h": 40,
+          "weight": 7.5,
+          "N_h": 300
+        }
+      ],
+      "capture_outcome": {
+        "ok": 11082,
+        "login_wall": 915,
+        "dead": 1006,
+        "error": 39,
+        "blocked": 209,
+        "partial": 62,
+        "not_frontend": 3
+      },
+      "capture_outcome_by_stratum": {
+        "platforms/lovable": {
+          "ok": 796,
+          "login_wall": 57,
+          "dead": 142,
+          "blocked": 27,
+          "error": 11,
+          "partial": 3
+        },
+        "platforms/meku": {
+          "ok": 992,
+          "login_wall": 37,
+          "blocked": 1,
+          "dead": 5
+        },
+        "platforms/manus": {
+          "ok": 995,
+          "blocked": 18,
+          "login_wall": 18,
+          "error": 2,
+          "dead": 1,
+          "partial": 2
+        },
+        "platforms/figma_make": {
+          "ok": 55,
+          "blocked": 2,
+          "login_wall": 1
+        },
+        "effort_ground_truth/v0": {
+          "ok": 22,
+          "dead": 2,
+          "login_wall": 2
+        },
+        "platforms/rosebud": {
+          "ok": 809,
+          "error": 5,
+          "partial": 16
+        },
+        "platforms/unknown": {
+          "ok": 839,
+          "blocked": 46,
+          "dead": 119,
+          "login_wall": 21,
+          "partial": 4,
+          "error": 5,
+          "not_frontend": 1
+        },
+        "platforms/bolt": {
+          "ok": 692,
+          "dead": 251,
+          "error": 7,
+          "blocked": 21,
+          "login_wall": 61,
+          "partial": 4
+        },
+        "platforms/base44": {
+          "login_wall": 547,
+          "ok": 442,
+          "dead": 19,
+          "blocked": 27,
+          "error": 1
+        },
+        "platforms/v0": {
+          "ok": 643,
+          "dead": 128,
+          "login_wall": 73,
+          "blocked": 7,
+          "partial": 2
+        },
+        "platforms/anycoder": {
+          "ok": 925,
+          "dead": 80,
+          "blocked": 16,
+          "login_wall": 15
+        },
+        "platforms/websim": {
+          "ok": 1034,
+          "partial": 1
+        },
+        "controls/control:github_prechatgpt": {
+          "ok": 142,
+          "login_wall": 8,
+          "dead": 43,
+          "error": 1,
+          "not_frontend": 2
+        },
+        "platforms/spawn": {
+          "ok": 1035
+        },
+        "platforms/deepsite": {
+          "ok": 1007,
+          "login_wall": 25,
+          "error": 1,
+          "partial": 3
+        },
+        "platforms/anything": {
+          "ok": 36,
+          "dead": 2
+        },
+        "effort_ground_truth/lovable": {
+          "ok": 191,
+          "dead": 55,
+          "login_wall": 33
+        },
+        "templates/rocket": {
+          "ok": 29,
+          "blocked": 10,
+          "dead": 1
+        },
+        "platforms/replit": {
+          "ok": 41,
+          "dead": 37,
+          "login_wall": 2,
+          "error": 2,
+          "blocked": 1
+        },
+        "platforms/plotly_studio": {
+          "dead": 67,
+          "partial": 27,
+          "ok": 30,
+          "login_wall": 1
+        },
+        "platforms/floot": {
+          "ok": 57,
+          "error": 4,
+          "dead": 4,
+          "login_wall": 3
+        },
+        "platforms/rocket": {
+          "dead": 29
+        },
+        "templates/lovable": {
+          "ok": 37,
+          "login_wall": 3
+        },
+        "effort_ground_truth/dyad": {
+          "ok": 24,
+          "login_wall": 4,
+          "dead": 6
+        },
+        "platforms/berrry": {
+          "ok": 19,
+          "login_wall": 2
+        },
+        "platforms/macaly": {
+          "ok": 176,
+          "dead": 10,
+          "blocked": 2
+        },
+        "templates/readdy": {
+          "blocked": 31,
+          "ok": 9
+        },
+        "platforms/chef": {
+          "ok": 5,
+          "login_wall": 2,
+          "dead": 3
+        },
+        "platforms/vibeflow": {
+          "dead": 2
+        }
+      },
+      "analysed": 11144,
+      "seed": 20261209,
+      "design_sha256": "96a63c27f83dd8ca630d4bd004616e278d7a3c68c044ee1cf9af9b97cd88e7e8",
+      "sample_run_id": "01M9HDYV384BMK6SRZC7A8W12K",
+      "drawn_at": "2026-12-11T02:12:19+00:00",
+      "capture_first": "2026-12-09T14:08:08+00:00",
+      "capture_last": "2026-12-14T10:47:19+00:00"
+    },
+    "main-1b": {
+      "n": 4022,
+      "n_counted": 4022,
+      "strata": [
+        {
+          "stratum": "ai_studio/all",
+          "n_h": 1036,
+          "weight": 2.885135135135135,
+          "N_h": 2989
+        },
+        {
+          "stratum": "base44_topup/base44",
+          "n_h": 1736,
+          "weight": 1.1837557603686637,
+          "N_h": 2055
+        },
+        {
+          "stratum": "bolt_topup/bolt",
+          "n_h": 1250,
+          "weight": 4.8224,
+          "N_h": 6028
+        }
+      ],
+      "capture_outcome": {
+        "dead": 562,
+        "ok": 2368,
+        "login_wall": 989,
+        "blocked": 78,
+        "error": 14,
+        "partial": 10,
+        "not_frontend": 1
+      },
+      "capture_outcome_by_stratum": {
+        "ai_studio/all": {
+          "dead": 126,
+          "ok": 847,
+          "blocked": 7,
+          "login_wall": 49,
+          "error": 2,
+          "partial": 4,
+          "not_frontend": 1
+        },
+        "bolt_topup/bolt": {
+          "ok": 838,
+          "dead": 297,
+          "login_wall": 74,
+          "error": 11,
+          "blocked": 26,
+          "partial": 4
+        },
+        "base44_topup/base44": {
+          "login_wall": 866,
+          "ok": 683,
+          "dead": 139,
+          "blocked": 45,
+          "error": 1,
+          "partial": 2
+        }
+      },
+      "analysed": 2378,
+      "seed": 20261209,
+      "design_sha256": "f6c407f861209cb08555c7b035662c77c8a437ed102f2116f614d4d422559363",
+      "sample_run_id": "01M9SA6Z06QDG6WH7JBKPYY6SH",
+      "drawn_at": "2026-12-14T03:40:46+00:00",
+      "capture_first": "2026-12-09T14:08:08+00:00",
+      "capture_last": "2026-12-14T10:54:11+00:00"
     },
     "pilot-500": {
       "n": 610,
@@ -1352,7 +1777,7 @@
       "sample_run_id": "01M9DJ43EW69Y5N6C99S3ARWED",
       "drawn_at": "2026-12-09T14:08:08+00:00",
       "capture_first": "2026-12-09T14:08:08+00:00",
-      "capture_last": "2026-12-09T15:44:05+00:00"
+      "capture_last": "2026-12-12T19:04:39+00:00"
     },
     "supp-1": {
       "n": 350,
@@ -1483,203 +1908,208 @@
       "sample_run_id": "01M9FF3SCSSYYZDWS685VQ8D70",
       "drawn_at": "2026-12-10T07:54:00+00:00",
       "capture_first": "2026-12-10T07:54:03+00:00",
-      "capture_last": "2026-12-10T09:18:46+00:00"
+      "capture_last": "2026-12-12T18:50:31+00:00"
     }
   },
   "captures": {
     "by_status": {
-      "ok": 941,
-      "dead": 196,
-      "login_wall": 62,
-      "blocked": 42,
-      "error": 17,
-      "partial": 9
+      "ok": 12680,
+      "dead": 1377,
+      "login_wall": 1309,
+      "blocked": 252,
+      "error": 130,
+      "partial": 72,
+      "not_frontend": 4
     },
-    "apps_captured": 1258,
+    "apps_captured": 15743,
     "first": "2026-12-09T14:08:08+00:00",
-    "last": "2026-12-10T13:36:05+00:00",
+    "last": "2026-12-14T10:54:11+00:00",
     "protocol_versions": {
-      "pilot-0.1": 1267
+      "pilot-0.1": 15824
     },
     "config_hashes": {
-      "add4d039290f": 1267
+      "add4d039290f": 15824
     },
     "status_detail_top": [
       [
+        "login_wall",
+        "redirect_to_login_path",
+        1016
+      ],
+      [
         "dead",
         "net:err_name_not_resolved",
-        46
+        460
       ],
       [
         "dead",
         "vercel_deployment_not_found",
-        43
-      ],
-      [
-        "login_wall",
-        "redirect_to_login_path",
-        38
-      ],
-      [
-        "dead",
-        "netlify_site_not_found",
-        37
-      ],
-      [
-        "blocked",
-        "robots_txt_disallow",
-        27
-      ],
-      [
-        "dead",
-        "http_404",
-        25
+        346
       ],
       [
         "login_wall",
         "login_form_only",
-        17
+        214
+      ],
+      [
+        "blocked",
+        "robots_txt_disallow",
+        135
       ],
       [
         "dead",
-        "replit_not_live",
-        14
+        "netlify_site_not_found",
+        116
       ],
       [
-        "blocked",
-        "cloudflare_challenge",
-        8
-      ],
-      [
-        "error",
-        "net:err_ssl_version_or_cipher_mismatch",
-        6
-      ],
-      [
-        "error",
-        "timeout",
-        6
-      ],
-      [
-        "login_wall",
-        "redirect_to_auth_host",
-        6
-      ],
-      [
-        "blocked",
-        "vercel_security_checkpoint",
-        5
+        "dead",
+        "http_404",
+        111
       ],
       [
         "dead",
         "http_503_retryable",
-        5
+        84
+      ],
+      [
+        "blocked",
+        "cloudflare_challenge",
+        75
+      ],
+      [
+        "login_wall",
+        "redirect_to_auth_host",
+        69
+      ],
+      [
+        "error",
+        "hard_timeout",
+        47
       ],
       [
         "dead",
-        "github_pages_not_found",
-        4
+        "lovable_project_not_found",
+        39
+      ],
+      [
+        "error",
+        "timeout",
+        38
       ],
       [
         "dead",
-        "net:err_connection_refused",
-        3
+        "replit_not_live",
+        29
       ],
       [
         "dead",
-        "railway_not_found",
-        3
+        "base44_app_not_found",
+        26
       ],
       [
         "dead",
-        "http_502_retryable",
-        2
+        "vercel_not_found",
+        26
+      ],
+      [
+        "error",
+        "net:err_ssl_version_or_cipher_mismatch",
+        24
       ],
       [
         "dead",
         "http_522_retryable",
-        2
+        21
+      ],
+      [
+        "blocked",
+        "http_403",
+        16
+      ],
+      [
+        "blocked",
+        "vercel_security_checkpoint",
+        16
+      ],
+      [
+        "dead",
+        "github_pages_not_found",
+        16
       ],
       [
         "dead",
         "net:err_cert_common_name_invalid",
-        2
+        14
+      ],
+      [
+        "dead",
+        "http_500_retryable",
+        13
       ],
       [
         "dead",
         "vercel_deployment_paused",
-        2
-      ],
-      [
-        "error",
-        "exception:TargetClosedError",
-        2
-      ],
-      [
-        "error",
-        "net:err_ssl_unrecognized_name_alert",
-        2
-      ],
-      [
-        "partial",
-        "failed_steps:wacz_entry_status_400",
-        2
+        13
       ],
       [
         "blocked",
         "access_denied",
-        1
+        10
       ]
     ]
   },
   "tool_versions": {
-    "browsertrix={'image': 'webrecorder/browsertrix-crawler:1.15.5@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'repo_digests': ['webrecorder/browsertrix-crawler@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843'], 'image_id': 'sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'crawler_version': '1.15.5'}": 1266,
-    "playwright=1.58.0": 1266,
-    "axe_core=4.14.1": 1266,
-    "lighthouse_pinned=13.7.0": 1266,
-    "python=3.12.16": 1266,
-    "httpx=0.29.0": 1266,
-    "tldextract=5.4.0": 1266,
-    "pillow=13.0.0": 1266,
-    "chromium=145.0.7632.6": 1239,
-    "vibecap_git_dirty=True": 816,
+    "browsertrix={'image': 'webrecorder/browsertrix-crawler:1.15.5@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'repo_digests': ['webrecorder/browsertrix-crawler@sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843'], 'image_id': 'sha256:5cc6c163ed973513fe7a6d7890ef58e961638ddd0b73696126c6b840bcd0f843', 'crawler_version': '1.15.5'}": 15777,
+    "playwright=1.58.0": 15777,
+    "axe_core=4.14.1": 15777,
+    "lighthouse_pinned=13.7.0": 15777,
+    "python=3.12.16": 15777,
+    "httpx=0.29.0": 15777,
+    "tldextract=5.4.0": 15777,
+    "pillow=13.0.0": 15777,
+    "chromium=145.0.7632.6": 15642,
+    "vibecap_git_dirty=False": 14890,
+    "vibecap_git=f1feddc": 9169,
+    "vibecap_git=2f1f197": 3378,
+    "vibecap_git=5a61b4c": 1563,
+    "vibecap_git_dirty=True": 887,
     "vibecap_git=e7e435c": 614,
-    "vibecap_git_dirty=False": 450,
+    "vibecap_git=a4cde37": 389,
     "vibecap_git=6687671": 352,
-    "vibecap_git=2cf20e3": 300,
-    "chromium=None": 27
+    "vibecap_git=2cf20e3": 312,
+    "chromium=None": 135
   },
   "effort": {
-    "captures_with_features": 950
+    "captures_with_features": 12752
   },
   "runs": [
     {
       "kind": "capture",
       "status": "ok",
-      "n": 6,
+      "n": 10,
       "first": "2026-12-09T14:08:08+00:00",
-      "last": "2026-12-10T13:36:06+00:00"
+      "last": "2026-12-14T10:54:11+00:00"
     },
     {
       "kind": "discover",
       "status": "ok",
-      "n": 39,
+      "n": 40,
       "first": "2026-12-09T10:12:59+00:00",
-      "last": "2026-12-10T08:43:11+00:00"
+      "last": "2026-12-11T15:14:45+00:00"
     },
     {
       "kind": "effort",
       "status": "ok",
-      "n": 3,
+      "n": 5,
       "first": "2026-12-09T15:44:06+00:00",
-      "last": "2026-12-10T13:36:53+00:00"
+      "last": "2026-12-14T10:59:31+00:00"
     },
     {
       "kind": "export",
       "status": "ok",
-      "n": 6,
+      "n": 9,
       "first": "2026-12-09T15:46:26+00:00",
-      "last": "2026-12-10T15:21:06+00:00"
+      "last": "2026-12-14T14:05:00+00:00"
     },
     {
       "kind": "lighthouse",
@@ -1691,9 +2121,16 @@
     {
       "kind": "lighthouse",
       "status": "ok",
-      "n": 6,
+      "n": 8,
       "first": "2026-12-09T15:51:16+00:00",
-      "last": "2026-12-10T15:20:47+00:00"
+      "last": "2026-12-14T13:45:29+00:00"
+    },
+    {
+      "kind": "lighthouse",
+      "status": "running",
+      "n": 1,
+      "first": "2026-12-13T18:52:49+00:00",
+      "last": null
     },
     {
       "kind": "probe",
@@ -1705,13 +2142,13 @@
     {
       "kind": "sample",
       "status": "ok",
-      "n": 3,
+      "n": 5,
       "first": "2026-12-09T14:08:08+00:00",
-      "last": "2026-12-10T12:11:44+00:00"
+      "last": "2026-12-14T03:40:48+00:00"
     }
   ],
   "config_hashes": {
-    "add4d039290f": 64,
+    "add4d039290f": 79,
     "68a5acc9118b": 1
   },
   "git_commits": {
@@ -1719,10 +2156,15 @@
     "bce7c1a+dirty": 11,
     "2cf20e3": 11,
     "e2ecb69+dirty": 9,
+    "f1feddc": 6,
+    "a4cde37": 4,
     "6687671": 3,
     "0348d1a": 3,
-    "6687671+dirty": 1
+    "f1feddc+dirty": 2,
+    "2cf20e3+dirty": 2,
+    "6687671+dirty": 1,
+    "2f1f197": 1
   },
   "discovery_first": "2026-12-09T10:12:59+00:00",
-  "discovery_last": "2026-12-10T08:43:11+00:00"
+  "discovery_last": "2026-12-11T15:14:45+00:00"
 }

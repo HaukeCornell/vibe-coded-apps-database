@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T15:21:07+00:00",
+  "generated_at": "2026-12-14T14:05:00+00:00",
   "nodes": [
     {
       "id": "frame",
       "label": "Unique apps (deduplicated)",
-      "n": 249473
+      "n": 252390
     },
     {
       "id": "src_gallery_hf_deepsite",
@@ -30,6 +30,11 @@
       "id": "src_sitemap_manus_space",
       "label": "sitemap:manus_space sightings",
       "n": 4314
+    },
+    {
+      "id": "src_github_readme_markers",
+      "label": "github:readme_markers sightings",
+      "n": 4300
     },
     {
       "id": "src_gallery_devpost_ai_ide",
@@ -70,11 +75,6 @@
       "id": "src_gallery_devpost_vibe_coding",
       "label": "gallery:devpost_vibe_coding sightings",
       "n": 1335
-    },
-    {
-      "id": "src_github_readme_markers",
-      "label": "github:readme_markers sightings",
-      "n": 1300
     },
     {
       "id": "src_gallery_base44_templates",
@@ -194,7 +194,7 @@
     {
       "id": "eligible",
       "label": "Eligible",
-      "n": 237854
+      "n": 240771
     },
     {
       "id": "excluded",
@@ -240,6 +240,96 @@
       "id": "ide_agents_1_analysed",
       "label": "ide-agents-1: analysed",
       "n": 207
+    },
+    {
+      "id": "main_1_sampled",
+      "label": "Sampled: main-1",
+      "n": 13316
+    },
+    {
+      "id": "main_1_blocked",
+      "label": "main-1: blocked",
+      "n": 209
+    },
+    {
+      "id": "main_1_dead",
+      "label": "main-1: dead",
+      "n": 1006
+    },
+    {
+      "id": "main_1_error",
+      "label": "main-1: error",
+      "n": 39
+    },
+    {
+      "id": "main_1_login_wall",
+      "label": "main-1: login_wall",
+      "n": 915
+    },
+    {
+      "id": "main_1_not_frontend",
+      "label": "main-1: not_frontend",
+      "n": 3
+    },
+    {
+      "id": "main_1_ok",
+      "label": "main-1: ok",
+      "n": 11082
+    },
+    {
+      "id": "main_1_partial",
+      "label": "main-1: partial",
+      "n": 62
+    },
+    {
+      "id": "main_1_analysed",
+      "label": "main-1: analysed",
+      "n": 11144
+    },
+    {
+      "id": "main_1b_sampled",
+      "label": "Sampled: main-1b",
+      "n": 4022
+    },
+    {
+      "id": "main_1b_blocked",
+      "label": "main-1b: blocked",
+      "n": 78
+    },
+    {
+      "id": "main_1b_dead",
+      "label": "main-1b: dead",
+      "n": 562
+    },
+    {
+      "id": "main_1b_error",
+      "label": "main-1b: error",
+      "n": 14
+    },
+    {
+      "id": "main_1b_login_wall",
+      "label": "main-1b: login_wall",
+      "n": 989
+    },
+    {
+      "id": "main_1b_not_frontend",
+      "label": "main-1b: not_frontend",
+      "n": 1
+    },
+    {
+      "id": "main_1b_ok",
+      "label": "main-1b: ok",
+      "n": 2368
+    },
+    {
+      "id": "main_1b_partial",
+      "label": "main-1b: partial",
+      "n": 10
+    },
+    {
+      "id": "main_1b_analysed",
+      "label": "main-1b: analysed",
+      "n": 2378
     },
     {
       "id": "pilot_500_sampled",
@@ -344,6 +434,11 @@
       "n": 4314
     },
     {
+      "from": "src_github_readme_markers",
+      "to": "frame",
+      "n": 4213
+    },
+    {
       "from": "src_gallery_devpost_ai_ide",
       "to": "frame",
       "n": 2219
@@ -382,11 +477,6 @@
       "from": "src_gallery_devpost_vibe_coding",
       "to": "frame",
       "n": 1301
-    },
-    {
-      "from": "src_github_readme_markers",
-      "to": "frame",
-      "n": 1296
     },
     {
       "from": "src_gallery_base44_templates",
@@ -506,7 +596,7 @@
     {
       "from": "frame",
       "to": "eligible",
-      "n": 237854
+      "n": 240771
     },
     {
       "from": "frame",
@@ -556,6 +646,106 @@
     {
       "from": "ide_agents_1_partial",
       "to": "ide_agents_1_analysed",
+      "n": null
+    },
+    {
+      "from": "eligible",
+      "to": "main_1_sampled",
+      "n": 13316
+    },
+    {
+      "from": "main_1_sampled",
+      "to": "main_1_blocked",
+      "n": 209
+    },
+    {
+      "from": "main_1_sampled",
+      "to": "main_1_dead",
+      "n": 1006
+    },
+    {
+      "from": "main_1_sampled",
+      "to": "main_1_error",
+      "n": 39
+    },
+    {
+      "from": "main_1_sampled",
+      "to": "main_1_login_wall",
+      "n": 915
+    },
+    {
+      "from": "main_1_sampled",
+      "to": "main_1_not_frontend",
+      "n": 3
+    },
+    {
+      "from": "main_1_sampled",
+      "to": "main_1_ok",
+      "n": 11082
+    },
+    {
+      "from": "main_1_sampled",
+      "to": "main_1_partial",
+      "n": 62
+    },
+    {
+      "from": "main_1_ok",
+      "to": "main_1_analysed",
+      "n": null
+    },
+    {
+      "from": "main_1_partial",
+      "to": "main_1_analysed",
+      "n": null
+    },
+    {
+      "from": "eligible",
+      "to": "main_1b_sampled",
+      "n": 4022
+    },
+    {
+      "from": "main_1b_sampled",
+      "to": "main_1b_blocked",
+      "n": 78
+    },
+    {
+      "from": "main_1b_sampled",
+      "to": "main_1b_dead",
+      "n": 562
+    },
+    {
+      "from": "main_1b_sampled",
+      "to": "main_1b_error",
+      "n": 14
+    },
+    {
+      "from": "main_1b_sampled",
+      "to": "main_1b_login_wall",
+      "n": 989
+    },
+    {
+      "from": "main_1b_sampled",
+      "to": "main_1b_not_frontend",
+      "n": 1
+    },
+    {
+      "from": "main_1b_sampled",
+      "to": "main_1b_ok",
+      "n": 2368
+    },
+    {
+      "from": "main_1b_sampled",
+      "to": "main_1b_partial",
+      "n": 10
+    },
+    {
+      "from": "main_1b_ok",
+      "to": "main_1b_analysed",
+      "n": null
+    },
+    {
+      "from": "main_1b_partial",
+      "to": "main_1b_analysed",
       "n": null
     },
     {

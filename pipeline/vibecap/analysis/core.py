@@ -180,7 +180,7 @@ def _wilson(k, n, z=1.96):
     d = 1 + z * z / n
     c = (p + z * z / (2 * n)) / d
     h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return (c - h, c + h)
+    return (max(0.0, c - h), min(1.0, c + h))
 
 
 def _newcombe(k1, n1, k2, n2):
@@ -448,8 +448,10 @@ def write_report(res: dict, out: Path, meta: dict) -> Path:
           "- **CO2e** uses the Sustainable Web Design model v4 via CO2.js, with grey hosting and the global average grid intensity. "
           "It is a linear transform of page weight, so it is shown for interpretability, not as an independent finding.",
           "- **Trackers:** DuckDuckGo Tracker Radar (extension-tds v6, pinned by sha256). A domain counts only if it has a tracking "
-          "category: advertising, analytics, audience measurement, action pixels or session replay. Google Fonts is reported separately. "
-          "Requests to the app's own entity are not counted.",
+          "category (advertising, analytics, audience measurement, action pixels or session replay), and a request counts only if the "
+          "list itself would block it: domains marked default-ignore, such as google.com, youtube.com and cloudflare.com, count only "
+          "when a blocking URL rule matches (e.g. google.com/pagead/), so CDN and embed requests do not count. Google Fonts is "
+          "reported separately. Requests to the app's own entity are not counted.",
           "- **Consent banner:** the heuristic banner probe from capture. *Tracker but no consent banner* is a lower bound on "
           "consent problems.",
           "- **Console errors and failed requests** include errors from scripts the platform injects. For example, every Meku app "

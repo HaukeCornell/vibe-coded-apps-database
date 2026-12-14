@@ -347,3 +347,11 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - **Trackers** come from the DuckDuckGo Tracker Radar list (sha256-pinned). Only tracking categories count; Google Fonts is reported separately.
 - **One v0 URL** carries a `_vercel_share` token (a deployment-protection bypass). It is excluded from the analysis, under the rule against signed preview tokens.
 - **Human validation coding** is capped at about two coder-days (PHASE2_PLAN.md section 6).
+
+### D-041 · 2026-12-14 · adopted. Tracker matching follows the blocklist's own rules
+- In feature version core-2, a request counted as a tracker whenever its domain was in a tracking category. But the list marks some domains `default: ignore`, which means they are only blocked when a specific URL rule matches. Examples are cloudflare.com (cdnjs), google.com and youtube.com. Under core-2, a plain CDN request to cdnjs.cloudflare.com therefore counted as a tracker, which put AnyCoder's tracker rate at 64% instead of 0%.
+- Feature version core-3 applies the list's semantics:
+  - a domain marked `default: block` counts unless an `ignore` rule matches the URL;
+  - a domain marked `default: ignore` counts only when a blocking rule matches;
+  - click-to-load rules (`block-ctl-*`) do not count.
+- Effect on the exploration split: the tracker rate across tested apps fell from 21% to 11%. The Lovable–Bolt and Google AI Studio–Lovable contrasts keep their sign and significance.

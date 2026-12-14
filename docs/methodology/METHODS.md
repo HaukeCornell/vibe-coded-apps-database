@@ -7,7 +7,7 @@ change the prose around them. The per-source detail is in
 [SOURCES.md](SOURCES.md), the rationale for each choice in
 [DECISIONS.md](DECISIONS.md) (cited as D-xxx), and the full generated tables in
 [generated/methods_numbers.md](generated/methods_numbers.md).
-Numbers last generated: <!--n:generated_at-->2026-12-10T15:21:07+00:00<!--/n--> (pipeline commit <!--n:git_commit-->2cf20e3<!--/n-->,
+Numbers last generated: <!--n:generated_at-->2026-12-14T14:05:00+00:00<!--/n--> (pipeline commit <!--n:git_commit-->a4cde37<!--/n-->,
 configuration hash <!--n:config_hash-->add4d039290f<!--/n-->).*
 
 ---
@@ -50,9 +50,9 @@ with a contact URL, obeyed `robots.txt`, and were spaced at least
 <!--n:discovery_min_interval_s-->1.0<!--/n--> s apart per host (D-013).
 
 Across <!--n:n_sources-->37<!--/n--> sources, discovery between
-<!--n:discovery_first-->2026-12-09<!--/n--> and <!--n:discovery_last-->2026-12-10<!--/n-->
-recorded <!--n:n_sightings-->250,879<!--/n--> sightings. Deduplication left
-<!--n:n_unique_apps-->249,473<!--/n--> unique apps across
+<!--n:discovery_first-->2026-12-09<!--/n--> and <!--n:discovery_last-->2026-12-11<!--/n-->
+recorded <!--n:n_sightings-->253,879<!--/n--> sightings. Deduplication left
+<!--n:n_unique_apps-->252,390<!--/n--> unique apps across
 <!--n:n_platforms-->26<!--/n--> platform labels, of which
 <!--n:n_multi_source-->1140<!--/n--> were found by more than one source. The
 per-source counts are in Table S1 (`generated/methods_numbers.md` §1).
@@ -83,8 +83,8 @@ Sightings that failed a criterion were still recorded, with a reason, so that ev
 exclusion can be counted. After capture, non-HTML endpoints (`not_frontend`) and pages that
 rendered nothing (`empty_render`) were counted but not analysed.
 
-<!--n:n_eligible-->237,854<!--/n--> apps were eligible
-(<!--n:n_eligible_vibe-->237,658<!--/n--> vibe-coded, plus
+<!--n:n_eligible-->240,771<!--/n--> apps were eligible
+(<!--n:n_eligible_vibe-->240,575<!--/n--> vibe-coded, plus
 <!--n:n_controls-->196<!--/n--> comparison apps).
 <!--n:n_excluded_apps-->11,619<!--/n--> apps were excluded at the frame level, and
 <!--n:n_excluded_sightings-->11,645<!--/n--> individual sightings were marked
@@ -175,7 +175,7 @@ Every capture was classified as `ok`, `partial`, `dead` (DNS failure, 404/410, o
 a platform "not found" or "unpublished" page), `login_wall`, `blocked` (bot
 challenge) or `error` (our failure). Evidence was kept for every status.
 Captures ran between <!--n:capture_first-->2026-12-09<!--/n--> and
-<!--n:capture_last-->2026-12-10<!--/n-->. Outcomes for the pilot were:
+<!--n:capture_last-->2026-12-14<!--/n-->. Outcomes for the pilot were:
 
 | Outcome | Apps |
 |---|---|
