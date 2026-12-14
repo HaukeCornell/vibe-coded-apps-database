@@ -2,7 +2,7 @@
 
 **Status:** frozen on 2026-12-14, before any analysis of the confirmation split. This file and the code that implements it (`HYPOTHESES` and `OMNIBUS_CONFIRM` in `pipeline/vibecap/analysis/core.py`) are fixed by the git commit that adds them; that commit is tagged `prereg-core-v1`. Any later change is a deviation and is reported as one (section 8).
 
-**Authors:** the Cornell vibe-dataset team (PI and collaborators). Drafted with an AI assistant from the exploration results; reviewed by the PI.
+**Authors:** the Cornell vibe-dataset team. At the PI's request (2026-12-14), the hypotheses were chosen by an AI assistant from the exploration results. Until the confirmatory run starts, the PI can still change them, and any change is recorded in section 8.
 
 ---
 
@@ -110,7 +110,7 @@ Missing values: an app without a value for a metric drops out of that metric onl
 
 Any deviation from this plan is listed here, with its date and reason, before the confirmatory results are reported.
 
-*(none yet)*
+- 2026-12-14, before any confirmation-split analysis: the authorship line was corrected. The tagged version said "reviewed by the PI"; the PI delegated the choice of hypotheses and had not reviewed them. No hypothesis, test or data rule changed.
 
 ---
 
