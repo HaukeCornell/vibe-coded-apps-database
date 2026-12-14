@@ -1,9 +1,9 @@
 # Core value metrics v1: between-platform comparison (exploration split)
 
-*Generated 2026-12-14T14:39:30+00:00 by `vibecap analyze core` (git a4cde37, config add4d039290f). Do not edit by hand.*
+*Generated 2026-12-14T16:11:55+00:00 by `vibecap analyze core` (git ed5a917, config add4d039290f). Do not edit by hand.*
 
 **Read this first.**
-- This is the **exploration split**: 30% of analysable apps, assigned by a salted hash. The other 70% is held back for the confirmatory run after pre-registration (PHASE2_PLAN.md section 5).
+- This is the **exploration split**: 30% of analysable apps, assigned by a salted hash. The other 70% is held back for the confirmatory run (docs/analysis/PREREGISTRATION.md).
 - Only deterministic metrics are included: axe-core, Lighthouse accessibility, network logs, cookies, headers and the DOM. Lighthouse performance is excluded until it is re-calibrated (D-040).
 - Every platform is an equal-probability sample of its discovery frame. Frames differ by channel: Google AI Studio comes from GitHub exports, most others from galleries or sitemaps.
 - Groups with fewer than 60 apps in the split are shown in tables but not tested.
@@ -69,7 +69,41 @@ Omnibus test: does the platform matter at all? The effect size is Cramér's V fo
 | Language defaults | html lang is English | 78% | Manus 34% | Meku 99% | <0.001 | 0.529 |
 | Global access | Depends on services blocked in mainland China (exploratory) | 63% | v0 19% | Meku 95% | <0.001 | 0.481 |
 
-## Pre-registered contrasts (exploratory run of the planned pairs)
+## Pre-registered hypotheses (shown on a non-confirmatory split)
+
+Frozen in docs/analysis/PREREGISTRATION.md. Two-sided tests, Holm across the 16 hypotheses. Supported = Holm p < .05 and the effect has the predicted sign.
+
+| ID | Metric | A | B | Predicted | n A / n B | Effect A − B [95% CI] | p (Holm) | Supported |
+|---|---|---|---|---|---|---|---|---|
+| H1 | Any critical or serious axe violation | Google AI Studio | Lovable | A < B | 250 / 249 | -9.1 pp [-16.5, -1.6] | 0.031 | yes |
+| H2 | Fails: empty button (button-name) | Google AI Studio | Lovable | A < B | 250 / 249 | -20.9 pp [-26.9, -15.0] | <0.001 | yes |
+| H3 | Lighthouse accessibility score (mobile) | Google AI Studio | Lovable | A > B | 246 / 249 | +0.02 [0.01, 0.03] | <0.001 | yes |
+| H4 | Any critical or serious axe violation | Lovable | Bolt | A > B | 249 / 242 | +15.0 pp [+7.2, +22.6] | <0.001 | yes |
+| H5 | Any critical or serious axe violation | Hosted builders (pooled) | IDE agents | A > B | 2263 / 69 | +22.4 pp [+11.0, +34.2] | <0.001 | yes |
+| H6 | Fails: low contrast text (color-contrast) | Hosted builders (pooled) | IDE agents | A > B | 2263 / 69 | +23.5 pp [+11.5, +34.0] | <0.001 | yes |
+| H7 | Loads a tracker before any interaction | Lovable | Bolt | A > B | 249 / 242 | +19.1 pp [+12.8, +25.4] | <0.001 | yes |
+| H8 | Loads an advertising tracker | Lovable | Bolt | A > B | 249 / 242 | +18.7 pp [+12.4, +25.0] | <0.001 | yes |
+| H9 | Loads a tracker before any interaction | Google AI Studio | Lovable | A < B | 250 / 249 | -24.1 pp [-30.0, -18.5] | <0.001 | yes |
+| H10 | Loads Google Fonts from Google (IP sent to Google) | Google AI Studio | Lovable | A > B | 250 / 249 | +37.4 pp [+29.8, +44.4] | <0.001 | yes |
+| H11 | Page weight, first visit (KB, incl. skipped video) | Lovable | Bolt | A > B | 249 / 242 | +629 [471, 906] | <0.001 | yes |
+| H12 | Page weight, first visit (KB, incl. skipped video) | Google AI Studio | Lovable | A > B | 250 / 249 | +403 [−11, 752] | 0.031 | yes |
+| H13 | Blank without JavaScript | Google AI Studio | Lovable | A < B | 239 / 236 | -44.4 pp [-51.9, -35.9] | <0.001 | yes |
+| H14 | Any failed request (4xx/5xx/network) | Google AI Studio | Lovable | A < B | 250 / 249 | -23.0 pp [-31.2, -14.3] | <0.001 | yes |
+| H15 | Depends on services blocked in mainland China (exploratory) | Google AI Studio | Lovable | A > B | 250 / 249 | +26.9 pp [+19.7, +33.9] | <0.001 | yes |
+| H16 | html lang is English | Google AI Studio | Lovable | A < B | 250 / 249 | -34.8 pp [-41.4, -27.8] | <0.001 | yes |
+
+Omnibus (platform matters), Holm across six headline metrics:
+
+| Metric | Test | p (Holm) | Effect size |
+|---|---|---|---|
+| Any critical or serious axe violation | chi2 | <0.001 | 0.178 |
+| Page weight, first visit (KB, incl. skipped video) | kruskal | <0.001 | 0.199 |
+| Loads a tracker before any interaction | chi2 | <0.001 | 0.523 |
+| Loads Google Fonts from Google (IP sent to Google) | chi2 | <0.001 | 0.496 |
+| Blank without JavaScript | chi2 | <0.001 | 0.717 |
+| html lang is English | chi2 | <0.001 | 0.529 |
+
+## Planned pairs, all metrics (exploratory)
 
 Holm-corrected across all metrics × pairs. Effect = A − B (percentage points, or difference in medians), 95% CI.
 
@@ -104,16 +138,16 @@ Holm-corrected across all metrics × pairs. Effect = A − B (percentage points,
 | Fails: no document language (html-has-lang) | Hosted builders (pooled) | IDE agents | 2263 / 69 | -0.3 pp [-6.7, +1.0] | 1.000 |
 | Page weight, first visit (KB, incl. skipped video) | Google AI Studio | Lovable | 250 / 249 | +403 [−13, 755] | 0.560 |
 | Page weight, first visit (KB, incl. skipped video) | Lovable | Bolt | 249 / 242 | +629 [472, 896] | <0.001 |
-| Page weight, first visit (KB, incl. skipped video) | Hosted builders (pooled) | IDE agents | 2263 / 69 | −39 [−185, 97] | 1.000 |
+| Page weight, first visit (KB, incl. skipped video) | Hosted builders (pooled) | IDE agents | 2263 / 69 | −39 [−176, 101] | 1.000 |
 | CO2e per first visit (g, SWD v4) | Google AI Studio | Lovable | 250 / 249 | +0.061 [−0.003, 0.117] | 0.560 |
 | CO2e per first visit (g, SWD v4) | Lovable | Bolt | 249 / 242 | +0.095 [0.072, 0.137] | <0.001 |
-| CO2e per first visit (g, SWD v4) | Hosted builders (pooled) | IDE agents | 2263 / 69 | −0.006 [−0.027, 0.015] | 1.000 |
+| CO2e per first visit (g, SWD v4) | Hosted builders (pooled) | IDE agents | 2263 / 69 | −0.006 [−0.026, 0.015] | 1.000 |
 | Requests, first visit | Google AI Studio | Lovable | 250 / 249 | −9.0 [−13, −5.0] | <0.001 |
 | Requests, first visit | Lovable | Bolt | 249 / 242 | +15 [12, 20] | <0.001 |
-| Requests, first visit | Hosted builders (pooled) | IDE agents | 2263 / 69 | +0.0 [−5.0, 3.0] | 1.000 |
+| Requests, first visit | Hosted builders (pooled) | IDE agents | 2263 / 69 | +0.0 [−6.0, 3.0] | 1.000 |
 | JavaScript transferred (KB) | Google AI Studio | Lovable | 250 / 249 | −145 [−224, −79] | <0.001 |
 | JavaScript transferred (KB) | Lovable | Bolt | 249 / 242 | +167 [115, 244] | <0.001 |
-| JavaScript transferred (KB) | Hosted builders (pooled) | IDE agents | 2263 / 69 | −29 [−140, 4.1] | 1.000 |
+| JavaScript transferred (KB) | Hosted builders (pooled) | IDE agents | 2263 / 69 | −29 [−139, 5.9] | 1.000 |
 | Loads a tracker before any interaction | Google AI Studio | Lovable | 250 / 249 | -24.1 pp [-30.0, -18.5] | <0.001 |
 | Loads a tracker before any interaction | Lovable | Bolt | 249 / 242 | +19.1 pp [+12.8, +25.4] | <0.001 |
 | Loads a tracker before any interaction | Hosted builders (pooled) | IDE agents | 2263 / 69 | -4.0 pp [-14.2, +2.6] | 1.000 |
@@ -229,7 +263,7 @@ Holm-corrected across all metrics × pairs. Effect = A − B (percentage points,
 | Manus | 297 | 0.95 [0.94, 0.95] | +0.03 [0.02, 0.03] | <0.001 |
 | v0 | 192 | 0.95 [0.94, 0.95] | +0.03 [0.01, 0.03] | <0.001 |
 | Lovable | 249 | 0.94 [0.93, 0.94] | +0.01 [0.00, 0.02] | 0.007 |
-| Meku | 292 | 0.94 [0.93, 0.95] | +0.02 [0.00, 0.02] | 0.066 |
+| Meku | 292 | 0.94 [0.93, 0.95] | +0.02 [0.00, 0.03] | 0.066 |
 | Base44 | 172 | 0.93 [0.92, 0.94] | +0.00 [−0.01, 0.02] | 0.080 |
 | Macaly | 43 | 0.93 [0.92, 0.96] | – | – |
 | Anything | 11 | 0.92 [0.89, 0.95] | – | – |
@@ -420,20 +454,20 @@ Holm-corrected across all metrics × pairs. Effect = A − B (percentage points,
 | Group | n | Value [95% CI] | vs. rest | p (Holm) |
 |---|---|---|---|---|
 | AnyCoder | 261 | 249 [227, 272] | −186 [−217, −157] | <0.001 |
-| Bolt | 242 | 251 [208, 284] | −170 [−216, −134] | <0.001 |
-| DeepSite | 300 | 297 [270, 327] | −127 [−161, −91] | <0.001 |
-| v0 | 195 | 386 [328, 442] | −22 [−87, 34] | 1.000 |
-| Meku | 295 | 389 [369, 411] | −23 [−51, 10] | 1.000 |
-| IDE agents | 69 | 444 [318, 580] | +39 [−96, 178] | 1.000 |
+| Bolt | 242 | 251 [208, 284] | −170 [−216, −135] | <0.001 |
+| DeepSite | 300 | 297 [270, 327] | −127 [−160, −92] | <0.001 |
+| v0 | 195 | 386 [328, 442] | −22 [−86, 37] | 1.000 |
+| Meku | 295 | 389 [369, 411] | −23 [−51, 11] | 1.000 |
+| IDE agents | 69 | 444 [318, 580] | +39 [−99, 177] | 1.000 |
 | Berrry | 4 | 451 [176, 490] | – | – |
-| Base44 | 173 | 460 [396, 639] | +57 [−9.2, 246] | 0.008 |
-| Manus | 298 | 599 [497, 769] | +213 [112, 368] | <0.001 |
+| Base44 | 173 | 460 [396, 639] | +57 [−8.7, 242] | 0.008 |
+| Manus | 298 | 599 [497, 769] | +213 [113, 365] | <0.001 |
 | Figma Make | 18 | 793 [613, 917] | – | – |
 | Anything | 11 | 870 [637, 1,043] | – | – |
-| Lovable | 249 | 880 [732, 1,147] | +494 [340, 768] | <0.001 |
+| Lovable | 249 | 880 [732, 1,147] | +494 [338, 768] | <0.001 |
 | Replit | 9 | 1,112 [400, 3,097] | – | – |
 | Floot | 16 | 1,134 [561, 3,341] | – | – |
-| Google AI Studio | 250 | 1,283 [954, 1,643] | +903 [572, 1,270] | <0.001 |
+| Google AI Studio | 250 | 1,283 [954, 1,643] | +903 [575, 1,271] | <0.001 |
 | Chef | 2 | 1,567 [1,072, 2,062] | – | – |
 | Spawn | 327 | 1,934 [1,924, 1,948] | – | – |
 | Macaly | 43 | 2,715 [1,302, 6,099] | – | – |
@@ -447,18 +481,18 @@ Holm-corrected across all metrics × pairs. Effect = A − B (percentage points,
 
 | Group | n | Value [95% CI] | vs. rest | p (Holm) |
 |---|---|---|---|---|
-| AnyCoder | 261 | 0.038 [0.034, 0.041] | −0.028 [−0.033, −0.023] | <0.001 |
-| Bolt | 242 | 0.038 [0.031, 0.043] | −0.026 [−0.033, −0.020] | <0.001 |
+| AnyCoder | 261 | 0.038 [0.034, 0.041] | −0.028 [−0.033, −0.024] | <0.001 |
+| Bolt | 242 | 0.038 [0.031, 0.043] | −0.026 [−0.033, −0.021] | <0.001 |
 | DeepSite | 300 | 0.045 [0.041, 0.050] | −0.019 [−0.025, −0.014] | <0.001 |
 | v0 | 195 | 0.059 [0.050, 0.067] | −0.003 [−0.013, 0.005] | 1.000 |
-| Meku | 295 | 0.059 [0.056, 0.063] | −0.003 [−0.008, 0.001] | 1.000 |
+| Meku | 295 | 0.059 [0.056, 0.063] | −0.003 [−0.008, 0.002] | 1.000 |
 | IDE agents | 69 | 0.067 [0.048, 0.088] | +0.006 [−0.015, 0.027] | 1.000 |
 | Berrry | 4 | 0.068 [0.027, 0.074] | – | – |
 | Base44 | 173 | 0.070 [0.060, 0.097] | +0.009 [−0.001, 0.036] | 0.008 |
-| Manus | 298 | 0.091 [0.075, 0.118] | +0.032 [0.018, 0.058] | <0.001 |
+| Manus | 298 | 0.091 [0.075, 0.118] | +0.032 [0.018, 0.059] | <0.001 |
 | Figma Make | 18 | 0.120 [0.093, 0.139] | – | – |
 | Anything | 11 | 0.132 [0.097, 0.158] | – | – |
-| Lovable | 249 | 0.134 [0.110, 0.175] | +0.075 [0.051, 0.115] | <0.001 |
+| Lovable | 249 | 0.134 [0.110, 0.175] | +0.075 [0.051, 0.116] | <0.001 |
 | Replit | 9 | 0.169 [0.061, 1.250] | – | – |
 | Floot | 16 | 0.172 [0.085, 0.508] | – | – |
 | Google AI Studio | 250 | 0.195 [0.144, 0.251] | +0.137 [0.087, 0.192] | <0.001 |
@@ -504,14 +538,14 @@ Holm-corrected across all metrics × pairs. Effect = A − B (percentage points,
 | Group | n | Value [95% CI] | vs. rest | p (Holm) |
 |---|---|---|---|---|
 | AnyCoder | 261 | 0.0 [0.0, 0.0] | −185 [−191, −181] | <0.001 |
-| Bolt | 242 | 153 [130, 174] | −22 [−47, −0.7] | 0.067 |
-| Meku | 295 | 168 [164, 171] | −8.1 [−15, −3.5] | 0.508 |
+| Bolt | 242 | 153 [130, 174] | −22 [−46, −0.9] | 0.067 |
+| Meku | 295 | 168 [164, 171] | −8.1 [−15, −3.3] | 0.508 |
 | DeepSite | 300 | 171 [168, 173] | −8.7 [−16, −2.2] | 0.508 |
-| Google AI Studio | 250 | 176 [151, 213] | +1.4 [−25, 39] | 0.508 |
-| v0 | 195 | 187 [181, 208] | +13 [8.1, 34] | <0.001 |
-| Manus | 298 | 197 [193, 202] | +24 [20, 31] | 0.013 |
+| Google AI Studio | 250 | 176 [151, 213] | +1.4 [−24, 39] | 0.508 |
+| v0 | 195 | 187 [181, 208] | +13 [8.2, 34] | <0.001 |
+| Manus | 298 | 197 [193, 202] | +24 [19, 31] | 0.013 |
 | Macaly | 43 | 201 [182, 261] | – | – |
-| IDE agents | 69 | 203 [170, 313] | +29 [−3.5, 140] | 0.272 |
+| IDE agents | 69 | 203 [170, 313] | +29 [−5.8, 140] | 0.272 |
 | Floot | 16 | 211 [166, 331] | – | – |
 | Base44 | 173 | 238 [219, 275] | +66 [46, 102] | <0.001 |
 | Figma Make | 18 | 283 [206, 547] | – | – |

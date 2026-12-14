@@ -41,6 +41,30 @@ COUNTED_STRATA = ("platforms/", "ai_studio/", "base44_topup/", "bolt_topup/")
 # metrics describe the wrapper, not the app. Shown, never tested, until an inner-frame pass exists.
 WRAPPED = {"rosebud", "spawn", "websim"}
 PAIRS = [("ai_studio", "lovable"), ("lovable", "bolt"), ("hosted_builders", "ide_agents")]
+# Confirmatory hypotheses, frozen in docs/analysis/PREREGISTRATION.md (do not edit after the
+# confirmation split has been analysed). Each: (id, metric, A, B, expected sign of A - B).
+# Two-sided tests; a hypothesis is supported if Holm-adjusted p < .05 across this family AND the
+# effect has the predicted sign.
+HYPOTHESES = [
+    ("H1", "a11y_any_serious", "ai_studio", "lovable", -1),
+    ("H2", "wcag_button_name", "ai_studio", "lovable", -1),
+    ("H3", "lh_a11y_mobile", "ai_studio", "lovable", +1),
+    ("H4", "a11y_any_serious", "lovable", "bolt", +1),
+    ("H5", "a11y_any_serious", "hosted_builders", "ide_agents", +1),
+    ("H6", "wcag_color_contrast", "hosted_builders", "ide_agents", +1),
+    ("H7", "any_tracker", "lovable", "bolt", +1),
+    ("H8", "ad_tracker", "lovable", "bolt", +1),
+    ("H9", "any_tracker", "ai_studio", "lovable", -1),
+    ("H10", "google_fonts", "ai_studio", "lovable", +1),
+    ("H11", "kb_transferred", "lovable", "bolt", +1),
+    ("H12", "kb_transferred", "ai_studio", "lovable", +1),
+    ("H13", "jsoff_blank", "ai_studio", "lovable", -1),
+    ("H14", "failed_request", "ai_studio", "lovable", -1),
+    ("H15", "cn_dependency", "ai_studio", "lovable", +1),
+    ("H16", "lang_en", "ai_studio", "lovable", -1),
+]
+# Omnibus family: platform is associated with each headline metric (Holm across these six).
+OMNIBUS_CONFIRM = ["a11y_any_serious", "any_tracker", "kb_transferred", "jsoff_blank", "google_fonts", "lang_en"]
 WCAG_RULES = {"color-contrast": "low contrast text", "image-alt": "image without alt",
               "label": "form input without label", "link-name": "empty link",
               "button-name": "empty button", "html-has-lang": "no document language"}
@@ -313,6 +337,25 @@ def analyse(d: pd.DataFrame, seed: int = 20261214) -> dict:
     for r, ph in zip(pre_rows, _holm([r["p"] for r in pre_rows])):
         r["p_holm"] = ph
     res["preregistered"] = pre_rows
+    # confirmatory family (same computation on any split; only the confirm split is confirmatory)
+    mk = {m.key: m for m in METRICS}
+    hyp = []
+    for hid, key, a_, b_, sign in HYPOTHESES:
+        col = d[["grp", key]].dropna()
+        sel = lambda g: col["grp"].isin(hosted) if g == "hosted_builders" else col["grp"] == g  # noqa: E731
+        A, B = col.loc[sel(a_), key], col.loc[sel(b_), key]
+        r = {"id": hid, "metric": key, "a": a_, "b": b_, "expected_sign": sign, "n_a": len(A), "n_b": len(B)}
+        if len(A) and len(B):
+            r.update(_contrast(mk[key], A, B, rng))
+        hyp.append(r)
+    for r, ph in zip(hyp, _holm([r.get("p", np.nan) for r in hyp])):
+        r["p_holm"] = ph
+        r["supported"] = bool(ph < 0.05 and np.sign(r["effect"]) == r["expected_sign"]) if not np.isnan(ph) else False
+    res["hypotheses"] = hyp
+    om = [{"metric": m["key"], **m["omnibus"]} for m in res["metrics"] if m["key"] in OMNIBUS_CONFIRM]
+    for r, ph in zip(om, _holm([r.get("p", np.nan) for r in om])):
+        r["p_holm"] = ph
+    res["omnibus_confirm"] = om
     return res
 
 
@@ -387,12 +430,17 @@ def write_report(res: dict, out: Path, meta: dict) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     (out / "fig").mkdir(exist_ok=True)
     plot(res, out)
-    L = [f"# Core value metrics v1: between-platform comparison (exploration split)", "",
+    split = meta.get("split", "explore")
+    title = {"explore": "exploration split", "confirm": "CONFIRMATION split", "all": "all apps"}[split]
+    L = [f"# Core value metrics v1: between-platform comparison ({title})", "",
          f"*Generated {meta['generated_at']} by `vibecap analyze core` (git {meta['git']}, config {meta['config_hash']}). "
          f"Do not edit by hand.*", "",
          "**Read this first.**",
-         f"- This is the **exploration split**: {int(EXPLORE_SHARE * 100)}% of analysable apps, assigned by a salted hash. "
-         "The other 70% is held back for the confirmatory run after pre-registration (PHASE2_PLAN.md section 5).",
+         (f"- This is the **exploration split**: {int(EXPLORE_SHARE * 100)}% of analysable apps, assigned by a salted hash. "
+          "The other 70% is held back for the confirmatory run (docs/analysis/PREREGISTRATION.md)." if split == "explore" else
+          f"- This is the **confirmation split** ({100 - int(EXPLORE_SHARE * 100)}% of analysable apps). Only the hypotheses and "
+          "omnibus tests in docs/analysis/PREREGISTRATION.md are confirmatory; everything else in this report is exploratory."
+          if split == "confirm" else "- **All apps** (both splits): for description only, not for testing."),
          "- Only deterministic metrics are included: axe-core, Lighthouse accessibility, network logs, cookies, "
          "headers and the DOM. Lighthouse performance is excluded until it is re-calibrated (D-040).",
          "- Every platform is an equal-probability sample of its discovery frame. Frames differ by channel: "
@@ -422,7 +470,22 @@ def write_report(res: dict, out: Path, meta: dict) -> Path:
         L.append(f"| {m['family']} | {m['label']} | {_fmt(pooled, m['fmt'])}{'' if m['value'] == 'binary' else ' (median of medians)'} | "
                  f"{_p(best['grp'])} {_fmt(best['value'], m['fmt'])} | {_p(worst['grp'])} {_fmt(worst['value'], m['fmt'])} | "
                  f"{_pfmt(o.get('p'))} | {o.get('effect', float('nan')):.3f} |")
-    L += ["", "## Pre-registered contrasts (exploratory run of the planned pairs)", "",
+    L += ["", "## Pre-registered hypotheses" + ("" if split == "confirm" else " (shown on a non-confirmatory split)"), "",
+          "Frozen in docs/analysis/PREREGISTRATION.md. Two-sided tests, Holm across the 16 hypotheses. Supported = Holm p < .05 "
+          "and the effect has the predicted sign.", "",
+          "| ID | Metric | A | B | Predicted | n A / n B | Effect A − B [95% CI] | p (Holm) | Supported |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    mk0 = {m.key: m for m in METRICS}
+    for r in res.get("hypotheses", []):
+        m = mk0[r["metric"]]
+        L.append(f"| {r['id']} | {m.label} | {_p(r['a'])} | {_p(r['b'])} | {'A > B' if r['expected_sign'] > 0 else 'A < B'} | "
+                 f"{r['n_a']} / {r['n_b']} | {_fmt_eff(r, m.value_fmt) if 'effect' in r else '–'} | {_pfmt(r.get('p_holm'))} | "
+                 f"{'yes' if r.get('supported') else 'no'} |")
+    L += ["", "Omnibus (platform matters), Holm across six headline metrics:", "",
+          "| Metric | Test | p (Holm) | Effect size |", "|---|---|---|---|"]
+    for r in res.get("omnibus_confirm", []):
+        L.append(f"| {mk0[r['metric']].label} | {r.get('test', '–')} | {_pfmt(r.get('p_holm'))} | {r.get('effect', float('nan')):.3f} |")
+    L += ["", "## Planned pairs, all metrics (exploratory)", "",
           "Holm-corrected across all metrics × pairs. Effect = A − B (percentage points, or difference in medians), 95% CI.", "",
           "| Metric | A | B | n A / n B | Effect A − B | p (Holm) |", "|---|---|---|---|---|---|"]
     mk = {m.key: m for m in METRICS}

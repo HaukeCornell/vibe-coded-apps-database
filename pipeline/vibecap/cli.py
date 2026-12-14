@@ -41,6 +41,8 @@ app.add_typer(sample_app, name="sample")
 app.add_typer(report_app, name="report")
 app.add_typer(gallery_app, name="gallery")
 app.add_typer(analyze_app, name="analyze")
+geo_app = typer.Typer(no_args_is_help=True, help="Regional reachability and performance")
+app.add_typer(geo_app, name="geo")
 console = Console(width=None if os.isatty(1) else 160)
 
 
@@ -549,6 +551,48 @@ def analyze_core(split: str = typer.Option("explore", help="explore | confirm | 
     rep = core.write_report(res, out, meta)
     (out / "results.json").write_text(json.dumps({"meta": meta, **res}, default=float, indent=1))
     console.print(f"report: {rep}")
+
+
+@geo_app.command("sample")
+def geo_sample(run: str = typer.Option("geo-1", "--run"), per: int = typer.Option(50, help="apps per group")):
+    """Draw the regional sample: equal numbers of analysable apps per platform group."""
+    from . import geo
+    from .analysis import core
+    p = geo.draw_sample(core.load_frame(_catalog_con()), run, per=per)
+    console.print(json.loads((p.parent / "sample.json").read_text()))
+
+
+@geo_app.command("run")
+def geo_run(region: str = typer.Option(..., "--region", help="label, e.g. ng-los"),
+            expect: str = typer.Option(..., "--expect", help="expected Cloudflare trace loc, e.g. NG"),
+            run: str = typer.Option("geo-1", "--run"), concurrency: int = typer.Option(6),
+            limit: Optional[int] = typer.Option(None)):
+    """Load every sampled app once from the current network exit (set the exit node first)."""
+    from . import geo
+    out = geo.run_region(run, region, expect, concurrency=concurrency, limit=limit, progress=console.print)
+    console.print(f"done: {out}")
+
+
+@geo_app.command("dns-probe")
+def geo_dns_probe(run: str = typer.Option("geo-1", "--run")):
+    """China DNS-injection probe for the sampled apps' hosting domains and common third-party hosts."""
+    import pandas as pd
+    from urllib.parse import urlsplit
+    from . import geo
+    apps = pd.read_csv(geo.GEO_DIR / run / "apps.csv")
+    hosts = []
+    for g, sub in apps.groupby("grp"):       # five real app hosts per platform
+        hosts += [urlsplit(u).hostname for u in sub["url"].head(5) if urlsplit(u).hostname]
+    res = geo.dns_probe(sorted(set(hosts)) + list(geo.THIRD_PARTY))
+    host_grp = {urlsplit(u).hostname: g for u, g in zip(apps["url"], apps["grp"])}
+    for r in res["rows"]:
+        r["grp"] = host_grp.get(r["name"])
+    out = geo.GEO_DIR / run / "cn_dns_probe.json"
+    out.write_text(json.dumps(res, indent=1))
+    console.print(f"controls valid: {res['controls_valid']}  targets {res['targets']}")
+    for r in res["rows"]:
+        console.print(f"  {r['kind']:15} {r['grp'] or '':12} {r['name']:45} injected {r['injected_share']:.0%}")
+    console.print(f"saved {out}")
 
 
 @app.command()
