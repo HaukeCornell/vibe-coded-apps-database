@@ -1,5 +1,7 @@
 # Pre-registration: platform defaults in vibe-coded web apps (core metrics, confirmatory run)
 
+> **WITHDRAWN 2026-12-17, before any confirmation-split analysis.** The PI rejected the 16 pairwise hypotheses: they do not answer the research question, which is how platforms differ in the values they favour. They will not be tested. See `value_profiles/README.md` for the new direction. A new pre-registration will follow once the value dimensions are agreed. The text below is kept as a record. Part B (regional pass) is not affected.
+
 **Status:** frozen on 2026-12-14, before any analysis of the confirmation split. This file and the code that implements it (`HYPOTHESES` and `OMNIBUS_CONFIRM` in `pipeline/vibecap/analysis/core.py`) are fixed by the git commit that adds them; that commit is tagged `prereg-core-v1`. Any later change is a deviation and is reported as one (section 8).
 
 **Authors:** the Cornell vibe-dataset team. At the PI's request (2026-12-14), the hypotheses were chosen by an AI assistant from the exploration results. Until the confirmatory run starts, the PI can still change them, and any change is recorded in section 8.
@@ -111,6 +113,7 @@ Missing values: an app without a value for a metric drops out of that metric onl
 Any deviation from this plan is listed here, with its date and reason, before the confirmatory results are reported.
 
 - 2026-12-14, before any confirmation-split analysis: the authorship line was corrected. The tagged version said "reviewed by the PI"; the PI delegated the choice of hypotheses and had not reviewed them. No hypothesis, test or data rule changed.
+- 2026-12-17, before any confirmation-split analysis: the hypotheses in section 4 were withdrawn by the PI and replaced by a value-profile design.
 - 2026-12-16 (Part B only): the first attempt at the regional pass collected no data from any Mullvad location (D-042). Only two US runs without a VPN exist. The design and expectations are unchanged, but the VPN traffic will be routed differently.
 
 ---

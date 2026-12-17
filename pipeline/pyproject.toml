@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-analysis = ["scipy>=1.14", "statsmodels>=0.14", "matplotlib>=3.9"]
+analysis = ["scipy>=1.14", "statsmodels>=0.14", "matplotlib>=3.9", "lxml>=5", "cssselect>=1.2"]
 
 [project.scripts]
 vibecap = "vibecap.cli:app"

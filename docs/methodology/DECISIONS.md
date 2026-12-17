@@ -361,3 +361,10 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - **Data.** Eight regions were refused by the country check, so they have no data. The "New York" run passed only because home is also in the US; it used the home connection. It is kept as `us-direct-rep2`, a repeat of `us-direct`. There are no regional results.
 - **Fix.** `vibecap geo run` now refuses a VPN region whose traffic leaves from the home address. The exit-node script is disabled.
 - **Rule.** A future regional pass must tunnel only its own browser traffic, or run on another machine. The Mac mini's network settings are not changed.
+
+### D-043 · 2026-12-17 · adopted (PI). Value profiles replace pairwise hypotheses
+- **Why.** The PI wants to know which values each platform favours (for example performance, clean looks, flashy effects), shown as one table or figure. The 16 pairwise hypotheses did not answer that. They were withdrawn before the confirmation split was analysed.
+- **Design.** Each platform gets a score per value: the chance that a random app from it has more of that value than one from another hosted builder (50 = typical). Values combine several measures with equal weight.
+- **Hosting is shown separately.** Speed and security headers mostly reflect where an app is hosted.
+- **New measure.** `effects.py` (effects-2) counts visual effects only if the CSS selector matches an element on the page. The first version also counted unused toast-notification CSS and a password-manager rule, and was discarded.
+- **Clean look** is adjusted for the amount of visible text, because sparse pages otherwise score as clean (Spearman 0.59 between contour density and visible words).

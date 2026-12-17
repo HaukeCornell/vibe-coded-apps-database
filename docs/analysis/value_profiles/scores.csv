@@ -1,0 +1,101 @@
+panel,value,grp,n,score,se,lo,hi,z,p,q,stands_out
+hosting,Speed,ai_studio,50,78.8927,1.8387,75.2889,82.4965,15.7137,0.0,0.0,True
+hosting,Speed,anycoder,50,77.6371,1.7782,74.1519,81.1224,15.5423,0.0,0.0,True
+hosting,Speed,base44,50,22.5666,2.2545,18.1478,26.9855,-12.1682,0.0,0.0,True
+hosting,Speed,bolt,50,44.2723,2.8524,38.6816,49.863,-2.008,0.0446,0.062,False
+hosting,Speed,deepsite,49,74.0682,1.9137,70.3175,77.819,12.577,0.0,0.0,True
+hosting,Speed,ide_agents,50,54.6942,4.0059,46.8427,62.5457,1.1718,0.2413,0.2907,False
+hosting,Speed,lovable,50,26.0359,3.1451,19.8715,32.2003,-7.6195,0.0,0.0,True
+hosting,Speed,manus,50,11.1106,1.5928,7.9887,14.2324,-24.4164,0.0,0.0,True
+hosting,Speed,meku,50,41.7578,1.6057,38.6106,44.905,-5.133,0.0,0.0,True
+hosting,Speed,v0,50,73.6587,2.6103,68.5426,78.7749,9.0636,0.0,0.0,True
+outcome,Lightweight,ai_studio,250,42.3715,1.2519,39.9178,44.8252,-6.0936,0.0,0.0,True
+outcome,Lightweight,anycoder,261,81.8554,1.1199,79.6604,84.0505,28.4443,0.0,0.0,True
+outcome,Lightweight,base44,173,40.4402,1.5634,37.3759,43.5045,-6.1147,0.0,0.0,True
+outcome,Lightweight,bolt,242,65.7339,1.607,62.5842,68.8836,9.7909,0.0,0.0,True
+outcome,Lightweight,deepsite,300,56.701,1.2188,54.3122,59.0898,5.4981,0.0,0.0,True
+outcome,Lightweight,ide_agents,69,47.6746,3.2986,41.2094,54.1399,-0.705,0.4808,0.5464,False
+outcome,Lightweight,lovable,249,32.4737,1.5861,29.3649,35.5825,-11.0499,0.0,0.0,True
+outcome,Lightweight,manus,298,38.9374,1.3081,36.3735,41.5012,-8.4572,0.0,0.0,True
+outcome,Lightweight,meku,295,49.8812,1.0103,47.9011,51.8613,-0.1176,0.9064,0.9249,False
+outcome,Lightweight,v0,195,41.6057,1.6526,38.3667,44.8447,-5.0796,0.0,0.0,True
+outcome,Accessibility,ai_studio,250,61.2274,1.3348,58.6112,63.8436,8.4112,0.0,0.0,True
+outcome,Accessibility,anycoder,261,47.2221,1.551,44.1822,50.2621,-1.791,0.0733,0.0964,False
+outcome,Accessibility,base44,173,51.8627,1.5298,48.8643,54.861,1.2176,0.2234,0.2724,False
+outcome,Accessibility,bolt,242,50.8134,1.5437,47.7877,53.839,0.5269,0.5983,0.6647,False
+outcome,Accessibility,deepsite,300,32.9249,1.1493,30.6724,35.1775,-14.8573,0.0,0.0,True
+outcome,Accessibility,ide_agents,69,59.5765,2.5874,54.5052,64.6479,3.7012,0.0002,0.0004,True
+outcome,Accessibility,lovable,249,49.733,1.3212,47.1434,52.3227,-0.202,0.8399,0.8935,False
+outcome,Accessibility,manus,298,51.7481,1.1988,49.3984,54.0978,1.4582,0.1448,0.181,False
+outcome,Accessibility,meku,295,46.3277,1.4013,43.5811,49.0743,-2.6206,0.0088,0.0131,False
+outcome,Accessibility,v0,195,58.1407,1.4779,55.244,61.0374,5.5082,0.0,0.0,True
+outcome,Privacy,ai_studio,250,52.8072,0.4617,51.9023,53.7121,6.0803,0.0,0.0,False
+outcome,Privacy,anycoder,261,54.2744,0.2326,53.8185,54.7304,18.3754,0.0,0.0,False
+outcome,Privacy,base44,173,53.5693,0.4389,52.7091,54.4296,8.1325,0.0,0.0,False
+outcome,Privacy,bolt,242,47.9901,0.8263,46.3705,49.6098,-2.4322,0.015,0.0221,False
+outcome,Privacy,deepsite,300,53.6322,0.3285,52.9883,54.2761,11.0555,0.0,0.0,False
+outcome,Privacy,ide_agents,69,48.0982,1.5357,45.0883,51.1081,-1.2384,0.2156,0.2661,False
+outcome,Privacy,lovable,249,41.0539,1.2083,38.6856,43.4221,-7.404,0.0,0.0,True
+outcome,Privacy,manus,298,40.886,0.7104,39.4935,42.2784,-12.8289,0.0,0.0,True
+outcome,Privacy,meku,295,54.0008,0.3017,53.4095,54.5922,13.2599,0.0,0.0,False
+outcome,Privacy,v0,195,51.786,0.6002,50.6096,52.9625,2.9756,0.0029,0.0045,False
+outcome,Robustness,ai_studio,250,60.4369,1.0033,58.4703,62.4034,10.4023,0.0,0.0,True
+outcome,Robustness,anycoder,261,71.4265,0.6614,70.13,72.7229,32.3933,0.0,0.0,True
+outcome,Robustness,base44,173,49.9757,1.1497,47.7223,52.2291,-0.0211,0.9831,0.9831,False
+outcome,Robustness,bolt,242,48.0491,0.9756,46.1369,49.9614,-1.9996,0.0455,0.0624,False
+outcome,Robustness,deepsite,300,59.016,0.7738,57.4994,60.5326,11.652,0.0,0.0,True
+outcome,Robustness,ide_agents,69,52.8508,1.8721,49.1815,56.5201,1.5228,0.1278,0.1635,False
+outcome,Robustness,lovable,249,44.9905,0.9447,43.1389,46.8422,-5.3026,0.0,0.0,True
+outcome,Robustness,manus,298,43.002,1.108,40.8304,45.1737,-6.3159,0.0,0.0,True
+outcome,Robustness,meku,295,20.611,0.3289,19.9663,21.2556,-89.3558,0.0,0.0,True
+outcome,Robustness,v0,195,52.4923,0.7777,50.9681,54.0165,3.2049,0.0014,0.0021,False
+hosting,Security headers,ai_studio,250,52.1716,0.2564,51.6692,52.6741,8.4709,0.0,0.0,False
+hosting,Security headers,anycoder,261,51.7216,0.1586,51.4107,52.0325,10.8537,0.0,0.0,False
+hosting,Security headers,base44,173,62.7765,0.9727,60.87,64.6831,13.1347,0.0,0.0,True
+hosting,Security headers,bolt,242,51.373,0.4541,50.483,52.263,3.0236,0.0025,0.0039,False
+hosting,Security headers,deepsite,300,51.7216,0.1586,51.4107,52.0325,10.8537,0.0,0.0,False
+hosting,Security headers,ide_agents,69,47.1825,1.5632,44.1187,50.2463,-1.8024,0.0715,0.0964,False
+hosting,Security headers,lovable,249,51.9475,0.4862,50.9946,52.9004,4.0058,0.0001,0.0001,False
+hosting,Security headers,manus,298,51.816,0.2215,51.3819,52.2502,8.1984,0.0,0.0,False
+hosting,Security headers,meku,295,23.5966,0.1586,23.2857,23.9075,-166.4551,0.0,0.0,True
+hosting,Security headers,v0,195,52.8755,0.4497,51.9941,53.7568,6.3948,0.0,0.0,False
+outcome,Avoids China-blocked services,ai_studio,250,33.6577,1.0614,31.5774,35.738,-15.3974,0.0,0.0,True
+outcome,Avoids China-blocked services,anycoder,261,56.0499,1.5911,52.9314,59.1684,3.8024,0.0001,0.0003,True
+outcome,Avoids China-blocked services,base44,173,58.5963,2.0335,54.6106,62.582,4.2273,0.0,0.0,True
+outcome,Avoids China-blocked services,bolt,242,64.7579,1.6144,61.5937,67.9221,9.1414,0.0,0.0,True
+outcome,Avoids China-blocked services,deepsite,300,41.9077,1.3553,39.2512,44.5641,-5.9708,0.0,0.0,True
+outcome,Avoids China-blocked services,ide_agents,69,58.7344,3.1331,52.5935,64.8752,2.7878,0.0053,0.008,True
+outcome,Avoids China-blocked services,lovable,249,48.8158,1.6098,45.6606,51.971,-0.7356,0.462,0.531,False
+outcome,Avoids China-blocked services,manus,298,42.0008,1.3509,39.3531,44.6485,-5.9215,0.0,0.0,True
+outcome,Avoids China-blocked services,meku,295,30.8928,0.8293,29.2674,32.5182,-23.0406,0.0,0.0,True
+outcome,Avoids China-blocked services,v0,195,73.3211,1.4895,70.4017,76.2406,15.6569,0.0,0.0,True
+style,"Clean, calm look",ai_studio,250,39.3037,2.0004,35.3829,43.2244,-5.3471,0.0,0.0,True
+style,"Clean, calm look",anycoder,261,53.515,1.9569,49.6795,57.3505,1.7962,0.0725,0.0964,False
+style,"Clean, calm look",base44,173,50.8713,2.1749,46.6084,55.1342,0.4006,0.6887,0.7405,False
+style,"Clean, calm look",bolt,242,48.8441,1.7986,45.3188,52.3694,-0.6427,0.5204,0.5848,False
+style,"Clean, calm look",deepsite,300,46.9316,1.8858,43.2355,50.6277,-1.6272,0.1037,0.1347,False
+style,"Clean, calm look",ide_agents,69,51.8481,3.9811,44.0452,59.6511,0.4642,0.6425,0.6984,False
+style,"Clean, calm look",lovable,249,50.3066,1.8564,46.6682,53.9451,0.1652,0.8688,0.8957,False
+style,"Clean, calm look",manus,298,46.6274,1.6271,43.4382,49.8166,-2.0727,0.0382,0.0538,False
+style,"Clean, calm look",meku,295,50.7768,1.5931,47.6543,53.8994,0.4876,0.6258,0.6877,False
+style,"Clean, calm look",v0,195,62.8235,1.9382,59.0246,66.6224,6.6162,0.0,0.0,True
+style,Flashy effects,ai_studio,250,50.0261,0.7788,48.4996,51.5527,0.0336,0.9732,0.9831,False
+style,Flashy effects,anycoder,261,51.8421,0.7626,50.3474,53.3368,2.4155,0.0157,0.0228,False
+style,Flashy effects,base44,173,54.7466,0.9471,52.8903,56.6028,5.0119,0.0,0.0,False
+style,Flashy effects,bolt,242,53.8316,0.7692,52.324,55.3392,4.9814,0.0,0.0,False
+style,Flashy effects,deepsite,300,45.0511,0.7523,43.5766,46.5257,-6.5782,0.0,0.0,False
+style,Flashy effects,ide_agents,69,48.7097,1.4885,45.7923,51.6271,-0.8669,0.386,0.4595,False
+style,Flashy effects,lovable,249,53.9503,0.7756,52.4302,55.4704,5.0936,0.0,0.0,False
+style,Flashy effects,manus,298,46.0499,0.6245,44.8259,47.2739,-6.3255,0.0,0.0,False
+style,Flashy effects,meku,295,47.4463,0.7257,46.024,48.8686,-3.5191,0.0004,0.0007,False
+style,Flashy effects,v0,195,47.0559,0.9156,45.2613,48.8506,-3.2153,0.0013,0.0021,False
+style,Colourful,ai_studio,250,50.3015,1.7625,46.847,53.7561,0.1711,0.8642,0.8957,False
+style,Colourful,anycoder,261,48.4882,1.9637,44.6393,52.3372,-0.7698,0.4414,0.5193,False
+style,Colourful,base44,173,51.7023,2.2793,47.2348,56.1698,0.7468,0.4552,0.5293,False
+style,Colourful,bolt,242,59.6807,1.9672,55.8249,63.5365,4.921,0.0,0.0,True
+style,Colourful,deepsite,300,56.6665,1.9618,52.8214,60.5116,3.3982,0.0007,0.0011,True
+style,Colourful,ide_agents,69,37.3623,3.6121,30.2825,44.4421,-3.4987,0.0005,0.0008,True
+style,Colourful,lovable,249,49.6764,1.7831,46.1816,53.1712,-0.1815,0.856,0.8957,False
+style,Colourful,manus,298,47.4127,1.705,44.0709,50.7545,-1.5175,0.1291,0.1635,False
+style,Colourful,meku,295,54.3471,1.962,50.5015,58.1927,2.2156,0.0267,0.0382,False
+style,Colourful,v0,195,31.7245,1.8873,28.0254,35.4236,-9.6834,0.0,0.0,True
