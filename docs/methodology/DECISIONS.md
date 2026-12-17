@@ -355,3 +355,9 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
   - a domain marked `default: ignore` counts only when a blocking rule matches;
   - click-to-load rules (`block-ctl-*`) do not count.
 - Effect on the exploration split: the tracker rate across tested apps fell from 21% to 11%. The Lovable–Bolt and Google AI Studio–Lovable contrasts keep their sign and significance.
+
+### D-042 · 2026-12-16 · adopted. Regional pass failed; the Mac mini's exit node is never switched again
+- **What happened.** The regional pass (2026-12-14) tried to switch the Mac mini's Tailscale exit node through nine Mullvad locations. No traffic ever left through Mullvad. When the script cleared the exit node at 12:23:45 EST, the machine lost its default route and was offline until it was rebooted on 2026-12-16 at 22:16 EST.
+- **Data.** Eight regions were refused by the country check, so they have no data. The "New York" run passed only because home is also in the US; it used the home connection. It is kept as `us-direct-rep2`, a repeat of `us-direct`. There are no regional results.
+- **Fix.** `vibecap geo run` now refuses a VPN region whose traffic leaves from the home address. The exit-node script is disabled.
+- **Rule.** A future regional pass must tunnel only its own browser traffic, or run on another machine. The Mac mini's network settings are not changed.

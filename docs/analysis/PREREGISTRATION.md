@@ -111,6 +111,7 @@ Missing values: an app without a value for a metric drops out of that metric onl
 Any deviation from this plan is listed here, with its date and reason, before the confirmatory results are reported.
 
 - 2026-12-14, before any confirmation-split analysis: the authorship line was corrected. The tagged version said "reviewed by the PI"; the PI delegated the choice of hypotheses and had not reviewed them. No hypothesis, test or data rule changed.
+- 2026-12-16 (Part B only): the first attempt at the regional pass collected no data from any Mullvad location (D-042). Only two US runs without a VPN exist. The design and expectations are unchanged, but the VPN traffic will be routed differently.
 
 ---
 

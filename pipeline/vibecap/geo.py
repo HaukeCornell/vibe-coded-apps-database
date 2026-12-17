@@ -7,7 +7,8 @@ endpoint, which is served from the edge nearest the exit. An app's corrected tim
 median baseline for that region. Comparisons between platforms within a region need no correction,
 because every app pays the same tunnel cost.
 
-Switching exit nodes is done by the shell orchestrator (console/geo1.sh), not here: this module only
+Never switch the Mac mini's own exit node for this: on 2026-12-14 doing so removed its default route and cut
+it off for 58 hours (D-042). Tunnel only this process's traffic. This module only
 verifies, via the trace's `loc` field, that traffic leaves from the expected country, and refuses to run
 otherwise.
 
@@ -215,6 +216,14 @@ def run_region(run: str, region: str, expect_loc: str, concurrency: int = 6, lim
     if expect_loc and tr.get("loc") != expect_loc:
         raise SystemExit(f"region {region}: traffic leaves from {tr.get('loc')} (colo {tr.get('colo')}), "
                          f"expected {expect_loc}; refusing to run")
+    # A country match is not proof of a tunnel (home is US too): a VPN region must not use the home address.
+    direct = base / "us-direct.meta.json"
+    if not region.startswith("us-direct") and direct.exists():
+        home = {x["trace"]["ip"] for x in json.loads(direct.read_text())["sessions"]}
+        home_net = {":".join(ip.split(":")[:4]) if ":" in ip else ip for ip in home}
+        ip = tr.get("ip", "")
+        if (":".join(ip.split(":")[:4]) if ":" in ip else ip) in home_net:
+            raise SystemExit(f"region {region}: traffic still leaves from the home connection; refusing to run")
     meta = {"region": region, "expect_loc": expect_loc, "trace": {k: tr.get(k) for k in ("loc", "colo", "ip", "warp")},
             "baseline_start": tunnel_baseline(15), "started_at": _now(), "n_todo": len(todo), "n_done_before": len(seen),
             "git": config.git_commit(), "user_agent": config.USER_AGENT, "concurrency": concurrency}
