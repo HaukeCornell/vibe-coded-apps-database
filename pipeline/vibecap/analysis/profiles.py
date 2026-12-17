@@ -133,7 +133,7 @@ def figure(r: pd.DataFrame, path) -> None:
                 color="white" if dark else (ink if t.stands_out else mute), fontweight="bold" if t.stands_out else "normal")
     for v, x in pos.items():
         ax.text(x + .5, -.12, v.replace("Security headers", "Security\nheaders").replace("Clean, calm look", "Clean,\ncalm look")
-                .replace("Flashy effects", "Flashy\neffects").replace("Avoids China-blocked services", "No China-\nblocked\nservices"),
+                .replace("Flashy effects", "Flashy\neffects").replace("Avoids China-blocked services", "China-safe\nservices*"),
                 ha="center", va="bottom", fontsize=11, color=ink)
     for a, b, title in heads:
         ax.plot([a + .02, b - .02], [-1.02, -1.02], color="#c9c8c3", lw=1)
@@ -144,8 +144,8 @@ def figure(r: pd.DataFrame, path) -> None:
     fig.suptitle("What each vibe-coding platform favours", x=.05, y=.985, ha="left", fontsize=17, fontweight="bold", color=ink)
     fig.text(.05, .915, "Chance (%) that a random app from this platform has more of the value than one from another hosted builder. "
              "50 = typical.\nBlue: more than typical. Red: less. Grey: no clear difference.", fontsize=11, color=ink2, va="center")
-    fig.text(.05, .025, "Exploration split, 2,332 apps (69–300 per row); speed from 50 apps per platform, loaded from the US. "
-             "Clear = at least 5 points from 50 and FDR-adjusted p < .05.\nClean look is adjusted for the amount of text. "
+    fig.text(.05, .042, "Exploration split, 2,332 apps (69–300 per row); speed from 50 apps per platform, loaded from the US. "
+             "Clear = at least 5 points from 50 and FDR-adjusted p < .05.\n*Loads nothing from services blocked in China; not tested there. Clean look is adjusted for the amount of text.\n"
              "Differences reflect platform defaults and also what people build and where they host it.", fontsize=9.5, color=mute, va="center")
-    fig.subplots_adjust(left=.03, right=.985, top=.885, bottom=.06)
+    fig.subplots_adjust(left=.03, right=.985, top=.885, bottom=.085)
     fig.savefig(path, dpi=170, facecolor="white"); plt.close(fig)

@@ -55,7 +55,7 @@ The score is the chance that a random app from the platform has more of the valu
 | Accessibility | Lighthouse accessibility score, axe rules violated, any serious violation |
 | Privacy | tracker before interaction, third-party cookie |
 | Robustness | console error, failed request, blank without JavaScript |
-| No China-blocked services | loads nothing from Google, Meta, X, YouTube or Hugging Face |
+| China-safe services (avoids China-blocked services) | loads nothing from Google, Meta, X, YouTube or Hugging Face |
 | Speed | time to first byte and largest contentful paint; 50 apps per platform, two loads from the US |
 | Security headers | Content-Security-Policy, HSTS |
 | Clean, calm look | contour density and JPEG size (UIM 3.2.0), adjusted for amount of visible text |
