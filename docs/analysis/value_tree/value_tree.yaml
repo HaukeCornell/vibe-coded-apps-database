@@ -1,0 +1,92 @@
+# Value tree, draft 1 (2026-12-17). Single source for both figures and for the profile scores.
+# value -> norm -> measures. status: now = in the data and audited | build = evidence is archived, detector to be written
+#                                    human = needs human coding or a check against human labels first
+# relation (van de Poel 2013, as listed in Aizenberg & van den Hoven 2020): means | contributes | enables | removes obstacle
+# components: column -> sign (+1: more of it is more of the norm). host: true = mostly decided by the hosting provider.
+version: draft-1
+values:
+  - value: Universal usability
+    definition: Everyone can use the app, whatever their abilities, device or connection.
+    source: "VSD list (Friedman, Kahn & Borning); W3C Ethical Web Principles 2.4"
+    norms:
+      - {norm: Accessible to people with disabilities, short: Accessible, relation: means, status: now,
+         measures: "Lighthouse accessibility score; axe rules violated; any serious violation",
+         components: {lh_a11y_mobile: 1, axe_rules: -1, a11y_any_serious: -1}}
+      - {norm: Loads fast, short: Fast, relation: contributes, status: now, host: true,
+         measures: "time to first byte; largest contentful paint", components: {ttfb: -1, lcp: -1}}
+      - {norm: Works on basic devices and browsers, short: Basic\ndevices, relation: means, status: now,
+         measures: "JavaScript size; page not blank without JavaScript", components: {kb_js: -1, jsoff_blank: -1}}
+      - {norm: Runs without errors, short: Error-free, relation: removes obstacle, status: now,
+         measures: "uncaught script error; failed request to the app's own server", components: {strict_exception: -1, strict_failed: -1}}
+  - value: Cosmopolitanism
+    definition: People in every country and language are equal users of one web.
+    source: "W3C Ethical Web Principles 2.1 and 2.4; Stanford Encyclopedia of Philosophy, 'Cosmopolitanism'. Not in the VSD list: our addition"
+    norms:
+      - {norm: Reachable from every country, short: Reachable\neverywhere, relation: means, status: now,
+         measures: "loads no service blocked in mainland China (Google Fonts left out); other countries to add",
+         components: {cn_beyond_fonts: -1}}
+      - {norm: Speaks the visitor's language, short: Languages, relation: means, status: build,
+         measures: "declared language matches the text; language switcher; translated versions"}
+      - {norm: Treats no single country as the default, short: No default\ncountry, relation: contributes, status: build,
+         measures: "currency, date, phone and address formats against the page's language"}
+  - value: Privacy
+    definition: Visitors decide what others learn about them.
+    source: "VSD list; W3C Ethical Web Principles 2.5"
+    norms:
+      - {norm: Does not track before asking, short: "No\ntracking", relation: means, status: now,
+         measures: "tracker before any interaction; third-party cookie before any interaction",
+         components: {any_tracker: -1, third_party_cookie: -1}}
+      - {norm: Protects visitors' data from attack, short: Protected, relation: enables, status: now, host: true,
+         measures: "Content-Security-Policy header; HSTS header", components: {no_csp: -1, no_hsts: -1}}
+      - {norm: Collects only what it needs, short: Collects little, relation: means, status: human,
+         measures: "personal data fields asked for, judged against the app's purpose"}
+  - value: Autonomy
+    definition: Visitors act on their own reasons, without pressure or tricks.
+    source: "VSD list; Mathur, Mayer & Kshirsagar 2021; W3C Ethical Web Principles 2.8 and 2.12"
+    norms:
+      - {norm: Does not pressure or trick visitors, short: No dark\npatterns, relation: removes obstacle, status: human,
+         measures: "dark patterns by Gray et al. 2024 category; false urgency and scarcity; pre-ticked boxes"}
+      - {norm: Respects visitors' attention, short: Attention, relation: contributes, status: build,
+         measures: "autoplay; pop-up on arrival; endless animation; respects the reduced-motion setting"}
+  - value: Honesty
+    definition: The app is truthful about what it is, what it claims and who is behind it.
+    source: "Draws on Trust and Accountability in the VSD list; W3C Ethical Web Principles 2.7"
+    norms:
+      - {norm: Makes no invented claims, short: No invented\nclaims, relation: means, status: human,
+         measures: "user counts, testimonials and stock names with no evidence; leftover placeholder text"}
+      - {norm: Says who is responsible, short: Names who\nis responsible, relation: enables, status: build,
+         measures: "contact details; privacy policy and terms that open"}
+      - {norm: Says that it was made with AI, short: Says it is\nAI-made, relation: means, status: build,
+         measures: "builder badge or AI statement on the page"}
+  - value: Environmental sustainability
+    definition: The app meets its purpose with as little energy and material as possible.
+    source: "VSD list; W3C Ethical Web Principles 2.9"
+    norms:
+      - {norm: Sends little data, short: Sends\nlittle data, relation: means, status: now,
+         measures: "page weight; number of requests", components: {kb_transferred: -1, requests: -1}}
+      - {norm: Wastes nothing it sends, short: No waste, relation: means, status: build,
+         measures: "unused JavaScript and CSS; oversized or uncompressed images"}
+  - value: Freedom from bias
+    definition: No group is left out or treated as the exception.
+    source: "VSD list (Friedman & Nissenbaum 1996)"
+    norms:
+      - {norm: Shows people in their diversity, short: Diverse\npeople, relation: means, status: human,
+         measures: "who appears in images, as perceived by coders, reported only in aggregate"}
+      - {norm: Assumes no default person, short: No default\nperson, relation: contributes, status: human,
+         measures: "names of example people; gendered wording"}
+  - value: Aesthetics
+    kind: style
+    definition: The app is worth looking at. Norms here are rival schools of taste, not better or worse.
+    source: "van de Poel 2024 uses aesthetics as his example; Lavie & Tractinsky 2004; Moshagen & Thielsch 2010 (VisAWI)"
+    norms:
+      - {norm: Clean and simple, short: Clean, relation: contributes, status: now,
+         measures: "contour density; JPEG size; both for the amount of text on the page", components: {m2_adj: -1, m4_adj: -1}}
+      - {norm: Expressive and flashy, short: Flashy, relation: contributes, status: now,
+         measures: "gradients; gradient text; glass blur; animation; motion library; 3D or canvas",
+         components: {fx_gradient: 1, fx_gradient_text: 1, fx_blur_glass: 1, fx_animation: 1, fx_motion_lib: 1, fx_3d: 1}}
+      - {norm: Colourful, short: Colourful, relation: contributes, status: now,
+         measures: "colourfulness (Hasler & Süsstrunk 2003)", components: {m15_0: 1}}
+      - {norm: Well crafted, short: Crafted, relation: contributes, status: build,
+         measures: "consistent fonts, type sizes, spacing and colours"}
+      - {norm: Distinctive, short: Distinctive, relation: contributes, status: build,
+         measures: "visual distance from the builder's blank template and from its other apps"}

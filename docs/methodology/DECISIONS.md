@@ -368,3 +368,14 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - **Hosting is shown separately.** Speed and security headers mostly reflect where an app is hosted.
 - **New measure.** `effects.py` (effects-2) counts visual effects only if the CSS selector matches an element on the page. The first version also counted unused toast-notification CSS and a password-manager rule, and was discarded.
 - **Clean look** is adjusted for the amount of visible text, because sparse pages otherwise score as clean (Spearman 0.59 between contour density and visible words).
+
+### D-044 · 2026-12-17 · draft, awaiting the PI. A value tree comes before any further analysis
+- **Why.** The PI wants every reported number tied to a value, through a norm, to concrete measures, following van de Poel's values hierarchy and Flanagan & Nissenbaum's Values at Play. This step is a key contribution of the paper.
+- **Draft.** Eight values, 24 norms, in `docs/analysis/value_tree/value_tree.yaml`. Eleven norms are measured now, eight need a detector, and five need human coding.
+- **Rules.** One home per measure; norms are reported, not averaged into a value score; aesthetic norms have no good or bad direction; new measures are screened on pooled rates only.
+- **"China-safe services"** becomes the norm "Reachable from every country" under cosmopolitanism.
+
+### D-045 · 2026-12-17 · adopted. Two first-version measures corrected
+- **Failed requests and console errors** counted analytics beacons, aborted calls, third-party failures and requests our own crawler blocked. They are replaced by failures of the app's own server and uncaught script errors, on the desktop visit.
+- **China-blocked services** no longer count Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`). GreatFire lists them as not blocked (tested 2026-11-18), although other sources report unreliable access. To be checked from inside China.
+- **Effect.** The Robustness and China-safe columns of the first value profiles are withdrawn. `core_v1` still reports the old measures.

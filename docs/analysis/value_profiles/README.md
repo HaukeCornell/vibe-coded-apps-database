@@ -2,6 +2,10 @@
 
 *2026-12-17. Exploration split only: 2,332 apps, 10 groups. The other 70% of the data has not been analysed. Exploratory: no hypothesis was fixed in advance.*
 
+> **Superseded on 2026-12-17 by the [value tree](../value_tree/README.md).** Two columns here are wrong and should not be quoted:
+> - **Robustness** counted analytics beacons, aborted calls and videos our own crawler blocked. With a strict definition, errors do not separate platforms.
+> - **China-safe services** mostly counted Google Fonts, which GreatFire lists as not blocked in China. The statements below about Google AI Studio, Meku, Bolt and v0 on this measure do not hold.
+
 ![Value profiles](value_profiles.png)
 
 ## What each platform favours and neglects

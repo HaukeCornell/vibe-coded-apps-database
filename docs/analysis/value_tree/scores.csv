@@ -1,0 +1,111 @@
+value,norm,grp,n,score,se,lo,hi,z,p,q,stands_out
+Universal usability,Accessible to people with disabilities,ai_studio,250,61.227,1.405,58.474,63.98,7.993,0.0,0.0,True
+Universal usability,Accessible to people with disabilities,anycoder,261,47.222,1.606,44.075,50.37,-1.73,0.084,0.11,False
+Universal usability,Accessible to people with disabilities,base44,173,51.863,1.536,48.853,54.872,1.213,0.225,0.272,False
+Universal usability,Accessible to people with disabilities,bolt,242,50.813,1.487,47.899,53.727,0.547,0.584,0.656,False
+Universal usability,Accessible to people with disabilities,deepsite,300,32.925,1.178,30.617,35.233,-14.499,0.0,0.0,True
+Universal usability,Accessible to people with disabilities,ide_agents,69,59.577,2.696,54.292,64.861,3.552,0.0,0.001,True
+Universal usability,Accessible to people with disabilities,lovable,249,49.733,1.367,47.054,52.412,-0.195,0.845,0.872,False
+Universal usability,Accessible to people with disabilities,manus,298,51.748,1.25,49.298,54.198,1.398,0.162,0.202,False
+Universal usability,Accessible to people with disabilities,meku,295,46.328,1.406,43.572,49.084,-2.612,0.009,0.014,False
+Universal usability,Accessible to people with disabilities,v0,195,58.141,1.466,55.267,61.014,5.553,0.0,0.0,True
+Universal usability,Loads fast,ai_studio,50,78.893,1.824,75.317,82.468,15.838,0.0,0.0,True
+Universal usability,Loads fast,anycoder,50,77.637,1.762,74.184,81.09,15.687,0.0,0.0,True
+Universal usability,Loads fast,base44,50,22.567,2.047,18.554,26.579,-13.401,0.0,0.0,True
+Universal usability,Loads fast,bolt,50,44.272,2.829,38.727,49.818,-2.024,0.043,0.06,False
+Universal usability,Loads fast,deepsite,49,74.068,1.787,70.566,77.57,13.471,0.0,0.0,True
+Universal usability,Loads fast,ide_agents,50,54.694,4.038,46.78,62.608,1.163,0.245,0.293,False
+Universal usability,Loads fast,lovable,50,26.036,3.066,20.026,32.046,-7.815,0.0,0.0,True
+Universal usability,Loads fast,manus,50,11.111,1.607,7.961,14.26,-24.204,0.0,0.0,True
+Universal usability,Loads fast,meku,50,41.758,1.548,38.724,44.791,-5.325,0.0,0.0,True
+Universal usability,Loads fast,v0,50,73.659,2.521,68.717,78.6,9.384,0.0,0.0,True
+Universal usability,Works on basic devices and browsers,ai_studio,250,53.553,1.296,51.012,56.093,2.74,0.006,0.01,False
+Universal usability,Works on basic devices and browsers,anycoder,261,82.281,0.674,80.961,83.602,47.922,0.0,0.0,True
+Universal usability,Works on basic devices and browsers,base44,173,46.694,1.101,44.537,48.851,-3.004,0.003,0.004,False
+Universal usability,Works on basic devices and browsers,bolt,242,40.142,1.112,37.961,42.322,-8.862,0.0,0.0,True
+Universal usability,Works on basic devices and browsers,deepsite,300,62.958,0.763,61.464,64.453,16.994,0.0,0.0,True
+Universal usability,Works on basic devices and browsers,ide_agents,69,49.293,2.49,44.412,54.173,-0.284,0.776,0.829,False
+Universal usability,Works on basic devices and browsers,lovable,249,30.897,1.124,28.693,33.1,-16.992,0.0,0.0,True
+Universal usability,Works on basic devices and browsers,manus,298,42.976,1.283,40.461,45.49,-5.475,0.0,0.0,True
+Universal usability,Works on basic devices and browsers,meku,295,35.798,0.648,34.527,37.069,-21.901,0.0,0.0,True
+Universal usability,Works on basic devices and browsers,v0,195,54.702,1.056,52.632,56.772,4.452,0.0,0.0,False
+Universal usability,Runs without errors,ai_studio,250,48.603,0.574,47.478,49.728,-2.433,0.015,0.022,False
+Universal usability,Runs without errors,anycoder,261,50.596,0.413,49.787,51.405,1.445,0.148,0.188,False
+Universal usability,Runs without errors,base44,173,51.941,0.284,51.384,52.497,6.835,0.0,0.0,False
+Universal usability,Runs without errors,bolt,242,51.499,0.347,50.818,52.179,4.318,0.0,0.0,False
+Universal usability,Runs without errors,deepsite,300,47.085,0.612,45.885,48.284,-4.763,0.0,0.0,False
+Universal usability,Runs without errors,ide_agents,69,50.347,0.787,48.805,51.889,0.441,0.659,0.718,False
+Universal usability,Runs without errors,lovable,249,50.508,0.44,49.645,51.371,1.154,0.248,0.294,False
+Universal usability,Runs without errors,manus,298,52.145,0.225,51.704,52.587,9.522,0.0,0.0,False
+Universal usability,Runs without errors,meku,295,49.377,0.48,48.437,50.318,-1.298,0.194,0.238,False
+Universal usability,Runs without errors,v0,195,48.246,0.72,46.834,49.657,-2.436,0.015,0.022,False
+Cosmopolitanism,Reachable from every country,ai_studio,250,47.739,1.231,45.326,50.151,-1.837,0.066,0.09,False
+Cosmopolitanism,Reachable from every country,anycoder,261,55.914,0.667,54.607,57.222,8.866,0.0,0.0,True
+Cosmopolitanism,Reachable from every country,base44,173,56.338,0.657,55.051,57.625,9.653,0.0,0.0,True
+Cosmopolitanism,Reachable from every country,bolt,242,52.292,1.031,50.272,54.313,2.223,0.026,0.037,False
+Cosmopolitanism,Reachable from every country,deepsite,300,30.264,1.553,27.22,33.307,-12.712,0.0,0.0,True
+Cosmopolitanism,Reachable from every country,ide_agents,69,49.543,2.164,45.303,53.784,-0.211,0.833,0.872,False
+Cosmopolitanism,Reachable from every country,lovable,249,40.922,1.509,37.964,43.879,-6.017,0.0,0.0,True
+Cosmopolitanism,Reachable from every country,manus,298,54.618,0.746,53.156,56.081,6.188,0.0,0.0,False
+Cosmopolitanism,Reachable from every country,meku,295,57.448,0.412,56.64,58.255,18.076,0.0,0.0,True
+Cosmopolitanism,Reachable from every country,v0,195,54.465,0.857,52.786,56.145,5.21,0.0,0.0,False
+Privacy,Does not track before asking,ai_studio,250,52.807,0.461,51.904,53.711,6.091,0.0,0.0,False
+Privacy,Does not track before asking,anycoder,261,54.274,0.242,53.801,54.748,17.695,0.0,0.0,False
+Privacy,Does not track before asking,base44,173,53.569,0.419,52.748,54.39,8.521,0.0,0.0,False
+Privacy,Does not track before asking,bolt,242,47.99,0.761,46.499,49.481,-2.642,0.008,0.013,False
+Privacy,Does not track before asking,deepsite,300,53.632,0.344,52.959,54.306,10.571,0.0,0.0,False
+Privacy,Does not track before asking,ide_agents,69,48.098,1.433,45.29,50.907,-1.327,0.184,0.228,False
+Privacy,Does not track before asking,lovable,249,41.054,1.186,38.73,43.378,-7.545,0.0,0.0,True
+Privacy,Does not track before asking,manus,298,40.886,0.712,39.491,42.281,-12.809,0.0,0.0,True
+Privacy,Does not track before asking,meku,295,54.001,0.31,53.393,54.608,12.91,0.0,0.0,False
+Privacy,Does not track before asking,v0,195,51.786,0.596,50.619,52.953,2.999,0.003,0.004,False
+Privacy,Protects visitors' data from attack,ai_studio,250,52.172,0.237,51.708,52.635,9.179,0.0,0.0,False
+Privacy,Protects visitors' data from attack,anycoder,261,51.722,0.161,51.406,52.037,10.69,0.0,0.0,False
+Privacy,Protects visitors' data from attack,base44,173,62.777,0.968,60.879,64.674,13.194,0.0,0.0,True
+Privacy,Protects visitors' data from attack,bolt,242,51.373,0.487,50.418,52.328,2.818,0.005,0.008,False
+Privacy,Protects visitors' data from attack,deepsite,300,51.722,0.161,51.406,52.037,10.69,0.0,0.0,False
+Privacy,Protects visitors' data from attack,ide_agents,69,47.183,1.545,44.155,50.211,-1.824,0.068,0.091,False
+Privacy,Protects visitors' data from attack,lovable,249,51.948,0.487,50.993,52.902,3.999,0.0,0.0,False
+Privacy,Protects visitors' data from attack,manus,298,51.816,0.21,51.404,52.228,8.642,0.0,0.0,False
+Privacy,Protects visitors' data from attack,meku,295,23.597,0.161,23.281,23.912,-163.941,0.0,0.0,True
+Privacy,Protects visitors' data from attack,v0,195,52.875,0.459,51.975,53.776,6.26,0.0,0.0,False
+Environmental sustainability,Sends little data,ai_studio,250,39.528,1.571,36.448,42.608,-6.664,0.0,0.0,True
+Environmental sustainability,Sends little data,anycoder,261,76.957,1.323,74.363,79.551,20.37,0.0,0.0,True
+Environmental sustainability,Sends little data,base44,173,44.3,1.871,40.632,47.968,-3.046,0.002,0.004,True
+Environmental sustainability,Sends little data,bolt,242,70.776,1.777,67.293,74.259,11.691,0.0,0.0,True
+Environmental sustainability,Sends little data,deepsite,300,58.466,1.373,55.775,61.157,6.167,0.0,0.0,True
+Environmental sustainability,Sends little data,ide_agents,69,49.326,3.429,42.606,56.047,-0.196,0.844,0.872,False
+Environmental sustainability,Sends little data,lovable,249,34.853,1.702,31.517,38.189,-8.9,0.0,0.0,True
+Environmental sustainability,Sends little data,manus,298,35.695,1.379,32.993,38.398,-10.373,0.0,0.0,True
+Environmental sustainability,Sends little data,meku,295,48.07,1.078,45.957,50.183,-1.79,0.073,0.097,False
+Environmental sustainability,Sends little data,v0,195,41.354,1.755,37.915,44.793,-4.928,0.0,0.0,True
+Aesthetics,Clean and simple,ai_studio,250,39.304,1.951,35.479,43.128,-5.482,0.0,0.0,True
+Aesthetics,Clean and simple,anycoder,261,53.515,1.817,49.953,57.077,1.934,0.053,0.073,False
+Aesthetics,Clean and simple,base44,173,50.871,2.059,46.835,54.908,0.423,0.672,0.725,False
+Aesthetics,Clean and simple,bolt,242,48.844,1.748,45.418,52.27,-0.661,0.508,0.577,False
+Aesthetics,Clean and simple,deepsite,300,46.932,1.934,43.141,50.722,-1.586,0.113,0.146,False
+Aesthetics,Clean and simple,ide_agents,69,51.848,4.005,43.998,59.699,0.461,0.645,0.709,False
+Aesthetics,Clean and simple,lovable,249,50.307,1.789,46.8,53.813,0.171,0.864,0.872,False
+Aesthetics,Clean and simple,manus,298,46.627,1.664,43.365,49.889,-2.026,0.043,0.06,False
+Aesthetics,Clean and simple,meku,295,50.777,1.629,47.584,53.969,0.477,0.633,0.704,False
+Aesthetics,Clean and simple,v0,195,62.823,1.868,59.163,66.484,6.865,0.0,0.0,True
+Aesthetics,Expressive and flashy,ai_studio,250,50.026,0.792,48.474,51.578,0.033,0.974,0.974,False
+Aesthetics,Expressive and flashy,anycoder,261,51.842,0.754,50.365,53.319,2.444,0.015,0.022,False
+Aesthetics,Expressive and flashy,base44,173,54.747,0.957,52.871,56.622,4.961,0.0,0.0,False
+Aesthetics,Expressive and flashy,bolt,242,53.832,0.822,52.221,55.443,4.662,0.0,0.0,False
+Aesthetics,Expressive and flashy,deepsite,300,45.051,0.735,43.61,46.492,-6.73,0.0,0.0,False
+Aesthetics,Expressive and flashy,ide_agents,69,48.71,1.492,45.786,51.633,-0.865,0.387,0.453,False
+Aesthetics,Expressive and flashy,lovable,249,53.95,0.839,52.305,55.596,4.706,0.0,0.0,False
+Aesthetics,Expressive and flashy,manus,298,46.05,0.634,44.807,47.293,-6.229,0.0,0.0,False
+Aesthetics,Expressive and flashy,meku,295,47.446,0.666,46.142,48.751,-3.837,0.0,0.0,False
+Aesthetics,Expressive and flashy,v0,195,47.056,0.911,45.271,48.841,-3.233,0.001,0.002,False
+Aesthetics,Colourful,ai_studio,250,50.302,1.743,46.886,53.717,0.173,0.863,0.872,False
+Aesthetics,Colourful,anycoder,261,48.488,2.084,44.403,52.574,-0.725,0.468,0.537,False
+Aesthetics,Colourful,base44,173,51.702,2.263,47.266,56.138,0.752,0.452,0.523,False
+Aesthetics,Colourful,bolt,242,59.681,1.809,56.134,63.227,5.35,0.0,0.0,True
+Aesthetics,Colourful,deepsite,300,56.667,1.92,52.903,60.43,3.472,0.001,0.001,True
+Aesthetics,Colourful,ide_agents,69,37.362,3.45,30.601,44.123,-3.664,0.0,0.0,True
+Aesthetics,Colourful,lovable,249,49.676,1.843,46.064,53.289,-0.176,0.861,0.872,False
+Aesthetics,Colourful,manus,298,47.413,1.727,44.028,50.797,-1.498,0.134,0.171,False
+Aesthetics,Colourful,meku,295,54.347,1.783,50.852,57.842,2.438,0.015,0.022,False
+Aesthetics,Colourful,v0,195,31.725,1.948,27.906,35.543,-9.381,0.0,0.0,True

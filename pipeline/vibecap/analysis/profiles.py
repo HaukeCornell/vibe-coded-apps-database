@@ -71,14 +71,15 @@ def _scores(data: dict[str, dict[str, np.ndarray]], groups: list[str]) -> dict[s
     return {g: 100 * float(np.mean(v)) if v else np.nan for g, v in out.items()}
 
 
-def compute(d: pd.DataFrame, speed: pd.DataFrame, boot: int = 500, seed: int = 20261217) -> pd.DataFrame:
+def compute(d: pd.DataFrame, speed: pd.DataFrame, boot: int = 500, seed: int = 20261217,
+            values: dict | None = None) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     n = d["grp"].value_counts()
     groups = sorted(g for g in n.index if n[g] >= core.MIN_N and g not in core.WRAPPED)
     sp = speed.groupby(["app_id", "grp"], as_index=False)[["ttfb", "lcp"]].mean()
     rows = []
-    for value, (panel, comps) in VALUES.items():
-        src = sp if value == "Speed" else d
+    for value, (panel, comps) in (values or VALUES).items():
+        src = sp if "ttfb" in comps else d
         by = {g: x for g, x in src[src["grp"].isin(groups)].groupby("grp")}
         arr = {g: x[list(comps)].to_numpy(float) * np.array(list(comps.values())) for g, x in by.items()}
 

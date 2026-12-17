@@ -1,0 +1,134 @@
+"""Draws the two value-tree figures from docs/analysis/value_tree/value_tree.yaml.
+
+1. value_tree.png: value -> norm -> measures, with what can be measured today.
+2. value_profiles_by_value.png: exploration-split scores per platform, every column under its value.
+Run from pipeline/: PYTHONPATH=. .venv/bin/python tools/value_tree.py   (needs tools/value_tree_audit.py first)
+"""
+import textwrap
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+import yaml
+from matplotlib.colors import LinearSegmentedColormap, Normalize
+
+from vibecap import config
+from vibecap.analysis import profiles as P
+
+OUT = Path(__file__).resolve().parents[2] / "docs/analysis/value_tree"
+INK, INK2, MUTE, LINE = "#191919", "#52514e", "#8a8984", "#c9c8c3"
+MARK = {"now": dict(marker="o", mfc="#257de0", mec="#257de0"), "build": dict(marker="o", mfc="white", mec="#257de0"),
+        "human": dict(marker="D", mfc="white", mec="#c2500f")}
+MARK_TXT = {"now": "Measured now", "build": "Evidence archived, detector still to build", "human": "Needs human coding or a check against it"}
+NAMES = {"ai_studio": "Google AI Studio", "lovable": "Lovable", "bolt": "Bolt", "v0": "v0", "base44": "Base44", "manus": "Manus",
+         "meku": "Meku", "deepsite": "DeepSite", "anycoder": "AnyCoder", P.IDE: "IDE agents"}
+plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "sans-serif"]})
+
+
+def wrap(s, n):
+    return "\n".join(textwrap.wrap(s, n))
+
+
+def tree_figure(tree):
+    n_rows = sum(len(v["norms"]) for v in tree) + .55 * len(tree)
+    fig, ax = plt.subplots(figsize=(15, .6 * n_rows + 1.3))
+    y = 0.0
+    for v in tree:
+        n = len(v["norms"])
+        mid = y + (n - 1) / 2
+        style = v.get("kind") == "style"
+        ax.add_patch(plt.Rectangle((0, y - .45), 3.35, n - .1, fc="#f1eefb" if style else "#eaf2fc", ec="none"))
+        d = wrap(v["definition"], 40)
+        k = d.count("\n") + 1
+        top = mid - (.42 + .29 * k) / 2
+        ax.text(.12, top, v["value"], fontsize=13.5, fontweight="bold", color=INK, va="top")
+        ax.text(.12, top + .44, d, fontsize=9.3, color=INK2, va="top", linespacing=1.25)
+        for i, m in enumerate(v["norms"]):
+            yy = y + i
+            ax.plot([3.35, 3.6, 3.6, 3.85], [mid, mid, yy, yy], color=LINE, lw=1.2, solid_joinstyle="round", zorder=0)
+            ax.text(3.92, yy, m["norm"], fontsize=12, color=INK, va="center")
+            ax.plot([7.5, 7.8], [yy, yy], color=LINE, lw=1.2, zorder=0)
+            ax.plot([7.95], [yy], ms=8.5, mew=1.6, ls="", **MARK[m["status"]])
+            ax.text(8.15, yy, wrap(m["measures"].replace(";", ","), 74) + (" *" if m.get("host") else ""), fontsize=10.3, color=INK2, va="center", linespacing=1.2)
+        y += n + .55
+    for x, a, b in ((.12, "Value", "why it matters"), (3.92, "Norm", "what an app should do or be"), (8.15, "Measures", "what we observe on the page")):
+        ax.text(x, -1.0, a, fontsize=13, fontweight="bold", color=INK, va="center")
+        ax.text(x + {"Value": .68, "Norm": .68, "Measures": 1.15}[a], -1.0, b, fontsize=11, color=MUTE, va="center")
+    lx = .2
+    for k, w in (("now", 1.75), ("build", 3.75), ("human", 3.75)):
+        ax.plot([lx], [y + .05], ms=8.5, mew=1.6, ls="", **MARK[k])
+        ax.text(lx + .16, y + .05, MARK_TXT[k], fontsize=10.5, color=INK2, va="center")
+        lx += w
+    ax.text(lx, y + .05, "* mostly decided by the host", fontsize=10.5, color=INK2, va="center")
+    ax.set_xlim(0, 14); ax.set_ylim(y + .5, -1.4); ax.axis("off")
+    fig.savefig(OUT / "value_tree.png", dpi=170, bbox_inches="tight", facecolor="white")
+
+
+def profile_figure(tree, r):
+    ethic = LinearSegmentedColormap.from_list("e", ["#c0392f", "#e58a80", "#efefef", "#84b9f3", "#1f63c0"])
+    style = LinearSegmentedColormap.from_list("s", ["#8a5a00", "#d9b36a", "#efefef", "#a99be8", "#5a3fc8"])
+    norm = Normalize(20, 80, clip=True)
+    rows = [g for g in P.ORDER if g in set(r["grp"])]
+    s = r.set_index(["value", "grp"])
+    fig, ax = plt.subplots(figsize=(17.5, 7.8))
+    x = 0.0
+    for v in tree:
+        ms = [m for m in v["norms"] if m["status"] == "now"]
+        w = max(1.12 * len(ms), 1.75 if ms else 1.45)
+        cw = w / max(len(ms), 1)
+        ax.plot([x + .03, x + w - .03], [-1.12, -1.12], color=MUTE, lw=1.2)
+        ax.text(x + w / 2, -1.22, v["value"].replace("Environmental ", "Environmental\n").replace("Freedom ", "Freedom\n"), ha="center", va="bottom",
+                fontsize=11.5, fontweight="bold", color=INK if ms else MUTE)
+        if not ms:
+            ax.add_patch(plt.Rectangle((x + .03, .03), w - .06, len(rows) + .29, fc="none", ec=LINE, lw=1, ls=(0, (3, 3))))
+            ax.text(x + w / 2, len(rows) / 2, "not measured yet", rotation=90, ha="center", va="center", fontsize=11, color=MUTE)
+        for i, m in enumerate(ms):
+            xx = x + i * cw
+            ax.text(xx + cw / 2, -.1, m["short"] + ("*" if m.get("host") else ""), ha="center", va="bottom", fontsize=10.5, color=INK2, linespacing=1.1)
+            for j, g in enumerate(rows):
+                t = s.loc[(m["norm"], g)]
+                yy = j + (.35 if g == P.IDE else 0)
+                c = (style if v.get("kind") == "style" else ethic)(norm(t.score)) if t.stands_out else "#f7f7f5"
+                ax.add_patch(plt.Rectangle((xx + .02, yy + .03), cw - .04, .94, color=c, lw=0))
+                strong = t.stands_out and (t.score < 30 or t.score > 70)
+                ax.text(xx + cw / 2, yy + .5, f"{t.score:.0f}", ha="center", va="center", fontsize=13,
+                        color="white" if strong else INK if t.stands_out else MUTE, fontweight="bold" if t.stands_out else "normal")
+        x += w + .22
+    for j, g in enumerate(rows):
+        ax.text(-.12, j + .5 + (.35 if g == P.IDE else 0), NAMES[g], ha="right", va="center", fontsize=12.5, color=INK)
+    b = len(rows) + .95
+    for x0, cm, lo, hi in ((0, ethic, "less of it", "more of it"), (6.2, style, "less of this style", "more of this style")):
+        for i, q in enumerate((25, 35, 50, 65, 75)):
+            ax.add_patch(plt.Rectangle((x0 + 1.3 + i * .42, b), .4, .34, color=cm(norm(q)), lw=0))
+        ax.text(x0 + 1.22, b + .17, lo, ha="right", va="center", fontsize=10.5, color=INK2)
+        ax.text(x0 + 3.48, b + .17, hi, ha="left", va="center", fontsize=10.5, color=INK2)
+    ax.text(0, b + .95, "Score: chance (%) that a random app from this platform has more of it than one from another builder; 50 = typical. "
+            "Coloured = clear difference.\n* mostly decided by the host. Exploration split, 2,332 apps; speed from 50 apps per platform. Preview of the "
+            "format: the value tree is not final.", fontsize=10.5, color=INK2, va="top", linespacing=1.4)
+    ax.set_xlim(-2, x); ax.set_ylim(b + 2, -2.3); ax.axis("off")
+    fig.savefig(OUT / "value_profiles_by_value.png", dpi=170, bbox_inches="tight", facecolor="white")
+
+
+def main():
+    tree = yaml.safe_load((OUT / "value_tree.yaml").read_text())["values"]
+    for v in tree:
+        for m in v["norms"]:
+            m["short"] = m["short"].replace("\\n", "\n")
+    used = [c for v in tree for m in v["norms"] for c in m.get("components", {})]
+    assert len(used) == len(set(used)), "a measure may serve only one norm"
+    tree_figure(tree)
+    d = pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "explore_frame.parquet")
+    assert set(d["split"]) == {"explore"}
+    d = d.merge(pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "strict_flags.parquet").drop(columns="why"), on="capture_id", validate="1:1")
+    vals = {m["norm"]: (v["value"], m["components"]) for v in tree for m in v["norms"] if m["status"] == "now"}
+    r = P.compute(d, P.load_speed(), values=vals)
+    r.rename(columns={"panel": "value", "value": "norm"}).round(3).to_csv(OUT / "scores.csv", index=False)
+    profile_figure(tree, r)
+    r["s"] = r["score"].round(0).astype(int).astype(str) + r["stands_out"].map({True: "*", False: ""})
+    print(r.pivot(index="grp", columns="value", values="s")[list(vals)].T.to_string())
+
+
+if __name__ == "__main__":
+    main()
