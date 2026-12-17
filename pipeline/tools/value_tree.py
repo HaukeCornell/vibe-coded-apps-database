@@ -20,8 +20,8 @@ from vibecap.analysis import profiles as P
 OUT = Path(__file__).resolve().parents[2] / "docs/analysis/value_tree"
 INK, INK2, MUTE, LINE = "#191919", "#52514e", "#8a8984", "#c9c8c3"
 MARK = {"now": dict(marker="o", mfc="#257de0", mec="#257de0"), "build": dict(marker="o", mfc="white", mec="#257de0"),
-        "human": dict(marker="D", mfc="white", mec="#c2500f")}
-MARK_TXT = {"now": "Measured now", "build": "Evidence archived, detector still to build", "human": "Needs human coding or a check against it"}
+        "human": dict(marker="D", mfc="white", mec="#c2500f"), "terms": dict(marker="s", mfc="white", mec="#5b7f2b")}
+MARK_TXT = {"now": "Measured now", "build": "Detector to build or validate", "human": "Needs human coding", "terms": "Read from the platform's terms"}
 NAMES = {"ai_studio": "Google AI Studio", "lovable": "Lovable", "bolt": "Bolt", "v0": "v0", "base44": "Base44", "manus": "Manus",
          "meku": "Meku", "deepsite": "DeepSite", "anycoder": "AnyCoder", P.IDE: "IDE agents"}
 plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "sans-serif"]})
@@ -44,7 +44,7 @@ def tree_figure(tree):
         k = d.count("\n") + 1
         top = mid - (.42 + .29 * k) / 2
         ax.text(.12, top, v["value"], fontsize=13.5, fontweight="bold", color=INK, va="top")
-        ax.text(.12, top + .44, d, fontsize=9.3, color=INK2, va="top", linespacing=1.25)
+        ax.text(.12, top + .5, d, fontsize=9.3, color=INK2, va="top", linespacing=1.25)
         for i, m in enumerate(v["norms"]):
             yy = y + i
             ax.plot([3.35, 3.6, 3.6, 3.85], [mid, mid, yy, yy], color=LINE, lw=1.2, solid_joinstyle="round", zorder=0)
@@ -57,7 +57,7 @@ def tree_figure(tree):
         ax.text(x, -1.0, a, fontsize=13, fontweight="bold", color=INK, va="center")
         ax.text(x + {"Value": .68, "Norm": .68, "Measures": 1.15}[a], -1.0, b, fontsize=11, color=MUTE, va="center")
     lx = .2
-    for k, w in (("now", 1.75), ("build", 3.75), ("human", 3.75)):
+    for k, w in (("now", 1.75), ("build", 2.75), ("human", 2.2), ("terms", 2.75)):
         ax.plot([lx], [y + .05], ms=8.5, mew=1.6, ls="", **MARK[k])
         ax.text(lx + .16, y + .05, MARK_TXT[k], fontsize=10.5, color=INK2, va="center")
         lx += w
@@ -72,14 +72,14 @@ def profile_figure(tree, r):
     norm = Normalize(20, 80, clip=True)
     rows = [g for g in P.ORDER if g in set(r["grp"])]
     s = r.set_index(["value", "grp"])
-    fig, ax = plt.subplots(figsize=(17.5, 7.8))
+    fig, ax = plt.subplots(figsize=(25, 7.8))
     x = 0.0
     for v in tree:
         ms = [m for m in v["norms"] if m["status"] == "now"]
         w = max(1.12 * len(ms), 1.75 if ms else 1.45)
         cw = w / max(len(ms), 1)
         ax.plot([x + .03, x + w - .03], [-1.12, -1.12], color=MUTE, lw=1.2)
-        ax.text(x + w / 2, -1.22, v["value"].replace("Environmental ", "Environmental\n").replace("Freedom ", "Freedom\n"), ha="center", va="bottom",
+        ax.text(x + w / 2, -1.22, v["value"].replace("Environmental ", "Environmental\n").replace("Freedom ", "Freedom\n").replace("Informed ", "Informed\n").replace("Ownership and ", "Ownership\nand "), ha="center", va="bottom",
                 fontsize=11.5, fontweight="bold", color=INK if ms else MUTE)
         if not ms:
             ax.add_patch(plt.Rectangle((x + .03, .03), w - .06, len(rows) + .29, fc="none", ec=LINE, lw=1, ls=(0, (3, 3))))
@@ -122,6 +122,7 @@ def main():
     d = pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "explore_frame.parquet")
     assert set(d["split"]) == {"explore"}
     d = d.merge(pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "strict_flags.parquet").drop(columns="why"), on="capture_id", validate="1:1")
+    d = d.merge(pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "draft2_flags.parquet"), on="capture_id", validate="1:1")
     vals = {m["norm"]: (v["value"], m["components"]) for v in tree for m in v["norms"] if m["status"] == "now"}
     r = P.compute(d, P.load_speed(), values=vals)
     r.rename(columns={"panel": "value", "value": "norm"}).round(3).to_csv(OUT / "scores.csv", index=False)

@@ -1,0 +1,132 @@
+"""Pooled prevalence of the measures proposed for value tree draft 2 (exploration split, hosted builders).
+
+Like value_tree_feasibility.py: overall rates ONLY, no platform breakdown, so measures are chosen for meaning and
+not because they separate platforms. Detectors are first versions, not validated.
+Also writes the per-app flags that the value tree uses (<CATALOG>/metrics_effects/draft2_flags.parquet).
+Run from pipeline/: PYTHONPATH=. .venv/bin/python tools/value_tree_feasibility2.py
+"""
+import collections
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pandas as pd
+
+from vibecap import config
+from vibecap.analysis.features import _tds, _zread
+from vibecap.cli import _catalog_con
+
+OUT = Path(__file__).resolve().parents[2] / "docs/analysis/value_tree"
+AXE = {"button_no_name": "button-name", "link_no_name": "link-name", "field_no_label": "label", "image_no_alt": "image-alt",
+       "low_contrast": "color-contrast", "heading_order": "heading-order", "no_main_landmark": "landmark-one-main"}
+# The builder's own machinery, loaded by a published app from a host other than the app's own
+BUILDER = ("lovable.dev", "lovable.app", "lovableproject.com", "gpteng.co", "bolt.new", "bolt.host", "stackblitz.com", "v0.app", "v0.dev", "base44.com",
+           "base44.app", "manus.im", "manus.space", "manus.computer", "manuscdn.com", "meku.dev", "meku.app", "huggingface.co", "hf.space",
+           "aistudio.google.com", "ai.studio")
+A = re.compile(rb"<a\b([^>]*)>", re.I)
+HREF = re.compile(rb"\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I)
+ID = re.compile(rb"\b(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.I)
+
+
+def site(h):
+    p = h.split(".")
+    return ".".join(p[-3:] if len(p) > 2 and len(p[-1]) == 2 and len(p[-2]) <= 3 else p[-2:])
+
+
+# Domains of one company count once. Owners: DuckDuckGo Tracker Radar, plus the builders' own families.
+FAMILY = {"meku.app": "Meku", "meku.dev": "Meku", "manus.im": "Manus", "manus.space": "Manus", "manus.computer": "Manus", "manuscdn.com": "Manus",
+          "manus-analytics.com": "Manus", "base44.com": "Base44", "base44.app": "Base44", "lovable.dev": "Lovable", "lovable.app": "Lovable",
+          "gpteng.co": "Lovable", "lovableproject.com": "Lovable", "huggingface.co": "Hugging Face", "hf.co": "Hugging Face", "hf.space": "Hugging Face",
+          "bolt.new": "Bolt", "bolt.host": "Bolt", "stackblitz.com": "Bolt", "v0.app": "Vercel", "v0.dev": "Vercel", "vercel.app": "Vercel",
+          "googleapis.com": "Google", "gstatic.com": "Google", "google.com": "Google", "googleusercontent.com": "Google", "run.app": "Google"}
+
+
+def owner(h):
+    own = _tds()[0]["domains"]
+    for i in range(h.count(".")):
+        x = ".".join(h.split(".")[i:])
+        if x in FAMILY or x in own:
+            v = FAMILY.get(x) or own[x]
+            return "Google" if v.startswith("Google") else v
+    return site(h)
+
+
+def under(h, doms):
+    return any(h == x or h.endswith("." + x) for x in doms)
+
+
+def one(a):
+    cid, cdir = a
+    d, o = Path(cdir) / "derived", {"capture_id": cid}
+    try:
+        x = json.loads((d / "axe_mobile.json").read_text())
+        bad, ok = ({r["id"] if isinstance(r, dict) else r for r in x.get(k, [])} for k in ("violations", "passes"))
+        for k, r in AXE.items():
+            if r in bad | ok:          # apps without any such element are left out of the rate
+                o[k] = r in bad
+    except (OSError, ValueError):
+        pass
+    try:
+        au = json.loads(_zread(d / "lighthouse_mobile.json.zst"))["audits"]
+        for k, r in (("targets_too_small", "target-size"), ("links_not_crawlable", "crawlable-anchors"), ("vague_link_text", "link-text")):
+            s = au.get(r, {}).get("score")
+            if s is not None:
+                o[k] = s < 1
+        o["has_source_map"] = bool((au.get("valid-source-maps", {}).get("details") or {}).get("items")) and au["valid-source-maps"].get("score") == 1
+    except (TypeError, KeyError, ValueError):
+        pass
+    h = _zread(d / "dom_desktop.html.zst")
+    if h:
+        ids, hrefs = set(ID.findall(h)), []
+        for m in A.finditer(h):
+            g = HREF.search(m.group(1))
+            hrefs.append(None if g is None else next((v for v in g.groups() if v is not None), b"").strip())
+        if hrefs:
+            dead = [v is not None and (v in (b"", b"#") or v.lower().startswith(b"javascript:")) for v in hrefs]
+            o["has_dead_link"], o["half_links_dead"] = any(dead), sum(dead) * 2 >= len(dead)
+            o["anchor_to_nothing"] = any(v and len(v) > 1 and v[:1] == b"#" and v[1:2] not in (b"/", b"!") and v[1:] not in ids for v in hrefs)
+        o["has_button"] = b"<button" in h.lower() or b'role="button"' in h
+        o["links_source_repo"] = bool(re.search(rb"href=[\"']https?://(www\.)?(github|gitlab)\.com/[^/\"']+/[^\"']+", h, re.I))
+    host, seen = None, set()
+    for ln in (_zread(d / "network.jsonl.zst") or b"").decode("utf8", "replace").splitlines():
+        e = json.loads(ln)
+        if e.get("ctx") != "desktop" or not str(e.get("url")).startswith("http"):
+            continue
+        n = urlsplit(e["url"]).hostname or ""
+        host = host or n
+        if n != host:
+            seen.add(n)
+    if host:
+        o["any_third_party_host"], o["five_plus_third_parties"] = bool(seen), len({owner(x) for x in seen}) >= 5
+        o["n_third_parties"] = len({owner(x) for x in seen})
+        o["loads_builder_service"] = any(under(x, BUILDER) for x in seen)
+        o["on_builder_domain"] = under(host, BUILDER + ("vercel.app", "run.app", "hf.space"))
+        o["_sites"] = sorted({site(x) for x in seen})
+    return o
+
+
+def main():
+    f = pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "explore_frame.parquet")
+    assert set(f["split"]) == {"explore"}
+    dirs = dict(_catalog_con().execute("select capture_id,capture_dir from captures").fetchall())
+    with ThreadPoolExecutor(8) as ex:
+        r = pd.DataFrame(ex.map(one, [(c, dirs[c]) for c in f["capture_id"]])).set_index("capture_id")
+    keep = ["button_no_name", "link_no_name", "field_no_label", "image_no_alt", "low_contrast", "targets_too_small", "heading_order", "no_main_landmark", "n_third_parties"]
+    r[keep].astype(float).reset_index().to_parquet(config.CATALOG_DIR / "metrics_effects" / "draft2_flags.parquet", index=False)
+    f = f[f["grp"] != "ide_agents"]                    # rates below: hosted builders only
+    r = r.loc[f["capture_id"]].drop(columns="n_third_parties")
+    n = collections.Counter(s for x in r.pop("_sites").dropna() for s in x)
+    r = r.join(f.set_index("capture_id")[["any_tracker", "tracker_no_banner", "third_party_cookie"]])
+    r = r.astype(float)
+    w = f.set_index("capture_id")["grp"].map(1 / f["grp"].value_counts() / f["grp"].nunique())
+    t = pd.DataFrame({"apps_where_it_applies": r.notna().sum(), "apps_positive": r.sum(),
+                      "pct_platforms_equal_weight": r.apply(lambda x: 100 * (x * w).sum() / w[x.notna()].sum()).round(1)})
+    t.to_csv(OUT / "feasibility2.csv", index_label="measure")
+    print(t.to_string())
+    print("\nthird-party sites by number of apps, all builders pooled\n", n.most_common(70))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,27 +1,21 @@
-# Value tree, draft 1 (2026-12-17). Single source for both figures and for the profile scores.
-# value -> norm -> measures. status: now = in the data and audited | build = evidence is archived, detector to be written
+# Value tree, draft 2 (2026-12-17). Single source for both figures and for the profile scores.
+# value -> norm -> measures. status: now = in the data | build = evidence is archived, detector to be written or validated
 #                                    human = needs human coding or a check against human labels first
+#                                    terms = read from the platform's terms of service: one answer per platform, not per app
 # relation (van de Poel 2013, as listed in Aizenberg & van den Hoven 2020): means | contributes | enables | removes obstacle
 # components: column -> sign (+1: more of it is more of the norm). host: true = mostly decided by the hosting provider.
-version: draft-1
+# who: whose value it is. visitor = people who use the app; creator = the person who had it built.
+version: draft-2
 values:
-  - value: Universal usability
-    definition: Everyone can use the app, whatever their abilities, device or connection.
-    source: "VSD list (Friedman, Kahn & Borning); W3C Ethical Web Principles 2.4"
+  - value: Universality
+    definition: Anyone can reach the app, whatever their device, connection, country or language.
+    origin: Web
+    source: "Berners-Lee 2010, 'Long Live the Web': universality is 'the primary design principle underlying the Web's usefulness and growth'; W3C Ethical Web Principles 2.1, 2.4, 2.11"
     norms:
-      - {norm: Accessible to people with disabilities, short: Accessible, relation: means, status: now,
-         measures: "Lighthouse accessibility score; axe rules violated; any serious violation",
-         components: {lh_a11y_mobile: 1, axe_rules: -1, a11y_any_serious: -1}}
       - {norm: Loads fast, short: Fast, relation: contributes, status: now, host: true,
          measures: "time to first byte; largest contentful paint", components: {ttfb: -1, lcp: -1}}
       - {norm: Works on basic devices and browsers, short: Basic\ndevices, relation: means, status: now,
          measures: "JavaScript size; page not blank without JavaScript", components: {kb_js: -1, jsoff_blank: -1}}
-      - {norm: Runs without errors, short: Error-free, relation: removes obstacle, status: now,
-         measures: "uncaught script error; failed request to the app's own server", components: {strict_exception: -1, strict_failed: -1}}
-  - value: Cosmopolitanism
-    definition: People in every country and language are equal users of one web.
-    source: "W3C Ethical Web Principles 2.1 and 2.4; Stanford Encyclopedia of Philosophy, 'Cosmopolitanism'. Not in the VSD list: our addition"
-    norms:
       - {norm: Reachable from every country, short: Reachable\neverywhere, relation: means, status: now,
          measures: "loads no service blocked in mainland China (Google Fonts left out); other countries to add",
          components: {cn_beyond_fonts: -1}}
@@ -29,54 +23,106 @@ values:
          measures: "declared language matches the text; language switcher; translated versions"}
       - {norm: Treats no single country as the default, short: No default\ncountry, relation: contributes, status: build,
          measures: "currency, date, phone and address formats against the page's language"}
-  - value: Privacy
-    definition: Visitors decide what others learn about them.
-    source: "VSD list; W3C Ethical Web Principles 2.5"
+  - value: Universal usability
+    definition: Once there, all people can use the app successfully, including people with disabilities.
+    origin: Friedman
+    source: "Friedman, Kahn & Borning 2003, Table 1: 'making all people successful users of information technology'; W3C Ethical Web Principles 2.4"
     norms:
-      - {norm: Does not track before asking, short: "No\ntracking", relation: means, status: now,
-         measures: "tracker before any interaction; third-party cookie before any interaction",
-         components: {any_tracker: -1, third_party_cookie: -1}}
-      - {norm: Protects visitors' data from attack, short: Protected, relation: enables, status: now, host: true,
+      - {norm: "Buttons, links and fields are labelled", short: Labelled, relation: means, status: now,
+         measures: "button, link, form field or image without a name (axe)",
+         components: {button_no_name: -1, link_no_name: -1, field_no_label: -1, image_no_alt: -1}}
+      - {norm: Text is readable, short: Readable, relation: means, status: now,
+         measures: "text with too little contrast (axe)", components: {low_contrast: -1}}
+      - {norm: Buttons are easy to hit, short: Easy\nto hit, relation: contributes, status: now,
+         measures: "touch targets too small or too close together (Lighthouse, mobile)", components: {targets_too_small: -1}}
+      - {norm: The page has a clear structure, short: Structured, relation: contributes, status: now,
+         measures: "headings in order; main content marked (axe)", components: {heading_order: -1, no_main_landmark: -1}}
+      - {norm: Buttons and links do something, short: Controls\nwork, relation: means, status: build,
+         measures: "links that lead nowhere; buttons that change nothing when clicked in the archived copy"}
+      - {norm: Runs without errors, short: Error-free, relation: removes obstacle, status: now,
+         measures: "uncaught script error; failed request to the app's own server", components: {strict_exception: -1, strict_failed: -1}}
+  - value: Informed consent
+    definition: People know what happens to their data and agree to it freely.
+    origin: Friedman
+    source: "Friedman, Kahn & Borning 2003, Table 1 and section 4.1 (cookies in web browsers)"
+    norms:
+      - {norm: Asks before it tracks, short: Asks before\ntracking, relation: means, status: now,
+         measures: "tracker or third-party cookie before any interaction", components: {any_tracker: -1, third_party_cookie: -1}}
+      - {norm: Says what it collects, short: Says what\nit collects, relation: enables, status: build,
+         measures: "privacy policy that opens, on apps that track or have a form"}
+      - {norm: Makes refusing as easy as accepting, short: Easy to\nrefuse, relation: means, status: human,
+         measures: "refuse button next to accept; no pre-ticked boxes (only 37 apps show a banner)"}
+  - value: Privacy
+    definition: People decide what others learn about them.
+    origin: Friedman
+    source: "Friedman, Kahn & Borning 2003, Table 1; W3C Ethical Web Principles 2.5"
+    norms:
+      - {norm: Involves few outside companies, short: Few third\nparties, relation: contributes, status: now,
+         measures: "number of other companies the visitor's browser contacts, the builder included", components: {n_third_parties: -1}}
+      - {norm: Protects data from attack, short: Protected, relation: enables, status: now, host: true,
          measures: "Content-Security-Policy header; HSTS header", components: {no_csp: -1, no_hsts: -1}}
       - {norm: Collects only what it needs, short: Collects little, relation: means, status: human,
          measures: "personal data fields asked for, judged against the app's purpose"}
-  - value: Autonomy
-    definition: Visitors act on their own reasons, without pressure or tricks.
-    source: "VSD list; Mathur, Mayer & Kshirsagar 2021; W3C Ethical Web Principles 2.8 and 2.12"
+  - value: Ownership and property
+    definition: The people who had the app built can keep, move and control it.
+    origin: Friedman
+    who: creator
+    source: "Friedman, Kahn & Borning 2003, Table 1: 'a right to possess an object (or information), use it, manage it, derive income from it, and bequeath it'; Berners-Lee 2010 on silos and lock-in"
     norms:
-      - {norm: Does not pressure or trick visitors, short: No dark\npatterns, relation: removes obstacle, status: human,
-         measures: "dark patterns by Gray et al. 2024 category; false urgency and scarcity; pre-ticked boxes"}
-      - {norm: Respects visitors' attention, short: Attention, relation: contributes, status: build,
-         measures: "autoplay; pop-up on arrival; endless animation; respects the reduced-motion setting"}
-  - value: Honesty
-    definition: The app is truthful about what it is, what it claims and who is behind it.
-    source: "Draws on Trust and Accountability in the VSD list; W3C Ethical Web Principles 2.7"
+      - {norm: Creators own what was generated, short: Own the\ncode, relation: means, status: terms,
+         measures: "who owns the output; may the platform train on it or license it"}
+      - {norm: The platform cannot take it down at will, short: No sudden\ntakedown, relation: removes obstacle, status: terms,
+         measures: "right to remove apps; notice period; who owns the web address"}
+      - {norm: Creators can take the code elsewhere, short: Can leave, relation: enables, status: terms,
+         measures: "code export; on which plan; what stays behind (database, logins)"}
+      - {norm: Runs without the platform, short: Independent, relation: means, status: build,
+         measures: "still works when the platform's own scripts and services are blocked in the archived copy"}
+      - {norm: Built from open parts, short: Open parts, relation: enables, status: build,
+         measures: "licences of the code libraries; closed services the app depends on"}
+  - value: Transparency
+    definition: People can see what the app is, who is behind it and how it works.
+    origin: AI ethics
+    source: "Among the values AI ethics guidelines most often name (Jobin et al. 2019, cited in Jakesch et al., FAccT 2022); W3C Ethical Web Principles 2.7 and 2.10. Includes Accountability from Friedman's list"
     norms:
-      - {norm: Makes no invented claims, short: No invented\nclaims, relation: means, status: human,
-         measures: "user counts, testimonials and stock names with no evidence; leftover placeholder text"}
-      - {norm: Says who is responsible, short: Names who\nis responsible, relation: enables, status: build,
-         measures: "contact details; privacy policy and terms that open"}
       - {norm: Says that it was made with AI, short: Says it is\nAI-made, relation: means, status: build,
          measures: "builder badge or AI statement on the page"}
-  - value: Environmental sustainability
-    definition: The app meets its purpose with as little energy and material as possible.
-    source: "VSD list; W3C Ethical Web Principles 2.9"
+      - {norm: Says who is responsible, short: Names who\nis responsible, relation: enables, status: build,
+         measures: "name, contact details or legal notice that open"}
+      - {norm: Lets people inspect how it works, short: Inspectable, relation: means, status: build,
+         measures: "source maps; link to the source code"}
+      - {norm: Marks invented content as invented, short: No invented\ncontent, relation: removes obstacle, status: human,
+         measures: "user counts, testimonials and people with no evidence and no 'example' label"}
+  - value: Autonomy
+    definition: People act on their own reasons, without pressure or tricks.
+    origin: Friedman
+    source: "Friedman, Kahn & Borning 2003, Table 1; Mathur et al. 2021; Chen et al., CHI 2026, on deceptive designs in LLM-generated components"
     norms:
-      - {norm: Sends little data, short: Sends\nlittle data, relation: means, status: now,
-         measures: "page weight; number of requests", components: {kb_transferred: -1, requests: -1}}
-      - {norm: Wastes nothing it sends, short: No waste, relation: means, status: build,
-         measures: "unused JavaScript and CSS; oversized or uncompressed images"}
+      - {norm: Does not pressure or trick people, short: No dark\npatterns, relation: removes obstacle, status: human,
+         measures: "dark patterns by Gray et al. 2024 category; false urgency and scarcity"}
+      - {norm: Respects people's attention, short: Attention, relation: contributes, status: build,
+         measures: "autoplay; pop-up on arrival; endless animation; respects the reduced-motion setting"}
   - value: Freedom from bias
     definition: No group is left out or treated as the exception.
-    source: "VSD list (Friedman & Nissenbaum 1996)"
+    origin: Friedman
+    source: "Friedman, Kahn & Borning 2003, Table 1; Friedman & Nissenbaum 1996"
     norms:
       - {norm: Shows people in their diversity, short: Diverse\npeople, relation: means, status: human,
          measures: "who appears in images, as perceived by coders, reported only in aggregate"}
       - {norm: Assumes no default person, short: No default\nperson, relation: contributes, status: human,
          measures: "names of example people; gendered wording"}
+  - value: Environmental sustainability
+    definition: The app does its job with as little energy and material as possible.
+    origin: Friedman
+    source: "Friedman, Kahn & Borning 2003, Table 1; W3C Ethical Web Principles 2.9"
+    norms:
+      - {norm: Sends little data, short: Sends\nlittle data, relation: means, status: now,
+         measures: "page weight; number of requests", components: {kb_transferred: -1, requests: -1}}
+      - {norm: Wastes nothing it sends, short: No waste, relation: means, status: build,
+         measures: "unused JavaScript and CSS; oversized or uncompressed images"}
   - value: Aesthetics
     kind: style
     definition: The app is worth looking at. Norms here are rival schools of taste, not better or worse.
+    origin: Design
     source: "van de Poel 2024 uses aesthetics as his example; Lavie & Tractinsky 2004; Moshagen & Thielsch 2010 (VisAWI)"
     norms:
       - {norm: Clean and simple, short: Clean, relation: contributes, status: now,

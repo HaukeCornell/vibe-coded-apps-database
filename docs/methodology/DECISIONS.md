@@ -379,3 +379,11 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - **Failed requests and console errors** counted analytics beacons, aborted calls, third-party failures and requests our own crawler blocked. They are replaced by failures of the app's own server and uncaught script errors, on the desktop visit.
 - **China-blocked services** no longer count Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`). GreatFire lists them as not blocked (tested 2026-11-18), although other sources report unreliable access. To be checked from inside China.
 - **Effect.** The Robustness and China-safe columns of the first value profiles are withdrawn. `core_v1` still reports the old measures.
+
+### D-046 · 2026-12-17 · draft 2, awaiting the PI's final yes. Value tree revised after PI feedback
+- **PI's direction.** Build on selected values from Friedman, Kahn & Borning; find the values the Web was founded on; separate universal access from usability; add ownership and property; replace honesty by transparency; consider informed consent.
+- **Result.** Ten values, 37 norms: 15 measured now, 13 need a detector built or validated, 6 need human coding, 3 are read from platform terms.
+- **Universality** (Berners-Lee 2010) replaces cosmopolitanism and takes in speed and basic devices.
+- **Informed consent** is proposed as its own value, not as part of transparency, following Friedman's list.
+- **Overall accessibility scores** are replaced by specific norms, so that no failure counts twice.
+- **Google Fonts** loaded for the PI. Whether the check was made from China without the exit node is not recorded.
