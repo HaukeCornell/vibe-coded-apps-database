@@ -133,14 +133,14 @@ def figure(r: pd.DataFrame, path) -> None:
                 color="white" if dark else (ink if t.stands_out else mute), fontweight="bold" if t.stands_out else "normal")
     for v, x in pos.items():
         ax.text(x + .5, -.12, v.replace("Security headers", "Security\nheaders").replace("Clean, calm look", "Clean,\ncalm look")
-                .replace("Flashy effects", "Flashy\neffects").replace("Avoids China-blocked services", "No China-\nblocked services"),
+                .replace("Flashy effects", "Flashy\neffects").replace("Avoids China-blocked services", "No China-\nblocked\nservices"),
                 ha="center", va="bottom", fontsize=11, color=ink)
     for a, b, title in heads:
-        ax.plot([a + .02, b - .02], [-.95, -.95], color="#c9c8c3", lw=1)
-        ax.text((a + b) / 2, -1.03, title, ha="center", va="bottom", fontsize=11, color=ink2)
+        ax.plot([a + .02, b - .02], [-1.02, -1.02], color="#c9c8c3", lw=1)
+        ax.text((a + b) / 2, -1.1, title, ha="center", va="bottom", fontsize=11, color=ink2)
     for g in rows:
         ax.text(-.12, ypos[g] + .5, core._p(g), ha="right", va="center", fontsize=12.5, color=ink)
-    ax.set_xlim(-2.1, x0 - .3); ax.set_ylim(max(ypos.values()) + 1.05, -1.5); ax.axis("off")
+    ax.set_xlim(-2.1, x0 - .3); ax.set_ylim(max(ypos.values()) + 1.05, -1.55); ax.axis("off")
     fig.suptitle("What each vibe-coding platform favours", x=.05, y=.985, ha="left", fontsize=17, fontweight="bold", color=ink)
     fig.text(.05, .915, "Chance (%) that a random app from this platform has more of the value than one from another hosted builder. "
              "50 = typical.\nBlue: more than typical. Red: less. Grey: no clear difference.", fontsize=11, color=ink2, va="center")
