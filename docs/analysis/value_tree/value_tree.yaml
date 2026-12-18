@@ -39,8 +39,9 @@ values:
          measures: "touch targets too small or too close together (Lighthouse, mobile)", components: {targets_too_small: -1}}
       - {norm: The page has a clear structure, tier: established, short: Structured, relation: contributes, status: now,
          measures: "headings in order; main content marked (axe)", components: {heading_order: -1, no_main_landmark: -1}}
-      - {norm: Buttons and links do something, tier: new, short: Controls\nwork, relation: means, status: build,
-         measures: "links that lead nowhere; buttons that change nothing when clicked in the archived copy"}
+      - {norm: Buttons and links do something, tier: new, short: Controls\nwork, relation: means, status: now,
+         measures: "share of up to 12 randomly drawn controls that change nothing when clicked in the offline replay of the archived copy",
+         components: {share_dead: -1}}
       - {norm: Runs without errors, tier: adapted, short: Error-free, relation: removes obstacle, status: now,
          measures: "uncaught script error; failed request to the app's own server", components: {strict_exception: -1, strict_failed: -1}}
   - value: Informed consent

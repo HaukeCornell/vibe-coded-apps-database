@@ -46,6 +46,9 @@ async def shoot(row, cdir, out):
         if not ok:
             await b.close(); return False
         await pg.mouse.move(ok["x"], ok["y"]); await pg.wait_for_timeout(dc.IDLE)
+        now = await pg.evaluate(dc.HERE)                     # hover effects can move the control: use where it is now
+        if now:
+            ok.update(now)
         a = Image.open(io.BytesIO(await pg.screenshot()))
         ImageDraw.Draw(a).rectangle([ok["x"] - ok["w"] / 2 - 4, ok["y"] - ok["h"] / 2 - 4, ok["x"] + ok["w"] / 2 + 4, ok["y"] + ok["h"] / 2 + 4], outline="red", width=4)
         await pg.mouse.click(ok["x"], ok["y"]); await pg.wait_for_timeout(1500)
