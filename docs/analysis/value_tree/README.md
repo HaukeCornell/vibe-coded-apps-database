@@ -66,6 +66,18 @@ Counts: 9 established, 15 adapted, 14 new. Of the 19 norms measured now, 9 are e
 
 **UEEQ ratings by an LLM** go into a separate norm, "Feels fair to use", labelled new. The two coders rate the same apps with the UEEQ items, and the LLM's ratings count only if they agree with the coders. The UEEQ was built for people who have used a product; an LLM reads only the page text. The questionnaire is the PI's own (Rhomberg & Sandhaus 2024), which the paper should state.
 
+## Added in draft 6: Safety and Accountability
+
+Jakesch, Buçinca, Amershi & Olteanu (FAccT 2022) asked three US groups to rank responsible-AI values. The representative sample (n = 516 after checks) put **safety** first (76% chose it in their top five), and more than 60% chose performance, privacy and accountability. AI practitioners (n = 140) picked fairness, inclusiveness, dignity and solidarity more often and safety and performance less often (p. 8), and in concrete scenarios rated most values lower than the public, fairness included (Table 1, p. 11). Our tree covered privacy fully and fairness through Freedom from bias plus Universal usability, but safety and accountability only in scattered pieces. They are now values of their own, in the group *Trust and responsibility*. The contrast is useful for the paper: the platforms are built by practitioners, but their apps are commissioned by lay creators and used by the public, and our profiles show which values the platforms' defaults encode. No ranking or weighting of our values follows from the survey ("no normative 'ought' can be derived from a descriptive 'is'", p. 14).
+
+**Safety, measured as security hygiene** (pilot: 300 random exploration apps, offline, pooled; 95% intervals):
+- *Known-vulnerable libraries* (retire.js 5.7.0, repository of 2026-12-18): 3.3% [1.8, 6.0] of apps ship at least one library with a published vulnerability (DOMPurify, pdf.js, old React, jQuery, moment, Vue 2). This is a lower bound: retire.js knows 80 libraries and modern bundles hide most versions, which is also why Lighthouse dropped its version of this audit in 2023. Lauinger et al. (NDSS 2017) found 37% on the general web with the same method, before bundling was common.
+- *Secrets in the browser:* 1.0% [0.3, 2.9] of apps carry a secret-type key in their own code (all three: a Gemini key next to Gemini calls); no Supabase service-role key, AWS, OpenAI or Stripe live secret was found. Public-by-design keys (Supabase anon keys in 13%, Firebase) are not counted. No key was printed, tested or stored; only pooled rates are ever reported. The archive itself holds these keys, so it stays under controlled access or the keys are redacted before any release.
+- *Headers (Mozilla HTTP Observatory tests, entry page):* 96% send no Content-Security-Policy, 95% have no clickjacking protection, 70% no `nosniff`; of apps that load outside scripts, 97% load at least one without an integrity check. "Protects data from attack" moves from Privacy to Safety and will add these.
+- Harm from content (health or money advice without caveats, scams) needs coders.
+
+**Accountability: who answers for a harmful or wrong app?** A vibe-coded app passes through at least five hands: the model provider, the platform (which sets the defaults and often adds its badge), the host (often the same company), the creator (who prompts but may never read the code) and the visitor. Each disclaims the one before. Every platform's terms we could read make the creator responsible for the generated app and ship the output without warranty; six (Lovable, Bolt, v0, Base44, Hugging Face, and Google through its API terms) also make the creator indemnify the platform; Meku has neither clause (Manus could not be read). As hosts, the platforms are shielded under the EU Digital Services Act while they do not know of illegal content (Art. 6) and must offer an easy notice channel (Art. 16); most run one. This is Nissenbaum's (1996) "ownership without liability" turned around: the creator owns the output and carries the liability but often cannot check it; the platform shapes the output and carries neither. In Bovens's (2007) terms, accountability needs a forum that can reach an actor, and the visitor is a forum with no address. Across all 2,332 exploration apps (pooled): 0.9% carry a legal notice; 27% offer any working way to reach the operator; 0.5% offer a way to report a problem; 0.1% link to the platform's report page; and 46% of privacy links and 49% of terms links go nowhere. The responsibility gap that van de Poel et al. (2012) call the problem of many hands shows up in the app's own interface, where it can be measured. Caveat: an address on the page is not a real operator; generated sites invent brand addresses, so coders judge whether the named party is real. The terms reading needs a second reader (and a legal co-author for the Section 230 question: a platform that generates an app's content may count as a partial creator of it).
+
 ## Added in draft 4: three detectors built and checked
 
 Rates are pooled over the 2,263 exploration apps from hosted builders, as for every new measure (rule 4).
@@ -233,6 +245,17 @@ Tools as run, with versions. Cite the tool and the paper that defines the measur
 | Controls work; Says it is AI-made; Independent; Flashy | Click test; badge or statement; builder backend; CSS effects | Our own (new), validated against human coding before use |
 
 ## References
+
+- Jakesch, M., Buçinca, Z., Amershi, S. & Olteanu, A. (2022). How different groups prioritize ethical values for responsible AI. FAccT '22. https://doi.org/10.1145/3531146.3533097
+- Bovens, M. (2007). Analysing and assessing accountability: a conceptual framework. European Law Journal 13(4), 447–468.
+- Nissenbaum, H. (1996). Accountability in a computerized society. Science and Engineering Ethics 2(1), 25–42. https://doi.org/10.1007/BF02639315
+- Cooper, A. F., Moss, E., Laufer, B. & Nissenbaum, H. (2022). Accountability in an algorithmic society. FAccT '22. https://arxiv.org/abs/2202.05338
+- van de Poel, I., Nihlén Fahlquist, J., Doorn, N., Zwart, S. & Royakkers, L. (2012). The problem of many hands: climate change as an example. Science and Engineering Ethics 18, 49–67.
+- Lauinger, T., Chaabane, A., Arshad, S., Robertson, W., Wilson, C. & Kirda, E. (2017). Thou shalt not depend on me: analysing the use of outdated JavaScript libraries on the web. NDSS. https://arxiv.org/abs/1811.00918
+- Meli, M., McNiece, M. R. & Reaves, B. (2019). How bad can it git? Characterizing secret leakage in public GitHub repositories. NDSS.
+- retire.js 5.7.0 and its vulnerability repository (2026-12-18). https://github.com/RetireJS/retire.js
+- Mozilla HTTP Observatory, tests and scoring. https://developer.mozilla.org/en-US/observatory/docs/tests_and_scoring
+- Regulation (EU) 2022/2065 (Digital Services Act), Arts. 6 and 16; German Digitale-Dienste-Gesetz §5.
 
 **Tools and the measures they implement** (cite these for the measures):
 - Google. Lighthouse, version 13.7.0. https://github.com/GoogleChrome/lighthouse

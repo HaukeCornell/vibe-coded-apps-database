@@ -87,7 +87,9 @@ def profile_figure(tree, r):
     norm = Normalize(20, 80, clip=True)
     rows = [g for g in P.ORDER if g in set(r["grp"])]
     s = r.set_index(["value", "grp"])
-    fig, ax = plt.subplots(figsize=(25, 7.8))
+    span = sum(max(1.12 * sum(m["status"] == "now" for m in v["norms"]), 1.75 if any(m["status"] == "now" for m in v["norms"]) else 1.45) + .22
+               for v in tree) + .3 * len({v["group"] for v in tree})
+    fig, ax = plt.subplots(figsize=(1.04 * (span + 2), 7.8))          # one data unit keeps its width as columns are added
     x = 0.0
     g_x = {}
     for k, v in enumerate(tree):
