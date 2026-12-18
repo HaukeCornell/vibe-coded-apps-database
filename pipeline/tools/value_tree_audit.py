@@ -1,11 +1,14 @@
-"""Audit of the v1 measures behind 'Robustness' and 'China-safe services' (exploration split).
+"""Audit of the v1 measures behind 'Robustness' and 'China-safe services'.
 
-Writes audit.csv and the strict flags used by the value tree (<CATALOG>/metrics_effects/strict_flags.parquet).
+Writes the strict flags used by the value tree (<root>/metrics_effects or metrics_confirm/strict_flags.parquet, by --split)
+and, on the exploration split only, audit.csv and the audit tables. Resumes unless the tool changed or --redo.
+  PYTHONPATH=. .venv/bin/python tools/value_tree_audit.py [--split explore|confirm] [--limit N] [--redo]
 
 Compares the v1 flags with strict ones: desktop visit only; a failure counts only if the app's own origin answered
 4xx/5xx or could not be reached, leaving out aborted requests, requests our crawler blocked, and analytics beacons.
 Strict script error: an uncaught exception (not a 'Failed to load resource' line).
 """
+import argparse
 import collections
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -14,7 +17,7 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-from vibecap import config
+from vibecap.analysis import splits
 from vibecap.analysis.features import CN_BLOCKED_SUFFIXES, _zread
 from vibecap.cli import _catalog_con
 
@@ -58,24 +61,34 @@ def one(a):
 
 
 def main():
-    f = pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "explore_frame.parquet")
-    assert set(f["split"]) == {"explore"}
+    ap = splits.add_args(argparse.ArgumentParser())
+    ap.add_argument("--redo", action="store_true", help="recompute every app (otherwise apps done by this version of the tool are kept)")
+    a = ap.parse_args()
+    f = splits.load(a.split, a.limit)
+    out = splits.metrics_dir(a.split) / "strict_flags.parquet"
+    old = splits.cached(out, __file__, a.redo)
+    done = set() if old is None else set(old["capture_id"])
+    todo = [c for c in f["capture_id"] if c not in done]
     dirs = dict(_catalog_con().execute("select capture_id,capture_dir from captures").fetchall())
     with ThreadPoolExecutor(8) as ex:
-        r = pd.DataFrame(ex.map(one, [(c, dirs[c]) for c in f["capture_id"]]))
-    print("console types", collections.Counter(t for s in r.pop("types").dropna() for t in s))
+        r = pd.DataFrame(ex.map(one, [(c, dirs[c]) for c in todo]), columns=["capture_id", "strict_failed", "strict_exception", "cn_beyond_fonts", "why", "types"])
+    types = r.pop("types")
     flags = ["strict_failed", "strict_exception", "cn_beyond_fonts"]
     r[flags] = r[flags].astype(float)
-    r.to_parquet(config.CATALOG_DIR / "metrics_effects" / "strict_flags.parquet", index=False)
+    r = splits.write(r, out, __file__, old, a.limit)     # --limit: merged into the file, never shrinks it
+    print(f"strict flags {a.split}: {len(todo)} computed, {len(r)} rows -> {out}")
+    if splits.quiet(a.split):
+        return                                   # sealed split: no rates, no table
+    print("console types", collections.Counter(t for s in types.dropna() for t in s))
     d = f.merge(r, on="capture_id")
     t = (100 * d.groupby("grp")[["failed_request", "strict_failed", "console_error", "strict_exception", "jsoff_blank",
                                  "cn_dependency", "cn_beyond_fonts"]].mean()).round(0)
-    t.to_csv(Path(__file__).resolve().parents[2] / "docs/analysis/value_tree/audit.csv")
+    if a.limit is None:
+        t.to_csv(Path(__file__).resolve().parents[2] / "docs/analysis/value_tree/audit.csv")
     print(t.to_string())
     v = d[d["failed_request"] == 1]
     print("\nmain reason a page was flagged 'failed request' in v1 (%)")
     print((100 * pd.crosstab(v["grp"], v["why"], normalize="index")).round(0).to_string())
-
 
 if __name__ == "__main__":
     main()

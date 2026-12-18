@@ -2,9 +2,11 @@
 
 Like value_tree_feasibility.py: overall rates ONLY, no platform breakdown, so measures are chosen for meaning and
 not because they separate platforms. Detectors are first versions, not validated.
-Also writes the per-app flags that the value tree uses (<CATALOG>/metrics_effects/draft2_flags.parquet).
-Run from pipeline/: PYTHONPATH=. .venv/bin/python tools/value_tree_feasibility2.py
+Also writes the per-app flags that the value tree uses (<root>/metrics_effects or metrics_confirm/draft2_flags.parquet, by --split).
+On the confirmation split ONLY the flags are written (resumable) and counts printed: no rates.
+Run from pipeline/: PYTHONPATH=. .venv/bin/python tools/value_tree_feasibility2.py [--split explore|confirm] [--limit N] [--redo]
 """
+import argparse
 import collections
 import json
 import re
@@ -14,7 +16,7 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-from vibecap import config
+from vibecap.analysis import splits
 from vibecap.analysis.features import _tds, _zread
 from vibecap.cli import _catalog_con
 
@@ -125,14 +127,27 @@ def one(a):
 
 
 def main():
-    f = pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "explore_frame.parquet")
-    assert set(f["split"]) == {"explore"}
-    dirs = dict(_catalog_con().execute("select capture_id,capture_dir from captures").fetchall())
-    with ThreadPoolExecutor(8) as ex:
-        r = pd.DataFrame(ex.map(one, [(c, dirs[c]) for c in f["capture_id"]])).set_index("capture_id")
+    ap = splits.add_args(argparse.ArgumentParser())
+    ap.add_argument("--redo", action="store_true", help="recompute every app (otherwise apps done by this version of the tool are kept)")
+    a = ap.parse_args()
+    f = splits.load(a.split, a.limit)
     keep = ["button_no_name", "link_no_name", "field_no_label", "image_no_alt", "low_contrast", "targets_too_small", "heading_order", "no_main_landmark", "n_third_parties",
             "zoom_blocked", "not_https", "text_not_compressed", "old_image_formats_only"]
-    r[keep].astype(float).reset_index().to_parquet(config.CATALOG_DIR / "metrics_effects" / "draft2_flags.parquet", index=False)
+    out = splits.metrics_dir(a.split) / "draft2_flags.parquet"
+    quiet = splits.quiet(a.split)
+    old = splits.cached(out, __file__, a.redo) if quiet else None   # explore: the rates below need every app's full row, so recompute all
+    done = set() if old is None else set(old["capture_id"])
+    todo = [c for c in f["capture_id"] if c not in done]
+    dirs = dict(_catalog_con().execute("select capture_id,capture_dir from captures").fetchall())
+    with ThreadPoolExecutor(8) as ex:
+        rows = list(ex.map(one, [(c, dirs[c]) for c in todo]))
+    r = pd.DataFrame(rows)
+    r = r.reindex(columns=list(dict.fromkeys(["capture_id"] + keep + ["_sites"] + list(r.columns)))).set_index("capture_id")
+    flags = r[keep].astype(float).reset_index()
+    flags = splits.write(flags, out, __file__, old, a.limit)   # --limit: merged into the file, never shrinks it
+    print(f"draft2 flags {a.split}: {len(todo)} computed, {len(flags)} rows -> {out}")
+    if quiet:
+        return                                         # sealed split: no rates
     f = f[f["grp"] != "ide_agents"]                    # rates below: hosted builders only
     r = r.loc[f["capture_id"]].drop(columns="n_third_parties")   # a count, not a rate
     n = collections.Counter(s for x in r.pop("_sites").dropna() for s in x)
@@ -142,7 +157,8 @@ def main():
     w = f.set_index("capture_id")["grp"].map(1 / f["grp"].value_counts() / f["grp"].nunique())
     t = pd.DataFrame({"apps_where_it_applies": r.notna().sum(), "apps_positive": r.sum(),
                       "pct_platforms_equal_weight": r.apply(lambda x: 100 * (x * w).sum() / w[x.notna()].sum()).round(1)})
-    t.to_csv(OUT / "feasibility2.csv", index_label="measure")
+    if a.limit is None:
+        t.to_csv(OUT / "feasibility2.csv", index_label="measure")
     print(t.to_string())
     print("\nthird-party sites by number of apps, all builders pooled\n", n.most_common(70))
 

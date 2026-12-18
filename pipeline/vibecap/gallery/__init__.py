@@ -280,14 +280,19 @@ def _data_download(gdir: Path) -> str | None:
 # --------------------------------------------------------------------------------- server
 def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None, auth: bool = True) -> None:
     """Serve the gallery. With auth (default) every path except /robots.txt and /login needs a
-    signed-in named account (gallery/access.py); only /gallery/ and /captures/ are served."""
+    signed-in named account (gallery/access.py); only /gallery/, /captures/ and the swipe labeler
+    /label/ (label.py) are served."""
     import http.server
     import socketserver
     from urllib.parse import parse_qs, quote, urlsplit
 
     import zstandard
 
-    from . import access
+    from . import access, label
+
+    def _is_label(path: str) -> bool:
+        return path == "/label" or path.startswith("/label/")
+
     if auth and not access.load_users():
         raise SystemExit("auth is on but there are no accounts: run `vibecap gallery user add <name>` "
                          "(or --no-auth for localhost-only use)")
@@ -353,6 +358,7 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None, a
             # check access on the normalised path the file server will actually open
             path = posixpath.normpath(raw) + ("/" if raw.endswith("/") and raw != "/" else "")
             self.user = access.session_user(self.headers.get("Cookie")) if auth else "local"
+            self.cache_control = None
             if path == "/robots.txt":
                 self._send(200, access.ROBOTS, "text/plain")
                 return False
@@ -372,7 +378,7 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None, a
                 self._redirect("/login", {"Set-Cookie": f"{access.COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax"})
                 return False
             if not self.user:
-                if self.command == "GET" and (path in ("/", "") or path.endswith("/") or path.endswith(".html")):
+                if self.command == "GET" and (path in ("/", "", "/label") or path.endswith("/") or path.endswith(".html")):
                     self._redirect("/login?next=" + quote(self.path, safe=""))
                 else:
                     self._send(401, "sign in required", "text/plain")
@@ -380,7 +386,7 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None, a
             if path in ("/", ""):
                 self._redirect("/gallery/")
                 return False
-            if not (path.startswith("/gallery/") or path.startswith("/captures/")):
+            if not (path.startswith("/gallery/") or path.startswith("/captures/") or _is_label(path)):
                 self._send(404, "not found", "text/plain")
                 return False
             if auth:
@@ -393,6 +399,10 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None, a
             return True
 
         def do_POST(self):
+            if _is_label(urlsplit(self.path).path):          # swipe labeler (label.py)
+                if self._gate():
+                    label.handle(self)
+                return
             if urlsplit(self.path).path != "/login":
                 return self._send(405, "method not allowed", "text/plain")
             ip = self._ip()
@@ -418,6 +428,8 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None, a
 
         def do_HEAD(self):
             if self._gate():
+                if _is_label(urlsplit(self.path).path):
+                    return label.handle(self)
                 return super().do_HEAD()
 
         def list_directory(self, path):  # never list directories
@@ -431,13 +443,15 @@ def serve(host: str = "127.0.0.1", port: int = 8765, root: Path | None = None, a
                 # archived markup is evidence, not code: no scripts, opaque origin, no network
                 self.send_header("Content-Security-Policy",
                                  "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' 'self'")
-            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Cache-Control", getattr(self, "cache_control", None) or "no-cache")
             super().end_headers()
 
         def do_GET(self):
             if not self._gate():
                 return
             path = self.path.split("?", 1)[0]
+            if _is_label(path):
+                return label.handle(self)
             if path.startswith("/captures/") and path.endswith(".html.zst"):
                 return self._zst_html(path)
             if "Range" in self.headers:

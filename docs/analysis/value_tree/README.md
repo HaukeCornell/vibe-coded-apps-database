@@ -62,9 +62,23 @@ Every norm carries one of three labels, shown in both figures:
 
 **Value groups (draft 5).** To keep the tree readable, values sit in five light groups, by whose interest they protect (direct and indirect stakeholders, as in value sensitive design; Friedman, Kahn & Borning 2003): *Access* (Universality, Universal usability, Freedom from bias), *Respect for the person* (Informed consent, Privacy, Autonomy), *Trust and responsibility* (Transparency; Safety and Accountability are being added), *Beyond the visitor* (Ownership and property for creators, Environmental sustainability for everyone else) and *Style* (Aesthetics). The groups only organise the figures: scores are never pooled within a group.
 
-Counts: 9 established, 15 adapted, 14 new. Of the 19 norms measured now, 9 are established, 6 adapted and 4 new (flashy effects, says it is AI-made, controls work, runs without the platform). The new ones are marked † in the profile figure until coders have checked them.
+Counts (draft 7): 10 established, 19 adapted, 14 new; 43 norms under 12 values. Of the 21 norms measured now, 9 are established, 6 adapted and 6 new (flashy effects, says it is AI-made, controls work, runs without the platform, well crafted, distinctive). The new ones are marked † in the profile figure until coders have checked them.
 
 **UEEQ ratings by an LLM** go into a separate norm, "Feels fair to use", labelled new. The two coders rate the same apps with the UEEQ items, and the LLM's ratings count only if they agree with the coders. The UEEQ was built for people who have used a product; an LLM reads only the page text. The questionnaire is the PI's own (Rhomberg & Sandhaus 2024), which the paper should state.
+
+## Added in draft 7: sloppiness, craft, human validation, comparison samples
+
+**Sloppiness and craft (Impeccable × Hayatt).** Impeccable 4.13.1 (engine 0.1.35) runs over the offline replay of each app at 1440x900 and fires design rules. Two counts come from it (D-050):
+- **slop_rules**, the number of distinct stock "AI-generated" patterns on the page (purple or neon palettes, icon tiles above headings, eyebrow chips, kickers, nested cards, glow, buzzwords...), with categories after Hayatt's Slop-Detector. Gradient text is left out because it is already counted under "Expressive and flashy" (agreement 0.987). Explore, pooled: mean 2.03, median 2; 21% of apps show none.
+- **craft_rules**, the number of distinct quality problems (line length, tiny text, unbalanced headings, overlapping text, overflow, cramped padding...), leaving out what axe or the console already measure. Mean 1.23; correlation with slop_rules 0.47.
+
+Sloppiness measures "Distinctive" and craft measures "Well crafted", both under Aesthetics. Sloppiness is reported as a style, like the rest of Aesthetics: a stock pattern is not a defect. Both are new and not yet checked against what people see.
+
+**Human validation.** A swipe labeler at `/label/` in the signed-in gallery (D-052): one question per card, yes / no / unsure, made for a phone on a bad connection. It buffers items and screenshots on the phone, keeps answers in an outbox when offline, and syncs later. Each item goes to 2 coders, and the detector's verdict is never shown. First tasks: `click_test` (100 clicks, 60 called dead and 40 called working by the detector, with screenshots before and after) and `slop_rules_v2` (60 items, a pattern fired or not, matched on page height). Only pooled agreement is reported.
+
+**Human-made comparison samples** (D-053, `docs/analysis/comparison/PLAN.md`).
+- (a) UIM's Tranco reference set (700 popular home pages): vibe-coded medians sit at Tranco's 8th–18th percentile on contour density, JPEG size and colourfulness. Capture settings differ, which probably overstates the gap.
+- (b) Wayback copies of 2019–21 hobby sites on free hosts. In a 30-page pilot, 9 replays were complete enough for visual measures. Pages that lost images or fonts to Wayback's rate limit are replayed again, never coded, because the dropped pages held all the shadows and hover effects. The pilot supports no claim yet; the full run needs about 2,100–3,300 candidates for 1,000 usable pages.
 
 ## Added in draft 6: Safety and Accountability
 
@@ -86,7 +100,7 @@ Rates are pooled over the 2,263 exploration apps from hosted builders, as for ev
 
 **Buttons and links do something** (click test; new). Each app's home page is replayed offline from its archived copy. Every request is answered from the archive or blocked, so no click reaches a live server and forms cannot send anything. Up to 12 visible controls per app are drawn at random and clicked one at a time. A click counts as working if any of these follow: the address changes; a tab or dialog opens; the page scrolls (except a bare `#` jumping to the top); a request is sent; the DOM changes; or more than 0.2% of the screen changes. DOM and screen changes count only outside the regions that were already moving before the click, and outside the control itself. External links, links to the page already shown, and controls covered by something else are not clicked. **Checking screenshots caught errors twice, all fixed before any per-platform look.** Version 1 missed canvas games, whose screen changes the DOM check could not see, and discarded changes to parent elements of anything already moving. Version 2 clicked beside controls that hover effects lift by 20–50 px, so it counted working anchors as dead, and it counted a bare `#` jumping to the top as working. Version 3 locates the control again just before the click, ignores the jump after a bare `#`, and reloads the page after any jump.
 
-**Results (version 4, exploration split, pooled).** 2,331 apps; 2,099 had at least one testable control; 17,661 clicks. 24% of clicks did nothing; 53% of apps have at least one dead control; 8% of apps have only dead ones (median share per app 8%). Of the dead clicks, 46% are bare `#` placeholder links, 6% named anchors whose target is missing, and 48% buttons and other controls. Version 4 replays fully offline (shared replay module, D-049); it agrees with version 3 on 98.5% of apps (r = .998). The 15 apps it loses failed to load because their start page redirected to an address the archive does not hold, which version 3 had fetched live. Controls covered by something (cookie banners, overlays, loading screens) were skipped.
+**Results (version 4, exploration split, pooled).** 2,331 apps; 2,111 had at least one testable control; 17,758 clicks. 24% of clicks did nothing; 53% of apps have at least one dead control; 8% of apps have only dead ones (median share per app 8%). Of the dead clicks, 46% are bare `#` placeholder links, 6% named anchors whose target is missing, and 48% buttons and other controls. Version 4 replays fully offline (shared replay module, D-049, D-050); it agrees with version 3 on 98.5% of apps (r = .998). 15 apps still fail to load because their start page is not in the archive. Controls covered by something (cookie banners, overlays, loading screens) were skipped. A rerun of 120 apps changed 5 of 1,013 verdicts, all small DOM changes that come and go between runs: the click test has a little run-to-run noise.
 
 **Precision, from before/after screenshots** (30 dead and 20 working clicks, random): 25 of 30 dead verdicts were right. Three were controls that cannot fail where they are (an already selected tab, a `#top` link on a page already at the top), one was a filter whose data was blocked offline, and one was a game-mode card whose thin selection border was too small for the screen check. All 20 working verdicts were right (three were navigation to a page not in the archive, which counts as doing something). So roughly one dead verdict in six is not a broken control; this norm stays marked † until the coders' check.
 
@@ -114,12 +128,12 @@ Rates are pooled over the 2,263 exploration apps from hosted builders, as for ev
 | Google Fonts | Already counted as a company in "Few third parties". It loads in China (PI's test, no VPN) |
 | CO2 estimate | Computed from page weight, so it would count the same thing twice. Usable as a unit when reporting |
 | Ad trackers, session recording | Already part of "Asks before it tracks" |
-| Shadows, hover effects | On 87% and 67% of apps: too common to tell the builders apart. They may still separate AI-made from human-made sites; that needs a human-made comparison sample (see Still open) |
+| Shadows, hover effects | On 86% and 67% of apps: too common to tell the builders apart. They may still separate AI-made from human-made sites; that needs a human-made comparison sample (see Still open) |
 | Other UIM screenshot metrics (symmetry, white space, grid, colour harmony) | Candidates for "Well crafted" and "Clean and simple" once a person has checked them |
 
 ## Still open
 
-- **A human-made comparison sample.** Shadows (87%) and hover effects (67%) are on most AI-made apps, which makes them useless for comparing builders. They could still be AI defaults, but only if human-made sites use them less. Our archive has no human-made sites. Options: (a) small web apps from before AI coding tools, such as Wayback Machine copies of Netlify, Vercel and GitHub Pages sites from 2019–2021, which match our apps in kind; (b) the 700 Tranco home pages in UIM's reference set, which are large professional sites and so less comparable. Both are public pages, measured with the same pipeline.
+- **A human-made comparison sample.** Shadows (86%) and hover effects (67%) are on most AI-made apps, so they cannot compare builders, but they could be AI defaults if human-made sites use them less. Both samples are now set up (draft 7): UIM's Tranco set, and Wayback copies of 2019–21 hobby sites (pilot done; full run pending the PI's go).
 - **Friedman's other five values.** Accountability is a norm under transparency; calmness is partly covered by "Respects people's attention". Human welfare, trust and identity are left out because a page alone does not show them.
 - **Values that conflict.** A "Made with ..." badge serves transparency but takes space the creator may want to own. We count it under transparency only.
 - **Ownership mixes two kinds of evidence.** Three norms come from the terms (one answer per platform), two from the apps. They need their own table beside the profile chart.
@@ -218,8 +232,8 @@ Exploration split only. It shows the format of the final figure, not final resul
 ## Next steps
 
 1. **Agreed** with the PI: the ten values, informed consent as its own value, and "enough buttons" meaning easy to hit and working.
-2. **Validate the new measures** with the coders: a sample of clicks judged from before/after screenshots (`pipeline/tools/dead_controls_check.py`); AI statements; dark-pattern candidates against Gray et al. (2024).
-3. **Decide on a human-made comparison sample** (Still open).
+2. **Validate the new measures** with the coders in the swipe labeler: clicks (`click_test`) and stock patterns (`slop_rules_v2`) are ready; AI statements and dark-pattern candidates (against Gray et al. 2024) are next.
+3. **Run the Wayback comparison sample in full** and decide whether to recapture the Tranco pages with our pipeline.
 4. **Read the terms and export docs** of every platform with a second reader, for the three ownership norms.
 5. **Verify** each norm: do its measures agree with each other, stay distinct from other norms, and match human judgement?
 6. **Expert check** of the links: ask a few outside researchers to sort measures under norms and norms under values, and report their agreement.
@@ -256,6 +270,8 @@ Tools as run, with versions. Cite the tool and the paper that defines the measur
 - retire.js 5.7.0 and its vulnerability repository (2026-12-18). https://github.com/RetireJS/retire.js
 - Mozilla HTTP Observatory, tests and scoring. https://developer.mozilla.org/en-US/observatory/docs/tests_and_scoring
 - Regulation (EU) 2022/2065 (Digital Services Act), Arts. 6 and 16; German Digitale-Dienste-Gesetz §5.
+- Bakaus, P. Impeccable, version 4.13.1 (engine 0.1.35), design-quality rules. https://github.com/pbakaus/impeccable
+- Hayatt. Slop-Detector (categories only; the repository has no licence). https://github.com/hayattcodes/Slop-Detector
 
 **Tools and the measures they implement** (cite these for the measures):
 - Google. Lighthouse, version 13.7.0. https://github.com/GoogleChrome/lighthouse

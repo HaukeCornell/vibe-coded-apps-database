@@ -1,7 +1,8 @@
 """Buttons and links that do nothing: a click test on the archived copy of each app's home page.
 
-The page is replayed OFFLINE from its WACZ: every request is answered from the archive or aborted, so a click
-never reaches the live app or any other server (forms cannot submit anything).
+The page is replayed OFFLINE from its WACZ through vibecap.replay: every request is answered from the archive or aborted,
+archived redirects are resolved inside the archive, WebSockets are mocked and Chromium sits behind a dead proxy, so a
+click never reaches the live app or any other server (forms cannot submit anything). v3 lacked the last three (D-049).
 For each app, up to N visible controls (links, buttons, role=button, clickable inputs) are drawn at random (seeded).
 External links, mailto: and tel: are not clicked: they go somewhere by definition and are counted apart.
 Links to the page already shown (a logo linking to / on the home page) are not clicked either: they cannot be tested there.
@@ -14,17 +15,23 @@ The click DID SOMETHING if any of these happened during the click window:
   leaving out: style changes on the control itself (press animations), ripple effects, focus/hover/press markers;
   or more than 0.2% of the screen changed visibly, outside the control and outside regions that moved in the idle window
   (this catches canvas games and crashes to a blank page, which the DOM check misses).
+A bare '#' link (href="#", the placeholder) jumps to the top of the page: that jump is not a function, so for such a
+  click the scroll and the screen change (and DOM changes, which a scroll triggers) are ignored once the page jumped;
+  it counts only by a dialog, new tab, request or a real navigation. Named anchors (#contact, #top) count when they scroll.
+The control is located again after the hover, just before the click: hover effects that lift a control by 20-50 px
+  made v2 click beside it (v2 counted working anchors as dead and bare '#' jumps as working; fixed in v3).
 Otherwise it DID NOTHING. Per app: n tested, n dead, share dead.
 
 Run from pipeline/: PYTHONPATH=. .venv/bin/python tools/dead_controls.py [--limit K] [--workers 6] [--split explore]
-Writes <CATALOG>/metrics_effects/dead_controls.parquet (one row per app) and dead_controls_clicks.parquet (one row per click).
+Writes <CATALOG>/metrics_effects/dead_controls.parquet (one row per app) and dead_controls_clicks.parquet (one row per click);
+with --split confirm the same files in <CATALOG>/metrics_confirm/ (VIBECAP_METRICS_ROOT overrides <CATALOG>, see vibecap/analysis/splits.py).
+--ids/--ids-file only print (explore); add --replace to rerun those apps and replace their rows in both files.
 """
 import argparse
 import asyncio
 import json
 import random
 import sys
-import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -35,9 +42,10 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-VERSION = "dead-controls-2"
+from vibecap import replay
+
+VERSION = "dead-controls-4"   # 4: vibecap.replay (redirects resolved in the archive, WebSockets mocked, dead proxy)
 N, IDLE, WINDOW, SCROLL = 12, 800, 1200, 20
-DROP = {"content-encoding", "content-length", "transfer-encoding", "content-security-policy", "strict-transport-security", "set-cookie"}
 
 SEL = "a[href],button,[role=button],[role=link],[role=tab],[role=menuitem],input[type=button],input[type=submit],input[type=reset],summary,[onclick]"
 PATH = "const path = e => { const p = []; while (e && e.nodeType === 1 && e !== document.documentElement) { p.unshift(e.tagName + ':' + [...e.parentNode.children].indexOf(e)); e = e.parentNode; } return p.join('/'); };"
@@ -87,6 +95,10 @@ WATCH = r"""([sel, want]) => {
 }"""
 
 
+HERE = r"""() => { const el = window.__dc.el; if (!el.isConnected) return null; const r = el.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y);
+  return {x, y, w: r.width, h: r.height, covered: !(top && (top === el || el.contains(top)))}; }"""
+
 PIX = 0.002          # share of the viewport that must change visibly (outside the control and outside regions moving anyway)
 
 
@@ -110,32 +122,7 @@ def pixels_changed(a, b, c, box):
     return float(((np.abs(c - b) > 24) & ~m).mean())
 
 
-def load_archive(wacz):
-    from warcio.archiveiterator import ArchiveIterator
-    resp = {}
-    with zipfile.ZipFile(wacz) as z:
-        for name in z.namelist():
-            if not name.endswith((".warc.gz", ".warc")) or "screenshots" in name:
-                continue
-            with z.open(name) as fh:
-                for rec in ArchiveIterator(fh):
-                    if rec.rec_type != "response" or rec.http_headers is None:
-                        continue
-                    u = rec.rec_headers.get_header("WARC-Target-URI")
-                    if not u or u in resp or not u.startswith("http"):
-                        continue
-                    try:
-                        body = rec.content_stream().read()
-                    except Exception:
-                        continue
-                    st = int(rec.http_headers.get_statuscode() or 200)
-                    hd = {k: v for k, v in rec.http_headers.headers if k.lower() not in DROP}
-                    resp[u] = (st, hd, body)
-    loose = {}
-    for u, v in resp.items():
-        s = urlsplit(u)
-        loose.setdefault(urlunsplit((s.scheme, s.netloc, s.path, "", "")), v)
-    return resp, loose
+from vibecap.replay import load_archive  # noqa: E402  (re-exported: other tools import it from here)
 
 
 async def run_app(cid, cdir, url, n=N, seed=0):
@@ -144,25 +131,16 @@ async def run_app(cid, cdir, url, n=N, seed=0):
     host = urlsplit(url).hostname
     log = {"req": []}
 
-    async def route(r):
-        u = r.request.url
-        s = urlsplit(u)
-        v = resp.get(u) or resp.get(u.split("#")[0]) or loose.get(urlunsplit((s.scheme, s.netloc, s.path, "", "")))
-        if r.request.resource_type != "document" or v is None or not log.get("loaded"):
-            log["req"].append(u)
-        if v is None or r.request.resource_type in ("websocket", "eventsource"):
-            return await r.abort()
-        st, hd, body = v
-        if 300 <= st < 400:
-            return await r.fulfill(status=st, headers=hd, body=b"")
-        await r.fulfill(status=st, headers=hd, body=body)
+    def on_route(req, found):
+        if req.resource_type != "document" or not found or not log.get("loaded"):
+            log["req"].append(req.url)
 
     out = {"capture_id": cid, "dc_version": VERSION}
     clicks = []
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=["--disable-gpu"])
+        b = await p.chromium.launch(**replay.launch_kwargs())
         ctx = await b.new_context(viewport={"width": 1440, "height": 900}, service_workers="block", accept_downloads=False)
-        await ctx.route("**/*", route)
+        await replay.install(ctx, resp, loose, on_route=on_route)
         pg = await ctx.new_page()
 
         async def fresh():
@@ -216,6 +194,13 @@ async def run_app(cid, cdir, url, n=N, seed=0):
                 shot_a = await snap(pg)
                 await pg.wait_for_timeout(IDLE)
                 shot_b = await snap(pg)
+                now = await pg.evaluate(HERE)         # hover effects can move the control: click where it is now
+                if not now or now["covered"] or now["w"] < 4 or now["h"] < 4:
+                    clicks.append({"capture_id": cid, **{k: c[k] for k in ("path", "tag", "role", "href", "type", "text", "x", "y")}, "error": "moved away after hover"})
+                    dirty = True
+                    continue
+                ok.update(now)
+                vx, vy = now["x"], now["y"]
                 idle_req = set(log["req"])
                 u0 = pg.url
                 await pg.evaluate("window.__dc.phase = 'click'")
@@ -236,19 +221,22 @@ async def run_app(cid, cdir, url, n=N, seed=0):
                 if frag:
                     f = pg.url.partition("#")[2]
                     moved = f[:1] in ("/", "!")                                   # hash routing is navigation
-                    in_page = bool(f) and f.lower() not in ("top", "home")
+                    in_page = bool(f)
                 try:
                     hs = await pg.evaluate("window.__dc ? window.__dc.hits.slice(0, 50) : null")
                     hits = -1 if hs is None else len(hs)
                     y1 = await pg.evaluate("scrollY")
                 except Exception:                    # navigated away: the context is gone
                     hs, hits, y1, moved = None, -1, y0, True
-                scrolled = abs(y1 - y0) > SCROLL and not (frag and not in_page)    # '#' jumps to the top: not a function
-                did = moved or ev["pages"] or ev["dialog"] or bool(new_req) or scrolled or hits > 0 or (px or 0) > PIX
+                jumped = abs(y1 - y0) > SCROLL
+                if frag and not in_page and jumped:   # bare '#' jumped to the top: ignore the jump and what it set off
+                    did = moved or ev["pages"] or ev["dialog"] or bool(new_req)
+                else:
+                    did = moved or ev["pages"] or ev["dialog"] or bool(new_req) or jumped or hits > 0 or (px or 0) > PIX
                 clicks.append({"capture_id": cid, **{k: c[k] for k in ("path", "tag", "role", "href", "type", "text", "x", "y")},
                                "url_changed": moved, "new_tab": ev["pages"], "dialog": ev["dialog"], "new_requests": len(new_req),
                                "scrolled": abs(y1 - y0), "dom_changes": hits, "pixels_changed": px, "dom_sample": "; ".join(sorted(set(hs or []))[:4]), "did_something": bool(did)})
-                dirty = bool(did)
+                dirty = bool(did) or frag or jumped     # reload after any jump too, so the next click starts clean
                 for extra in ctx.pages[1:]:
                     await extra.close()
             except Exception as e:
@@ -269,19 +257,35 @@ def one(a):
 
 
 def main():
-    from vibecap import config
+    from vibecap.analysis import splits
     from vibecap.cli import _catalog_con
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int)
+    ap.add_argument("--limit", type=int, help="only the first K capture_ids in the fixed hash order of splits.select "
+                                               "(apps already done are skipped, not replaced by others)")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--split", choices=splits.SPLITS, default="explore")
     ap.add_argument("--ids", nargs="*")
+    ap.add_argument("--test-out", help="with --ids: also write the clicks of this test run to this parquet")
+    ap.add_argument("--ids-file", help="read the --ids from this text file (one capture_id per line)")
+    ap.add_argument("--replace", action="store_true",
+                    help="with --ids: rerun these apps and replace their rows in both output files (other rows untouched; "
+                         "no per-app printout)")
     a = ap.parse_args()
-    f = pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "explore_frame.parquet")
+    if a.ids_file:
+        a.ids = (a.ids or []) + [l.strip() for l in Path(a.ids_file).read_text().splitlines() if l.strip()]
+    if a.ids and splits.quiet(a.split):
+        ap.error("--ids prints per-app results: use it on the exploration split only")
+    if a.replace and not a.ids:
+        ap.error("--replace needs --ids or --ids-file")
+    f = splits.load(a.split, a.limit)      # --limit: the same hash-ordered apps as every other tool (vibecap.analysis.splits)
     con = _catalog_con()
     dirs = dict(con.execute("select capture_id,capture_dir from captures").fetchall())
     ids = a.ids or list(f["capture_id"])
-    out_p = config.CATALOG_DIR / "metrics_effects" / "dead_controls.parquet"
-    clk_p = config.CATALOG_DIR / "metrics_effects" / "dead_controls_clicks.parquet"
+    stray = set(ids) - set(splits.load(a.split)["capture_id"])
+    if stray:
+        ap.error(f"{len(stray)} ids are not in the {a.split} split, e.g. {sorted(stray)[0]}")
+    out_p = splits.metrics_dir(a.split) / "dead_controls.parquet"
+    clk_p = splits.metrics_dir(a.split) / "dead_controls_clicks.parquet"
     done = set(pd.read_parquet(out_p)["capture_id"]) if out_p.exists() and not a.ids else set()
     todo = [c for c in ids if c not in done][: a.limit]
     args = []
@@ -301,8 +305,19 @@ def main():
                 if not a.ids:
                     R.to_parquet(out_p, index=False); C.to_parquet(clk_p, index=False)
                 print(f"{k}/{len(args)}", flush=True)
-    if a.ids:
+    if a.replace:                          # rows of the rerun apps are replaced, never duplicated; other rows untouched
+        R, C = pd.DataFrame(rows), pd.DataFrame(clicks)
+        redo = set(R["capture_id"]) if len(R) else set()
+        R0, C0 = pd.read_parquet(out_p), pd.read_parquet(clk_p)
+        R = pd.concat([R0[~R0["capture_id"].isin(redo)], R], ignore_index=True)
+        C = pd.concat([C0[~C0["capture_id"].isin(redo)], C], ignore_index=True)
+        assert R["capture_id"].is_unique
+        R.to_parquet(out_p, index=False); C.to_parquet(clk_p, index=False)
+        print(f"replaced {len(redo)} apps: {len(R)} app rows, {len(C)} click rows -> {out_p}")
+    elif a.ids:
         print(pd.DataFrame(rows).to_string()); print(pd.DataFrame(clicks).to_string())
+        if a.test_out:
+            pd.DataFrame(clicks).to_parquet(a.test_out, index=False)
 
 
 if __name__ == "__main__":

@@ -16,9 +16,11 @@ builder_backend  During the visit the app fetched data or stored files from the 
                (/api/apps/, /api/entities/, /api/functions/), media.base44.com, Manus's API (usage pings left out)
                and uploads. Code served from the builder's CDN (Meku) is hosting, counted in on_builder_domain. Badges and analytics scripts do not count here (they count as third parties).
 
-Run from pipeline/: PYTHONPATH=. .venv/bin/python tools/value_tree_detectors.py
-Writes <CATALOG>/metrics_effects/detector_flags.parquet and capture_dirs.parquet (for darkpattern_apply.py).
+Run from pipeline/: PYTHONPATH=. .venv/bin/python tools/value_tree_detectors.py [--split explore|confirm] [--limit N] [--redo]
+Writes <root>/metrics_effects (or metrics_confirm, by --split)/detector_flags.parquet and capture_dirs.parquet (for darkpattern_apply.py).
+Resumes unless the tool changed or --redo. On the confirmation split it prints counts only.
 """
+import argparse
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -28,7 +30,7 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-from vibecap import config
+from vibecap.analysis import splits
 from vibecap.analysis.features import _zread
 from vibecap.cli import _catalog_con
 
@@ -99,13 +101,26 @@ def one(a):
 
 
 def main():
-    f = pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "explore_frame.parquet")
+    ap = splits.add_args(argparse.ArgumentParser())
+    ap.add_argument("--redo", action="store_true", help="recompute every app (otherwise apps done by this version of the tool are kept)")
+    a = ap.parse_args()
+    f = splits.load(a.split, a.limit)
+    m = splits.metrics_dir(a.split)
     dirs = dict(_catalog_con().execute("select capture_id,capture_dir from captures").fetchall())
-    pd.DataFrame({"capture_id": f["capture_id"], "capture_dir": f["capture_id"].map(dirs)}).to_parquet(
-        config.CATALOG_DIR / "metrics_effects" / "capture_dirs.parquet", index=False)
+    cd = pd.DataFrame({"capture_id": f["capture_id"], "capture_dir": f["capture_id"].map(dirs)})
+    if a.limit is not None and (m / "capture_dirs.parquet").exists():       # a test run must not shrink the full list
+        cd = pd.concat([pd.read_parquet(m / "capture_dirs.parquet"), cd]).drop_duplicates("capture_id")
+    cd.to_parquet(m / "capture_dirs.parquet", index=False)
+    out = m / "detector_flags.parquet"
+    old = splits.cached(out, __file__, a.redo)
+    done = set() if old is None else set(old["capture_id"])
+    todo = [c for c in f["capture_id"] if c not in done]
     with ThreadPoolExecutor(8) as ex:
-        r = pd.DataFrame(ex.map(one, [(c, dirs[c]) for c in f["capture_id"]]))
-    r.to_parquet(config.CATALOG_DIR / "metrics_effects" / "detector_flags.parquet", index=False)
+        r = pd.DataFrame(list(ex.map(one, [(c, dirs[c]) for c in todo])))
+    r = splits.write(r, out, __file__, old, a.limit)     # --limit: merged into the file, never shrinks it
+    print(f"detector flags {a.split}: {len(todo)} computed, {len(r)} rows -> {out}; capture_dirs {len(cd)} rows")
+    if splits.quiet(a.split):
+        return                                         # sealed split: no rates
     h = r.merge(f[["capture_id", "grp"]])
     h = h[h.grp != "ide_agents"]
     print(f"hosted apps {len(h)}; AI disclosed {h.ai_disclosed.mean():.1%} (names builder {h.ai_names_builder.mean():.1%});"

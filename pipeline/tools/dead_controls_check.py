@@ -14,6 +14,7 @@ import pandas as pd
 from PIL import Image, ImageDraw
 
 import dead_controls as dc
+from vibecap import replay
 from vibecap import config
 from vibecap.cli import _catalog_con
 
@@ -24,16 +25,10 @@ async def shoot(row, cdir, out):
     url = json.loads((Path(cdir) / "meta.json").read_text())
     url = url.get("final_url") or url["url"]
 
-    async def route(r):
-        v = resp.get(r.request.url) or resp.get(r.request.url.split("#")[0])
-        if v is None:
-            return await r.abort()
-        await r.fulfill(status=v[0], headers=v[1], body=b"" if 300 <= v[0] < 400 else v[2])
-
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(**replay.launch_kwargs())
         ctx = await b.new_context(viewport={"width": 1440, "height": 900}, service_workers="block")
-        await ctx.route("**/*", route)
+        await replay.install(ctx, resp, loose)
         pg = await ctx.new_page()
         pg.on("dialog", lambda d: asyncio.ensure_future(d.dismiss()))
         await pg.goto(url, wait_until="load", timeout=20000)

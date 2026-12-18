@@ -1,7 +1,8 @@
 """Proves the offline replay sends nothing out: replays archived apps with Chromium's proxy pointed at a local listener
 that counts every connection attempt (instead of the dead port). Anything that escapes the archive routing shows up there.
 --old replays with the pre-D-049 route (fulfilled 3xx, no WebSocket mock) for contrast; it should leak.
-Also opens a WebSocket and an EventSource from a test page served from the archive map, to check those are contained.
+Also opens a WebSocket and an EventSource from a test page served from the archive map, and sends beacons while that page
+unloads, to check those are contained.
 Run from pipeline/: PYTHONPATH=. .venv/bin/python tools/replay_leak_test.py [--old] [--n 10] [--ids ID ...]
 """
 import argparse
@@ -19,7 +20,10 @@ WS_PAGE = b"""<!doctype html><title>t</title><script>
 try { new WebSocket('wss://realtime.example-supabase.co/socket'); } catch (e) {}
 try { new EventSource('https://events.example.com/stream'); } catch (e) {}
 fetch('https://api.example.com/x').catch(() => 0);
-</script>"""
+addEventListener('pagehide', () => { navigator.sendBeacon('/beacon', 'x'); fetch('/ka', {method: 'POST', body: 'y', keepalive: true});
+  new Image().src = '/img'; });
+</script><body onunload="new Image().src='/img-unload'">"""          # unload beacons: they escaped context.route before
+                                                                      # replay.NO_UNLOAD_REQUESTS (2026-12-18)
 
 
 def listener():
@@ -71,6 +75,8 @@ async def run(cdir, url, port, old):
             await pg.goto(url, wait_until="load", timeout=20000)
             await pg.wait_for_timeout(1500)
             await pg.mouse.wheel(0, 4000); await pg.wait_for_timeout(1500)
+            if cdir is None:                          # leave the test page so its unload handlers run
+                await pg.evaluate("location.href = '/missing'"); await pg.wait_for_timeout(1500)
         except Exception:
             pass
         await b.close()

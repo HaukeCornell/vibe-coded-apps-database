@@ -1,4 +1,4 @@
-# Value tree, draft 6 (2026-12-18). Single source for both figures and for the profile scores.
+# Value tree, draft 7 (2026-12-18). Single source for both figures and for the profile scores.
 # value -> norm -> measures. status: now = in the data | build = evidence is archived, detector to be written or validated
 #                                    human = needs human coding or a check against human labels first
 #                                    terms = read from the platform's terms of service: one answer per platform, not per app
@@ -7,7 +7,7 @@
 # tier: established = a published tool or standard, used as published | adapted = an established definition applied by us, or our own rule checked against one
 #       new = our own measure or an LLM judgement, to be validated against human coding
 # who: whose value it is. visitor = people who use the app; creator = the person who had it built.
-version: draft-6
+version: draft-7
 # groups: a light grouping of values into families, by whose interest they protect (VSD direct and indirect
 # stakeholders; Friedman, Kahn & Borning 2003). Only for reading the figures: scores are never pooled by group.
 groups:
@@ -168,7 +168,9 @@ values:
          components: {fx_gradient: 1, fx_gradient_text: 1, fx_blur_glass: 1, fx_animation: 1, fx_motion_lib: 1, fx_3d: 1}}
       - {norm: Colourful, tier: established, short: Colourful, relation: contributes, status: now,
          measures: "colourfulness (Hasler & Süsstrunk 2003)", components: {m15_0: 1}}
-      - {norm: Well crafted, tier: new, short: Crafted, relation: contributes, status: build,
-         measures: "consistent fonts, type sizes, spacing and colours"}
-      - {norm: Distinctive, tier: new, short: Distinctive, relation: contributes, status: build,
-         measures: "visual distance from the builder's blank template and from its other apps"}
+      - {norm: Well crafted, tier: new, short: Crafted, relation: contributes, status: now,
+         measures: "distinct Impeccable 4.13.1 (engine 0.1.35) quality rules fired on the offline replay at 1440x900: line length, stragglers, undersized or tiny text, unbalanced headings, text occlusion, overflow, cramped padding, tight leading...; contrast and heading rules (taken from axe), script errors (console), broken images (archive gaps), DESIGN.md rules and style choices (hard offset shadow, organic clip-path) left out; still to build: consistent fonts, type sizes, spacing and colours",
+         components: {craft_rules: -1}}
+      - {norm: Distinctive, tier: new, short: Distinctive, relation: contributes, status: now,
+         measures: "few stock 'AI-generated' design patterns (sloppiness): distinct slop rules Impeccable 4.13.1 (engine 0.1.35) fires on the offline replay at 1440x900, 30 of its 31 (purple or neon palettes, icon tiles above headings, eyebrow chips, kickers, nested cards, glow, buzzwords...; gradient text left out because it is fx_gradient_text under Flashy); categories after Hayatt's Slop-Detector. Descriptive, a school of taste like the rest of Aesthetics, and not the opposite of Flashy (dark glow and AI palette overlap gradients, kappa 0.09-0.38). Not yet checked against what people see (labeling/slop_rules_v2: 60 matched items, pooled precision/recall only). Still to build: visual distance from the builder's blank template and from its other apps",
+         components: {slop_rules: -1}}
