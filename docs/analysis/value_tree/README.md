@@ -60,6 +60,8 @@ Every norm carries one of three labels, shown in both figures:
 | **adapted** | An established definition applied by us, or our own rule checked against one | Lighthouse's compression rule applied to our network log; the China blocklist |
 | **new** | Our own measure or an LLM judgement. Reported only after it agrees with human coding | Links that lead nowhere, flashy effects, UEEQ ratings by an LLM |
 
+**Value groups (draft 5).** To keep the tree readable, values sit in five light groups, by whose interest they protect (direct and indirect stakeholders, as in value sensitive design; Friedman, Kahn & Borning 2003): *Access* (Universality, Universal usability, Freedom from bias), *Respect for the person* (Informed consent, Privacy, Autonomy), *Trust and responsibility* (Transparency; Safety and Accountability are being added), *Beyond the visitor* (Ownership and property for creators, Environmental sustainability for everyone else) and *Style* (Aesthetics). The groups only organise the figures: scores are never pooled within a group.
+
 Counts: 9 established, 15 adapted, 14 new. Of the 19 norms measured now, 9 are established, 6 adapted and 4 new (flashy effects, says it is AI-made, controls work, runs without the platform). The new ones are marked † in the profile figure until coders have checked them.
 
 **UEEQ ratings by an LLM** go into a separate norm, "Feels fair to use", labelled new. The two coders rate the same apps with the UEEQ items, and the LLM's ratings count only if they agree with the coders. The UEEQ was built for people who have used a product; an LLM reads only the page text. The questionnaire is the PI's own (Rhomberg & Sandhaus 2024), which the paper should state.

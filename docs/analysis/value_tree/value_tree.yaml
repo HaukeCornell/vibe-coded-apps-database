@@ -1,4 +1,4 @@
-# Value tree, draft 4 (2026-12-18). Single source for both figures and for the profile scores.
+# Value tree, draft 5 (2026-12-18). Single source for both figures and for the profile scores.
 # value -> norm -> measures. status: now = in the data | build = evidence is archived, detector to be written or validated
 #                                    human = needs human coding or a check against human labels first
 #                                    terms = read from the platform's terms of service: one answer per platform, not per app
@@ -7,7 +7,15 @@
 # tier: established = a published tool or standard, used as published | adapted = an established definition applied by us, or our own rule checked against one
 #       new = our own measure or an LLM judgement, to be validated against human coding
 # who: whose value it is. visitor = people who use the app; creator = the person who had it built.
-version: draft-4
+version: draft-5
+# groups: a light grouping of values into families, by whose interest they protect (VSD direct and indirect
+# stakeholders; Friedman, Kahn & Borning 2003). Only for reading the figures: scores are never pooled by group.
+groups:
+  - {group: Access, question: "Can everyone use it?", values: [Universality, Universal usability, Freedom from bias]}
+  - {group: Respect for the person, question: "Does it respect visitors' choices and data?", values: [Informed consent, Privacy, Autonomy]}
+  - {group: Trust and responsibility, question: "Can people trust it, and who answers for it?", values: [Transparency]}
+  - {group: Beyond the visitor, question: "What does it do for creators and the planet?", values: [Ownership and property, Environmental sustainability]}
+  - {group: Style, question: "Rival schools of taste, not better or worse", values: [Aesthetics]}
 values:
   - value: Universality
     definition: Anyone can reach the app, whatever their device, connection, country or language.
@@ -44,6 +52,15 @@ values:
          components: {share_dead: -1}}
       - {norm: Runs without errors, tier: adapted, short: Error-free, relation: removes obstacle, status: now,
          measures: "uncaught script error; failed request to the app's own server", components: {strict_exception: -1, strict_failed: -1}}
+  - value: Freedom from bias
+    definition: No group is left out or treated as the exception.
+    origin: Friedman
+    source: "Friedman, Kahn & Borning 2003, Table 1; Friedman & Nissenbaum 1996"
+    norms:
+      - {norm: Shows people in their diversity, tier: new, short: Diverse\npeople, relation: means, status: human,
+         measures: "who appears in images, as perceived by coders, reported only in aggregate"}
+      - {norm: Assumes no default person, tier: new, short: No default\nperson, relation: contributes, status: human,
+         measures: "names of example people; gendered wording"}
   - value: Informed consent
     definition: People know what happens to their data and agree to it freely.
     origin: Friedman
@@ -67,6 +84,30 @@ values:
          measures: "Content-Security-Policy header; HSTS header; everything loaded over HTTPS (Lighthouse)", components: {no_csp: -1, no_hsts: -1, not_https: -1}}
       - {norm: Collects only what it needs, tier: new, short: Collects little, relation: means, status: human,
          measures: "personal data fields asked for, judged against the app's purpose"}
+  - value: Autonomy
+    definition: People act on their own reasons, without pressure or tricks.
+    origin: Friedman
+    source: "Friedman, Kahn & Borning 2003, Table 1; Mathur et al. 2021; Chen et al., CHI 2026, on deceptive designs in LLM-generated components"
+    norms:
+      - {norm: Does not pressure or trick people, tier: adapted, short: No dark\npatterns, relation: removes obstacle, status: human,
+         measures: "coders judge candidate sentences against Gray et al. 2024 (the Yada et al. 2022 classifier only shortlists: alone it is ~10-15% precise here)"}
+      - {norm: Feels fair to use, short: Feels fair, tier: new, relation: contributes, status: build,
+         measures: "UEEQ items rated by an LLM from the page text, checked against coders' UEEQ ratings"}
+      - {norm: Respects people's attention, tier: adapted, short: Attention, relation: contributes, status: build,
+         measures: "autoplay; pop-up on arrival; endless animation; respects the reduced-motion setting"}
+  - value: Transparency
+    definition: People can see what the app is, who is behind it and how it works.
+    origin: AI ethics
+    source: "Among the values AI ethics guidelines most often name (Jobin et al. 2019, cited in Jakesch et al., FAccT 2022); W3C Ethical Web Principles 2.7 and 2.10. Includes Accountability from Friedman's list"
+    norms:
+      - {norm: Says that it was made with AI, tier: new, short: Says it is\nAI-made, relation: means, status: now, host: true,
+         measures: "visible badge or statement naming the AI builder ('Built with Bolt', 'Edit with Lovable')", components: {ai_disclosed: 1}}
+      - {norm: Says who is responsible, tier: new, short: Names who\nis responsible, relation: enables, status: build,
+         measures: "name, contact details or legal notice that open"}
+      - {norm: Lets people inspect how it works, tier: adapted, short: Inspectable, relation: means, status: build,
+         measures: "source maps; link to the source code"}
+      - {norm: Marks invented content as invented, tier: new, short: No invented\ncontent, relation: removes obstacle, status: human,
+         measures: "user counts, testimonials and people with no evidence and no 'example' label"}
   - value: Ownership and property
     definition: The people who had the app built can keep, move and control it.
     origin: Friedman
@@ -84,39 +125,6 @@ values:
          components: {builder_backend: -1}}
       - {norm: Built from open parts, tier: adapted, short: Open parts, relation: enables, status: build,
          measures: "licences of the code libraries; closed services the app depends on"}
-  - value: Transparency
-    definition: People can see what the app is, who is behind it and how it works.
-    origin: AI ethics
-    source: "Among the values AI ethics guidelines most often name (Jobin et al. 2019, cited in Jakesch et al., FAccT 2022); W3C Ethical Web Principles 2.7 and 2.10. Includes Accountability from Friedman's list"
-    norms:
-      - {norm: Says that it was made with AI, tier: new, short: Says it is\nAI-made, relation: means, status: now, host: true,
-         measures: "visible badge or statement naming the AI builder ('Built with Bolt', 'Edit with Lovable')", components: {ai_disclosed: 1}}
-      - {norm: Says who is responsible, tier: new, short: Names who\nis responsible, relation: enables, status: build,
-         measures: "name, contact details or legal notice that open"}
-      - {norm: Lets people inspect how it works, tier: adapted, short: Inspectable, relation: means, status: build,
-         measures: "source maps; link to the source code"}
-      - {norm: Marks invented content as invented, tier: new, short: No invented\ncontent, relation: removes obstacle, status: human,
-         measures: "user counts, testimonials and people with no evidence and no 'example' label"}
-  - value: Autonomy
-    definition: People act on their own reasons, without pressure or tricks.
-    origin: Friedman
-    source: "Friedman, Kahn & Borning 2003, Table 1; Mathur et al. 2021; Chen et al., CHI 2026, on deceptive designs in LLM-generated components"
-    norms:
-      - {norm: Does not pressure or trick people, tier: adapted, short: No dark\npatterns, relation: removes obstacle, status: human,
-         measures: "coders judge candidate sentences against Gray et al. 2024 (the Yada et al. 2022 classifier only shortlists: alone it is ~10-15% precise here)"}
-      - {norm: Feels fair to use, short: Feels fair, tier: new, relation: contributes, status: build,
-         measures: "UEEQ items rated by an LLM from the page text, checked against coders' UEEQ ratings"}
-      - {norm: Respects people's attention, tier: adapted, short: Attention, relation: contributes, status: build,
-         measures: "autoplay; pop-up on arrival; endless animation; respects the reduced-motion setting"}
-  - value: Freedom from bias
-    definition: No group is left out or treated as the exception.
-    origin: Friedman
-    source: "Friedman, Kahn & Borning 2003, Table 1; Friedman & Nissenbaum 1996"
-    norms:
-      - {norm: Shows people in their diversity, tier: new, short: Diverse\npeople, relation: means, status: human,
-         measures: "who appears in images, as perceived by coders, reported only in aggregate"}
-      - {norm: Assumes no default person, tier: new, short: No default\nperson, relation: contributes, status: human,
-         measures: "names of example people; gendered wording"}
   - value: Environmental sustainability
     definition: The app does its job with as little energy and material as possible.
     origin: Friedman
