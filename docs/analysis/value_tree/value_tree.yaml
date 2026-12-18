@@ -1,4 +1,4 @@
-# Value tree, draft 2 (2026-12-17). Single source for both figures and for the profile scores.
+# Value tree, draft 4 (2026-12-18). Single source for both figures and for the profile scores.
 # value -> norm -> measures. status: now = in the data | build = evidence is archived, detector to be written or validated
 #                                    human = needs human coding or a check against human labels first
 #                                    terms = read from the platform's terms of service: one answer per platform, not per app
@@ -7,7 +7,7 @@
 # tier: established = a published tool or standard, used as published | adapted = an established definition applied by us, or our own rule checked against one
 #       new = our own measure or an LLM judgement, to be validated against human coding
 # who: whose value it is. visitor = people who use the app; creator = the person who had it built.
-version: draft-3
+version: draft-4
 values:
   - value: Universality
     definition: Anyone can reach the app, whatever their device, connection, country or language.
@@ -49,7 +49,8 @@ values:
     source: "Friedman, Kahn & Borning 2003, Table 1 and section 4.1 (cookies in web browsers)"
     norms:
       - {norm: Asks before it tracks, tier: established, short: Asks before\ntracking, relation: means, status: now,
-         measures: "tracker or third-party cookie before any interaction", components: {any_tracker: -1, third_party_cookie: -1}}
+         measures: "tracker (DuckDuckGo Tracker Radar); cookies set before any interaction, all and third-party counted apart",
+         components: {any_tracker: -1, n_cookies: -1, n_third_party_cookies: -1}}
       - {norm: Says what it collects, tier: new, short: Says what\nit collects, relation: enables, status: build,
          measures: "privacy policy that opens, on apps that track or have a form"}
       - {norm: Makes refusing as easy as accepting, tier: adapted, short: Easy to\nrefuse, relation: means, status: human,
@@ -76,9 +77,10 @@ values:
       - {norm: The platform cannot take it down at will, tier: adapted, short: No sudden\ntakedown, relation: removes obstacle, status: terms,
          measures: "right to remove apps; notice period; who owns the web address"}
       - {norm: Creators can take the code elsewhere, tier: adapted, short: Can leave, relation: enables, status: terms,
-         measures: "code export; on which plan; what stays behind (database, logins)"}
-      - {norm: Runs without the platform, tier: new, short: Independent, relation: means, status: build,
-         measures: "still works when the platform's own scripts and services are blocked in the archived copy"}
+         measures: "code export as a zip or to GitHub; on the free plan or only paid; whether the database, logins and files can leave too (official docs)"}
+      - {norm: Runs without the platform, tier: new, short: Independent, relation: means, status: now, host: true,
+         measures: "fetches data or stored files from the builder's own servers (badges and analytics not counted)",
+         components: {builder_backend: -1}}
       - {norm: Built from open parts, tier: adapted, short: Open parts, relation: enables, status: build,
          measures: "licences of the code libraries; closed services the app depends on"}
   - value: Transparency
@@ -86,8 +88,8 @@ values:
     origin: AI ethics
     source: "Among the values AI ethics guidelines most often name (Jobin et al. 2019, cited in Jakesch et al., FAccT 2022); W3C Ethical Web Principles 2.7 and 2.10. Includes Accountability from Friedman's list"
     norms:
-      - {norm: Says that it was made with AI, tier: new, short: Says it is\nAI-made, relation: means, status: build,
-         measures: "builder badge or AI statement on the page"}
+      - {norm: Says that it was made with AI, tier: new, short: Says it is\nAI-made, relation: means, status: now, host: true,
+         measures: "visible badge or statement naming the AI builder ('Built with Bolt', 'Edit with Lovable')", components: {ai_disclosed: 1}}
       - {norm: Says who is responsible, tier: new, short: Names who\nis responsible, relation: enables, status: build,
          measures: "name, contact details or legal notice that open"}
       - {norm: Lets people inspect how it works, tier: adapted, short: Inspectable, relation: means, status: build,
@@ -100,7 +102,7 @@ values:
     source: "Friedman, Kahn & Borning 2003, Table 1; Mathur et al. 2021; Chen et al., CHI 2026, on deceptive designs in LLM-generated components"
     norms:
       - {norm: Does not pressure or trick people, tier: adapted, short: No dark\npatterns, relation: removes obstacle, status: human,
-         measures: "published text classifier (Yada et al. 2022), checked by coders against Gray et al. 2024"}
+         measures: "coders judge candidate sentences against Gray et al. 2024 (the Yada et al. 2022 classifier only shortlists: alone it is ~10-15% precise here)"}
       - {norm: Feels fair to use, short: Feels fair, tier: new, relation: contributes, status: build,
          measures: "UEEQ items rated by an LLM from the page text, checked against coders' UEEQ ratings"}
       - {norm: Respects people's attention, tier: adapted, short: Attention, relation: contributes, status: build,

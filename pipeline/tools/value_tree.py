@@ -127,6 +127,12 @@ def main():
     assert set(d["split"]) == {"explore"}
     d = d.merge(pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "strict_flags.parquet").drop(columns="why"), on="capture_id", validate="1:1")
     d = d.merge(pd.read_parquet(config.CATALOG_DIR / "metrics_effects" / "draft2_flags.parquet"), on="capture_id", validate="1:1")
+    for extra, cols in (("detector_flags", ["ai_disclosed", "n_cookies", "n_third_party_cookies", "builder_backend"]),
+                        ("dead_controls", ["share_dead"]), ("darkpattern_flags", ["dp_n50"])):
+        p = config.CATALOG_DIR / "metrics_effects" / f"{extra}.parquet"
+        if p.exists():
+            x = pd.read_parquet(p)[["capture_id"] + cols]
+            d = d.merge(x.assign(**{c: x[c].astype(float) for c in cols}), on="capture_id", how="left", validate="1:1")
     vals = {m["norm"]: (v["value"], m["components"]) for v in tree for m in v["norms"] if m["status"] == "now"}
     r = P.compute(d, P.load_speed(), values=vals)
     r.rename(columns={"panel": "value", "value": "norm"}).round(3).to_csv(OUT / "scores.csv", index=False)
