@@ -69,23 +69,23 @@ Universal usability,The page has a clear structure,lovable,249,48.722,1.082,46.6
 Universal usability,The page has a clear structure,manus,298,59.429,0.671,58.114,60.744,14.052,0.0,0.0,True
 Universal usability,The page has a clear structure,meku,295,53.419,0.786,51.879,54.959,4.352,0.0,0.0,False
 Universal usability,The page has a clear structure,v0,195,50.793,1.134,48.571,53.014,0.699,0.484,0.548,False
-Universal usability,Buttons and links do something,ai_studio,250,58.564,1.458,55.707,61.421,5.875,0.0,0.0,True
-Universal usability,Buttons and links do something,anycoder,261,35.485,2.104,31.362,39.608,-6.9,0.0,0.0,True
-Universal usability,Buttons and links do something,base44,173,63.61,1.709,60.26,66.96,7.963,0.0,0.0,True
-Universal usability,Buttons and links do something,bolt,242,52.267,1.804,48.731,55.803,1.257,0.209,0.256,False
-Universal usability,Buttons and links do something,deepsite,300,29.189,1.915,25.436,32.943,-10.866,0.0,0.0,True
-Universal usability,Buttons and links do something,ide_agents,69,68.595,2.449,63.795,73.396,7.592,0.0,0.0,True
-Universal usability,Buttons and links do something,lovable,249,59.066,1.551,56.026,62.106,5.844,0.0,0.0,True
-Universal usability,Buttons and links do something,manus,298,61.886,1.306,59.326,64.447,9.098,0.0,0.0,True
-Universal usability,Buttons and links do something,meku,295,31.267,1.586,28.159,34.375,-11.812,0.0,0.0,True
-Universal usability,Buttons and links do something,v0,195,58.665,1.837,55.064,62.266,4.716,0.0,0.0,True
+Universal usability,Buttons and links do something,ai_studio,250,58.172,1.434,55.361,60.983,5.698,0.0,0.0,True
+Universal usability,Buttons and links do something,anycoder,261,35.259,2.098,31.148,39.37,-7.028,0.0,0.0,True
+Universal usability,Buttons and links do something,base44,173,63.084,1.7,59.753,66.416,7.699,0.0,0.0,True
+Universal usability,Buttons and links do something,bolt,242,52.175,1.827,48.595,55.755,1.191,0.234,0.281,False
+Universal usability,Buttons and links do something,deepsite,300,29.31,1.923,25.541,33.079,-10.759,0.0,0.0,True
+Universal usability,Buttons and links do something,ide_agents,69,68.821,2.399,64.12,73.523,7.847,0.0,0.0,True
+Universal usability,Buttons and links do something,lovable,249,59.119,1.558,56.066,62.173,5.853,0.0,0.0,True
+Universal usability,Buttons and links do something,manus,298,62.108,1.318,59.524,64.692,9.185,0.0,0.0,True
+Universal usability,Buttons and links do something,meku,295,31.359,1.588,28.246,34.471,-11.738,0.0,0.0,True
+Universal usability,Buttons and links do something,v0,195,59.413,1.9,55.689,63.137,4.955,0.0,0.0,True
 Universal usability,Runs without errors,ai_studio,250,48.603,0.582,47.463,49.743,-2.401,0.016,0.023,False
 Universal usability,Runs without errors,anycoder,261,50.596,0.418,49.777,51.416,1.426,0.154,0.194,False
 Universal usability,Runs without errors,base44,173,51.941,0.311,51.331,52.55,6.238,0.0,0.0,False
 Universal usability,Runs without errors,bolt,242,51.499,0.367,50.779,52.219,4.08,0.0,0.0,False
 Universal usability,Runs without errors,deepsite,300,47.085,0.631,45.848,48.321,-4.622,0.0,0.0,False
 Universal usability,Runs without errors,ide_agents,69,50.347,0.797,48.784,51.909,0.435,0.663,0.716,False
-Universal usability,Runs without errors,lovable,249,50.508,0.42,49.685,51.332,1.21,0.226,0.273,False
+Universal usability,Runs without errors,lovable,249,50.508,0.42,49.685,51.332,1.21,0.226,0.275,False
 Universal usability,Runs without errors,manus,298,52.145,0.221,51.712,52.578,9.704,0.0,0.0,False
 Universal usability,Runs without errors,meku,295,49.377,0.494,48.41,50.345,-1.261,0.207,0.256,False
 Universal usability,Runs without errors,v0,195,48.246,0.726,46.822,49.669,-2.415,0.016,0.023,False
@@ -105,7 +105,7 @@ Privacy,Involves few outside companies,base44,173,57.682,1.389,54.959,60.404,5.5
 Privacy,Involves few outside companies,bolt,242,71.609,1.503,68.662,74.556,14.373,0.0,0.0,True
 Privacy,Involves few outside companies,deepsite,300,13.239,1.177,10.931,15.546,-31.227,0.0,0.0,True
 Privacy,Involves few outside companies,ide_agents,69,63.497,2.861,57.889,69.105,4.718,0.0,0.0,True
-Privacy,Involves few outside companies,lovable,249,52.188,1.775,48.708,55.667,1.232,0.218,0.265,False
+Privacy,Involves few outside companies,lovable,249,52.188,1.775,48.708,55.667,1.232,0.218,0.267,False
 Privacy,Involves few outside companies,manus,298,24.17,0.988,22.234,26.105,-26.154,0.0,0.0,True
 Privacy,Involves few outside companies,meku,295,21.448,0.694,20.088,22.807,-41.162,0.0,0.0,True
 Privacy,Involves few outside companies,v0,195,84.406,1.208,82.039,86.774,28.484,0.0,0.0,True
@@ -158,7 +158,7 @@ Environmental sustainability,Wastes nothing it sends,ide_agents,69,54.415,2.969,
 Environmental sustainability,Wastes nothing it sends,lovable,249,53.783,1.007,51.81,55.755,3.758,0.0,0.0,False
 Environmental sustainability,Wastes nothing it sends,manus,298,63.498,0.998,61.543,65.453,13.532,0.0,0.0,True
 Environmental sustainability,Wastes nothing it sends,meku,295,55.755,1.11,53.579,57.932,5.183,0.0,0.0,True
-Environmental sustainability,Wastes nothing it sends,v0,195,51.875,1.552,48.834,54.916,1.208,0.227,0.273,False
+Environmental sustainability,Wastes nothing it sends,v0,195,51.875,1.552,48.834,54.916,1.208,0.227,0.275,False
 Aesthetics,Clean and simple,ai_studio,250,39.304,1.927,35.526,43.081,-5.55,0.0,0.0,True
 Aesthetics,Clean and simple,anycoder,261,53.515,1.804,49.978,57.052,1.948,0.051,0.069,False
 Aesthetics,Clean and simple,base44,173,50.871,2.115,46.726,55.017,0.412,0.68,0.726,False
