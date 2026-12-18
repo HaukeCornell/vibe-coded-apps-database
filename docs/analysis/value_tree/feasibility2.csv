@@ -5,6 +5,13 @@ image_no_alt,1213,11.0,0.8
 low_contrast,2123,1311.0,61.3
 heading_order,2142,517.0,24.0
 no_main_landmark,2260,511.0,23.4
+asks_location_on_load,2249,10.0,0.5
+asks_notifications_on_load,2249,2.0,0.1
+blocks_paste,2249,2.0,0.1
+zoom_blocked,2230,148.0,6.3
+blurry_images,2249,27.0,1.1
+deprecated_apis,2249,9.0,0.4
+not_https,2249,142.0,5.3
 targets_too_small,2180,130.0,5.8
 links_not_crawlable,2249,10.0,0.5
 vague_link_text,2249,36.0,1.6
@@ -14,6 +21,9 @@ half_links_dead,1824,277.0,14.3
 anchor_to_nothing,1824,100.0,5.3
 has_button,2263,2039.0,90.3
 links_source_repo,2263,36.0,1.8
+builder_badge,2263,155.0,7.0
+text_not_compressed,2263,592.0,23.7
+old_image_formats_only,1166,624.0,56.7
 any_third_party_host,2263,1901.0,82.1
 five_plus_third_parties,2263,298.0,11.5
 loads_builder_service,2263,720.0,30.5
@@ -22,3 +32,11 @@ field_no_label,922,94.0,10.8
 any_tracker,2263,238.0,9.7
 tracker_no_banner,2263,229.0,9.3
 third_party_cookie,2263,128.0,5.9
+ad_tracker,2263,98.0,4.4
+session_replay,2263,9.0,0.4
+lang_missing,2263,25.0,1.0
+google_fonts,2263,1331.0,56.2
+fx_shadow,2262,1957.0,86.6
+fx_webgl,2262,153.0,6.7
+fx_hover,2262,1542.0,66.7
+fx_canvas,2262,239.0,11.0

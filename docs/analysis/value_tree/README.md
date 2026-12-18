@@ -1,6 +1,6 @@
 # The value tree: from values to measures
 
-*Draft 2, 2026-12-17, for discussion. Nothing here is fixed until the PI signs it off and it is pre-registered.*
+*Draft 3, 2026-12-17. The PI agreed on the values; measures are still open. Nothing here is fixed until the PI signs it off and it is pre-registered.*
 
 ![Value tree](value_tree.png)
 
@@ -50,11 +50,47 @@ Rule 4 has a limit. The first measured norms were drafted after we had seen the 
 
 **Universality or universal usability?** Universality: can you get to it? Universal usability: can you use it once you are there? Berners-Lee includes disability under universality; we place it under usability, so that each measure has one home.
 
+## How established each measure is (draft 3)
+
+Every norm carries one of three labels, shown in both figures:
+
+| Label | Meaning | Example |
+|---|---|---|
+| **established** | A published tool or standard, used as published | axe, Lighthouse, DuckDuckGo Tracker Radar, Mozilla's security-header set, colourfulness (Hasler & Süsstrunk) |
+| **adapted** | An established definition applied by us, or our own rule checked against one | Lighthouse's compression rule applied to our network log; the China blocklist |
+| **new** | Our own measure or an LLM judgement. Reported only after it agrees with human coding | Links that lead nowhere, flashy effects, UEEQ ratings by an LLM |
+
+Counts: 9 established, 15 adapted, 14 new. Of the 16 norms measured now, 9 are established, 6 adapted and 1 new (flashy effects).
+
+**Dark patterns use other people's detector.** The plan is the text classifier of Yada et al. (2022; [code](https://github.com/yamanalab/ec-darkpattern), Apache-2.0). It is trained on the shopping-site texts of Mathur et al. (2019) and reaches 0.975 accuracy within that data. Vibe-coded apps are not shops, so our coders check it on our own sample. Screenshot detectors (UIGuard, AidUI) are built mainly for mobile apps, and we did not find their code. Pattern wording is rare on home pages: urgency 1.0%, scarcity 0.2%.
+
+**UEEQ ratings by an LLM** go into a separate norm, "Feels fair to use", labelled new. The two coders rate the same apps with the UEEQ items, and the LLM's ratings count only if they agree with the coders. The UEEQ was built for people who have used a product; an LLM reads only the page text. The questionnaire is the PI's own (Rhomberg & Sandhaus 2024), which the paper should state.
+
+## Added in draft 3: established audits already in our data
+
+| Measure | Apps | Norm |
+|---|---|---|
+| Zooming blocked (Lighthouse `meta-viewport`) | 6.3% | Text is readable |
+| Something loaded without HTTPS (Lighthouse `is-on-https`) | 5.3% | Protects data from attack |
+| Text files sent uncompressed | 24% | Wastes nothing it sends (now measured) |
+| Images only in old formats, among apps with images | 57% | Wastes nothing it sends (now measured) |
+
+**Measured, but left out on purpose:**
+
+| Measure | Why |
+|---|---|
+| Asks for location or notifications on load; blocks pasting | 0.1–0.5% of apps: too rare |
+| Language declared on the page | 1% missing: too rare. The useful test is whether it matches the text |
+| Google Fonts | Already counted as a company in "Few third parties". It loads in China (PI's test, no VPN) |
+| CO2 estimate | Computed from page weight, so it would count the same thing twice. Usable as a unit when reporting |
+| Ad trackers, session recording | Already part of "Asks before it tracks" |
+| Shadows, hover effects | On 87% and 67% of apps: too common to tell apps apart |
+| Other UIM screenshot metrics (symmetry, white space, grid, colour harmony) | Candidates for "Well crafted" and "Clean and simple" once a person has checked them |
+
 ## Still open
 
 - **Friedman's other five values.** Accountability is a norm under transparency; calmness is partly covered by "Respects people's attention". Human welfare, trust and identity are left out because a page alone does not show them.
 - **Values that conflict.** A "Made with ..." badge serves transparency but takes space the creator may want to own. We count it under transparency only.
-- **"Enough buttons"** is read as "easy to hit". Whether a needed button is *missing* depends on the app's purpose and needs a human judge.
 - **Ownership mixes two kinds of evidence.** Three norms come from the terms (one answer per platform), two from the apps. They need their own table beside the profile chart.
 - **Takedown risk cannot be read from web addresses.** We found most apps through the builder's own domain, so 82% being hosted there reflects our sampling.
 
@@ -125,8 +161,8 @@ Exploration split only. It shows the format of the final figure, not final resul
 
 ## Next steps
 
-1. **Agree** on the ten values and their norms.
-2. **Build or validate** the 13 detectors marked with an open circle.
+1. **Agreed** with the PI: the ten values, informed consent as its own value, and "enough buttons" meaning easy to hit and working.
+2. **Build or validate** the detectors marked with an open circle, starting with the dark-pattern classifier, links that lead nowhere, and "Says it is AI-made".
 3. **Read the terms** of every platform with two readers, for the three ownership norms.
 4. **Verify** each norm: do its measures agree with each other, stay distinct from other norms, and match human judgement? The two coder-days fit best on "clean", "flashy", dark patterns and invented content.
 5. **Expert check** of the links: ask a few outside researchers to sort measures under norms and norms under values, and report their agreement.
@@ -154,6 +190,8 @@ Read in full text or in the relevant parts:
 - Birhane, A. et al. (2022). [The values encoded in machine learning research](https://arxiv.org/abs/2106.15590). FAccT. Annotates 100 papers for values; the nearest model for our audit, but of texts
 - Chen, Z. et al. (2026). [Deception at scale](https://arxiv.org/abs/2502.13499). CHI. 55.8% of 1,296 LLM-generated shop components had a deceptive design
 - Krauß, V. et al. (2024). ["Create a fear of missing out"](https://arxiv.org/abs/2411.03108). All 20 websites made with ChatGPT had one
+- Yada, Y. et al. (2022). [Dark patterns in e-commerce: a dataset and its baseline evaluations](https://arxiv.org/abs/2211.06543). IEEE BigData
+- Rhomberg, D. & Sandhaus, H. (2024). [Towards quantifying ethical user experience](https://ceur-ws.org/Vol-3720/paper11.pdf). CHI workshop. The UEEQ; see [ueeq.org](https://ueeq.org/)
 - Liesenfeld, A. & Dingemanse, M. (2024). [Open-washing and the EU AI Act](https://dl.acm.org/doi/10.1145/3630106.3659005). FAccT. For "Built from open parts"
 - Shneiderman, B. (2000). [Universal usability](https://www.cs.umd.edu/users/ben/papers/Shneiderman2000Universal.pdf). *Communications of the ACM*
 - van de Poel, I. (2013). [Translating values into design requirements](https://link.springer.com/doi/10.1007/978-94-007-7762-0_20)

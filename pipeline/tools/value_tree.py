@@ -24,6 +24,7 @@ MARK = {"now": dict(marker="o", mfc="#257de0", mec="#257de0"), "build": dict(mar
 MARK_TXT = {"now": "Measured now", "build": "Detector to build or validate", "human": "Needs human coding", "terms": "Read from the platform's terms"}
 NAMES = {"ai_studio": "Google AI Studio", "lovable": "Lovable", "bolt": "Bolt", "v0": "v0", "base44": "Base44", "manus": "Manus",
          "meku": "Meku", "deepsite": "DeepSite", "anycoder": "AnyCoder", P.IDE: "IDE agents"}
+TIER = {"established": ("established", INK2), "adapted": ("adapted", MUTE), "new": ("new", "#c2500f")}
 plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "sans-serif"]})
 
 
@@ -33,7 +34,7 @@ def wrap(s, n):
 
 def tree_figure(tree):
     n_rows = sum(len(v["norms"]) for v in tree) + .55 * len(tree)
-    fig, ax = plt.subplots(figsize=(15, .6 * n_rows + 1.3))
+    fig, ax = plt.subplots(figsize=(16.4, .6 * n_rows + 1.6))
     y = 0.0
     for v in tree:
         n = len(v["norms"])
@@ -51,9 +52,10 @@ def tree_figure(tree):
             ax.text(3.92, yy, m["norm"], fontsize=12, color=INK, va="center")
             ax.plot([7.5, 7.8], [yy, yy], color=LINE, lw=1.2, zorder=0)
             ax.plot([7.95], [yy], ms=8.5, mew=1.6, ls="", **MARK[m["status"]])
-            ax.text(8.15, yy, wrap(m["measures"].replace(";", ","), 74) + (" *" if m.get("host") else ""), fontsize=10.3, color=INK2, va="center", linespacing=1.2)
+            ax.text(8.15, yy, TIER[m["tier"]][0], fontsize=10, color=TIER[m["tier"]][1], va="center", style="italic")
+            ax.text(9.25, yy, wrap(m["measures"].replace(";", ","), 74) + (" *" if m.get("host") else ""), fontsize=10.3, color=INK2, va="center", linespacing=1.2)
         y += n + .55
-    for x, a, b in ((.12, "Value", "why it matters"), (3.92, "Norm", "what an app should do or be"), (8.15, "Measures", "what we observe on the page")):
+    for x, a, b in ((.12, "Value", "why it matters"), (3.92, "Norm", "what an app should do or be"), (8.15, "Measures", "how established, and what we observe on the page")):
         ax.text(x, -1.0, a, fontsize=13, fontweight="bold", color=INK, va="center")
         ax.text(x + {"Value": .68, "Norm": .68, "Measures": 1.15}[a], -1.0, b, fontsize=11, color=MUTE, va="center")
     lx = .2
@@ -62,7 +64,9 @@ def tree_figure(tree):
         ax.text(lx + .16, y + .05, MARK_TXT[k], fontsize=10.5, color=INK2, va="center")
         lx += w
     ax.text(lx, y + .05, "* mostly decided by the host", fontsize=10.5, color=INK2, va="center")
-    ax.set_xlim(0, 14); ax.set_ylim(y + .5, -1.4); ax.axis("off")
+    ax.text(.2, y + .75, "established: a published tool or standard, as published.   adapted: an established definition applied by us.   "
+            "new: our own measure or an LLM judgement, to validate against human coding.", fontsize=10.5, color=INK2, va="center")
+    ax.set_xlim(0, 15.3); ax.set_ylim(y + 1.2, -1.4); ax.axis("off")
     fig.savefig(OUT / "value_tree.png", dpi=170, bbox_inches="tight", facecolor="white")
 
 
@@ -86,7 +90,7 @@ def profile_figure(tree, r):
             ax.text(x + w / 2, len(rows) / 2, "not measured yet", rotation=90, ha="center", va="center", fontsize=11, color=MUTE)
         for i, m in enumerate(ms):
             xx = x + i * cw
-            ax.text(xx + cw / 2, -.1, m["short"] + ("*" if m.get("host") else ""), ha="center", va="bottom", fontsize=10.5, color=INK2, linespacing=1.1)
+            ax.text(xx + cw / 2, -.1, m["short"] + ("*" if m.get("host") else "") + ("†" if m["tier"] == "new" else ""), ha="center", va="bottom", fontsize=10.5, color=INK2, linespacing=1.1)
             for j, g in enumerate(rows):
                 t = s.loc[(m["norm"], g)]
                 yy = j + (.35 if g == P.IDE else 0)
@@ -105,7 +109,7 @@ def profile_figure(tree, r):
         ax.text(x0 + 1.22, b + .17, lo, ha="right", va="center", fontsize=10.5, color=INK2)
         ax.text(x0 + 3.48, b + .17, hi, ha="left", va="center", fontsize=10.5, color=INK2)
     ax.text(0, b + .95, "Score: chance (%) that a random app from this platform has more of it than one from another builder; 50 = typical. "
-            "Coloured = clear difference.\n* mostly decided by the host. Exploration split, 2,332 apps; speed from 50 apps per platform. Preview of the "
+            "Coloured = clear difference.\n* mostly decided by the host. † new measure, not yet validated. Exploration split, 2,332 apps; speed from 50 apps per platform. Preview of the "
             "format: the value tree is not final.", fontsize=10.5, color=INK2, va="top", linespacing=1.4)
     ax.set_xlim(-2, x); ax.set_ylim(b + 2, -2.3); ax.axis("off")
     fig.savefig(OUT / "value_profiles_by_value.png", dpi=170, bbox_inches="tight", facecolor="white")

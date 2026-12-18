@@ -386,4 +386,12 @@ Format: **ID · date · status** (adopted / provisional / superseded by D-xxx).
 - **Universality** (Berners-Lee 2010) replaces cosmopolitanism and takes in speed and basic devices.
 - **Informed consent** is proposed as its own value, not as part of transparency, following Friedman's list.
 - **Overall accessibility scores** are replaced by specific norms, so that no failure counts twice.
-- **Google Fonts** loaded for the PI. Whether the check was made from China without the exit node is not recorded.
+- **Google Fonts** loaded for the PI from China with the exit node off (2026-12-17). This supports leaving it out of the China measure (D-045); one network is only an indication.
+
+### D-047 · 2026-12-17 · adopted (PI on values; measures still draft). Ten values agreed; measures labelled by how established they are
+- **Agreed by the PI:** the ten values of draft 2, including informed consent as its own value. "Enough buttons" means easy to hit, and buttons and links that work.
+- **Labels.** Each norm is marked established (a published tool used as published), adapted (an established definition applied by us), or new (our own measure or an LLM judgement, reported only after it agrees with human coding).
+- **Added from data we already had:** zooming blocked, content loaded without HTTPS, uncompressed text, old image formats. "Wastes nothing it sends" is now measured.
+- **Dark patterns** use the published classifier of Yada et al. (2022), checked by our coders, not a detector of our own.
+- **UEEQ items rated by an LLM** form a new norm, "Feels fair to use", which counts only if it agrees with the coders' UEEQ ratings.
+

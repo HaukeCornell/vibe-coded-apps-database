@@ -70,7 +70,10 @@ def one(a):
         pass
     try:
         au = json.loads(_zread(d / "lighthouse_mobile.json.zst"))["audits"]
-        for k, r in (("targets_too_small", "target-size"), ("links_not_crawlable", "crawlable-anchors"), ("vague_link_text", "link-text")):
+        for k, r in (("asks_location_on_load", "geolocation-on-start"), ("asks_notifications_on_load", "notification-on-start"),
+                     ("blocks_paste", "paste-preventing-inputs"), ("zoom_blocked", "meta-viewport"), ("blurry_images", "image-size-responsive"),
+                     ("deprecated_apis", "deprecations"), ("not_https", "is-on-https"),
+                     ("targets_too_small", "target-size"), ("links_not_crawlable", "crawlable-anchors"), ("vague_link_text", "link-text")):
             s = au.get(r, {}).get("score")
             if s is not None:
                 o[k] = s < 1
@@ -89,7 +92,12 @@ def one(a):
             o["anchor_to_nothing"] = any(v and len(v) > 1 and v[:1] == b"#" and v[1:2] not in (b"/", b"!") and v[1:] not in ids for v in hrefs)
         o["has_button"] = b"<button" in h.lower() or b'role="button"' in h
         o["links_source_repo"] = bool(re.search(rb"href=[\"']https?://(www\.)?(github|gitlab)\.com/[^/\"']+/[^\"']+", h, re.I))
-    host, seen = None, set()
+    try:
+        fp = json.loads((d / "fingerprints.json").read_text())
+        o["builder_badge"] = bool(fp.get("badges"))
+    except (OSError, ValueError):
+        pass
+    host, seen, unzipped, img, modern = None, set(), 0, 0, 0
     for ln in (_zread(d / "network.jsonl.zst") or b"").decode("utf8", "replace").splitlines():
         e = json.loads(ln)
         if e.get("ctx") != "desktop" or not str(e.get("url")).startswith("http"):
@@ -98,7 +106,16 @@ def one(a):
         host = host or n
         if n != host:
             seen.add(n)
+        hd, mime = {k.lower(): v for k, v in (e.get("headers") or {}).items()}, str(e.get("mime") or "")
+        if (e.get("decoded_bytes") or 0) > 1400 and re.search(r"javascript|css|html|json|svg", mime) and not hd.get("content-encoding"):
+            unzipped += 1
+        if mime.startswith("image/") and "svg" not in mime and (e.get("decoded_bytes") or 0) > 4000:
+            img += 1
+            modern += mime in ("image/webp", "image/avif")
     if host:
+        o["text_not_compressed"] = unzipped > 0
+        if img:
+            o["old_image_formats_only"] = modern == 0
         o["any_third_party_host"], o["five_plus_third_parties"] = bool(seen), len({owner(x) for x in seen}) >= 5
         o["n_third_parties"] = len({owner(x) for x in seen})
         o["loads_builder_service"] = any(under(x, BUILDER) for x in seen)
@@ -113,12 +130,14 @@ def main():
     dirs = dict(_catalog_con().execute("select capture_id,capture_dir from captures").fetchall())
     with ThreadPoolExecutor(8) as ex:
         r = pd.DataFrame(ex.map(one, [(c, dirs[c]) for c in f["capture_id"]])).set_index("capture_id")
-    keep = ["button_no_name", "link_no_name", "field_no_label", "image_no_alt", "low_contrast", "targets_too_small", "heading_order", "no_main_landmark", "n_third_parties"]
+    keep = ["button_no_name", "link_no_name", "field_no_label", "image_no_alt", "low_contrast", "targets_too_small", "heading_order", "no_main_landmark", "n_third_parties",
+            "zoom_blocked", "not_https", "text_not_compressed", "old_image_formats_only"]
     r[keep].astype(float).reset_index().to_parquet(config.CATALOG_DIR / "metrics_effects" / "draft2_flags.parquet", index=False)
     f = f[f["grp"] != "ide_agents"]                    # rates below: hosted builders only
-    r = r.loc[f["capture_id"]].drop(columns="n_third_parties")
+    r = r.loc[f["capture_id"]].drop(columns="n_third_parties")   # a count, not a rate
     n = collections.Counter(s for x in r.pop("_sites").dropna() for s in x)
-    r = r.join(f.set_index("capture_id")[["any_tracker", "tracker_no_banner", "third_party_cookie"]])
+    r = r.join(f.set_index("capture_id")[["any_tracker", "tracker_no_banner", "third_party_cookie", "ad_tracker", "session_replay", "lang_missing",
+                                         "google_fonts", "fx_shadow", "fx_webgl", "fx_hover", "fx_canvas"]])
     r = r.astype(float)
     w = f.set_index("capture_id")["grp"].map(1 / f["grp"].value_counts() / f["grp"].nunique())
     t = pd.DataFrame({"apps_where_it_applies": r.notna().sum(), "apps_positive": r.sum(),
